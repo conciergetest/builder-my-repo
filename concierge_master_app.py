@@ -374,6 +374,12 @@ def _menu_arco_css() -> str:
         'div[class*="st-key-arco_btn_close"] button { width:50px !important; min-height:50px !important; height:50px !important; padding:0 !important; border-radius:50% !important; background:#d4af37 !important; border:2px solid #f3e3a1 !important; box-shadow:0 0 10px rgba(212,175,55,.45) !important; }',
         'div[class*="st-key-arco_btn_close"] button > div { justify-content:center !important; }',
         "div[class*=\"st-key-arco_btn_close\"] button p { font:900 24px 'Segoe UI',Arial,sans-serif !important; color:#1a1405 !important; text-align:center !important; text-shadow:none !important; }",
+        '/* MENU VIDRIO v43 */',
+        "html body .st-key-menu_front .st-key-arco_overlay { background: linear-gradient(160deg, rgba(150,205,255,.30) 0%, rgba(12,36,84,.38) 100%), url('__ARCO_BG__') center / cover no-repeat !important; border: 1px solid rgba(255,255,255,.55) !important; border-radius: 22px !important; box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.5) !important; backdrop-filter: blur(16px) saturate(170%) !important; -webkit-backdrop-filter: blur(16px) saturate(170%) !important; }",
+        'html body div[class*="st-key-arco_btn_"] button { background: linear-gradient(180deg, color-mix(in srgb, var(--arco-c) 42%, transparent) 0%, rgba(255,255,255,.07) 100%) !important; border: 1px solid rgba(255,255,255,.6) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 12px rgba(0,0,0,.25) !important; backdrop-filter: blur(10px) saturate(150%) !important; -webkit-backdrop-filter: blur(10px) saturate(150%) !important; }',
+        'html body div[class*="st-key-arco_btn_"] button:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--arco-c) 60%, transparent) 0%, rgba(255,255,255,.14) 100%) !important; }',
+        'html body div[class*="st-key-arco_sub_"] button { background: rgba(255,255,255,.12) !important; border: 1px solid rgba(255,255,255,.45) !important; backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important; }',
+        'html body div[class*="st-key-arco_sub_"] button:hover { background: rgba(255,255,255,.24) !important; }',
     ]
     css = [c.replace("__ARCO_BG__", GLASS_BG_URL) for c in css]
     return "<style>" + "\n".join(css) + "</style>"
@@ -3504,10 +3510,6 @@ MENU_POP_CSS = """
 div[data-testid="stDialog"]:has(.st-key-menu_pop) > div:first-child { background: #050812 !important; }
 .st-key-menu_pop .mn-sec { margin-bottom: 18px !important; }
 .st-key-menu_pop [data-testid="stVerticalBlock"] { gap: 0.6rem; }
-/* MENU MENU VIDRIO */
-.st-key-menu_pop { background: linear-gradient(160deg, rgba(40,110,200,.45) 0%, rgba(10,40,95,.55) 100%) !important; border: 1px solid rgba(255,255,255,.35) !important; border-radius: 22px !important; box-shadow: 0 8px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35) !important; backdrop-filter: blur(16px) saturate(160%) !important; -webkit-backdrop-filter: blur(16px) saturate(160%) !important; }
-div[data-testid="stDialog"]:has(.st-key-menu_pop) > div:first-child { background: rgba(8,22,48,.35) !important; backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important; }
-.st-key-menu_pop :is(.st-key-pop_mn_ops,.st-key-pop_mn_tools,.st-key-pop_mn_services,.st-key-pop_mn_quick) button { background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.08)) !important; border: 1px solid rgba(255,255,255,.45) !important; border-radius: 14px !important; color: #f2fbff !important; backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; }
 </style>
 """
 
@@ -10401,6 +10403,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
