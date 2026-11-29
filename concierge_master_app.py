@@ -1,5 +1,7 @@
 """Concierge Master — Streamlit + Supabase.
 
+I"""Concierge Master — Streamlit + Supabase.
+
 Instalación:
     pip install -r requirements_streamlit.txt
 Ejecución:
@@ -385,6 +387,9 @@ def _menu_arco_css() -> str:
         'html body div[class*="st-key-arco_btn_close"] button p { color: #ffd54a !important; font-size: 26px !important; text-shadow: 0 0 6px rgba(255,213,74,.9), 0 0 14px rgba(255,190,0,.7) !important; transition: text-shadow .2s ease, color .2s ease !important; }',
         'html body div[class*="st-key-arco_btn_close"] button:hover { border-color: #fff3b0 !important; box-shadow: 0 0 14px rgba(255,213,74,.95), 0 0 28px rgba(255,190,0,.7), inset 0 0 12px rgba(255,213,74,.45) !important; }',
         'html body div[class*="st-key-arco_btn_close"] button:hover p { color: #fff3b0 !important; text-shadow: 0 0 8px #ffe066, 0 0 18px #ffb300, 0 0 26px rgba(255,179,0,.8) !important; }',
+        '/* BOTONES CON FLECHA MAS TRANSLUCIDOS v45 */',
+        'html body div[class*="st-key-arco_btn_guest"] button, html body div[class*="st-key-arco_btn_tools"] button, html body div[class*="st-key-arco_btn_qa"] button { background: linear-gradient(180deg, color-mix(in srgb, var(--arco-c) 16%, transparent) 0%, rgba(255,255,255,.04) 100%) !important; border: 1px solid rgba(255,255,255,.5) !important; backdrop-filter: blur(14px) saturate(160%) !important; -webkit-backdrop-filter: blur(14px) saturate(160%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 14px rgba(0,0,0,.2) !important; }',
+        'html body div[class*="st-key-arco_btn_guest"] button:hover, html body div[class*="st-key-arco_btn_tools"] button:hover, html body div[class*="st-key-arco_btn_qa"] button:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--arco-c) 30%, transparent) 0%, rgba(255,255,255,.10) 100%) !important; }',
     ]
     css = [c.replace("__ARCO_BG__", GLASS_BG_URL) for c in css]
     return "<style>" + "\n".join(css) + "</style>"
@@ -10408,6 +10413,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
