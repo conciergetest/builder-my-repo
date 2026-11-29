@@ -690,7 +690,7 @@ def check_password() -> bool:
         }
         .login-head {
             font-family:'Cinzel',Georgia,serif; color:#ece3c8; font-size:46px; font-weight:700; letter-spacing:3px;
-            text-align:center; padding:22px 0 16px 0; margin:0 0 26px 0;
+            text-align:center; padding:34px 0 16px 0; margin:0 0 26px 0;
             background:linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.04) 100%);
             border-bottom:1px solid rgba(255,255,255,.40); box-shadow:0 2px 14px rgba(255,255,255,.08);
         }
@@ -731,8 +731,8 @@ def check_password() -> bool:
             background:linear-gradient(90deg, #d9b95c 0%, #fff0b8 50%, #d9b95c 100%) !important; color:#111 !important;
         }
         [data-testid="stFormSubmitButton"] button p { color:#111 !important; }
-        .login-dots { position:absolute; top:16px; left:18px; display:flex; gap:8px; z-index:3; }
-        .login-dots i { width:12px; height:12px; border-radius:50%; display:block; box-shadow:inset 0 0 0 1px rgba(0,0,0,.25), 0 0 6px rgba(255,255,255,.25); }
+        .login-dots { position:absolute; top:11px; left:14px; display:flex; gap:7px; z-index:3; }
+        .login-dots i { width:10px; height:10px; border-radius:50%; display:block; box-shadow:inset 0 0 0 1px rgba(0,0,0,.25), 0 0 6px rgba(255,255,255,.25); }
         .login-dots .ld-r { background:#ff5f57; }
         .login-dots .ld-y { background:#febc2e; }
         .login-dots .ld-g { background:#28c840; }
@@ -10430,6 +10430,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
