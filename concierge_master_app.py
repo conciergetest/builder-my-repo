@@ -8299,6 +8299,23 @@ def pending_dialog() -> None:
         div[data-testid="stDialog"] .pend-dots .pd-r { background:#ff5f57; }
         div[data-testid="stDialog"] .pend-dots .pd-y { background:#febc2e; }
         div[data-testid="stDialog"] .pend-dots .pd-g { background:#28c840; }
+        /* Fondo translucido con blur (sin morado) y botones de vidrio blanco */
+        html body div[data-testid="stDialog"]:has(.pend-root) > div:first-child:not(#_pb_x):not(#_pb_y) {
+            background: linear-gradient(160deg, rgba(40,70,120,.28) 0%, rgba(10,20,45,.42) 100%) !important;
+            -webkit-backdrop-filter:blur(18px) saturate(160%) !important; backdrop-filter:blur(18px) saturate(160%) !important;
+        }
+        html body div[data-testid="stDialog"]:has(.pend-root) .st-key-pending_delete_all button:not(#_pb_x):not(#_pb_y),
+        html body div[data-testid="stDialog"]:has(.pend-root) .st-key-pending_close button:not(#_pb_x):not(#_pb_y),
+        html body div[data-testid="stDialog"]:has(.pend-root) [data-testid="stForm"] button:not(#_pb_x):not(#_pb_y) {
+            background:rgba(255,255,255,.10) !important; border:1px solid rgba(255,255,255,.6) !important; border-radius:14px !important;
+            color:#ffffff !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 4px 12px rgba(0,0,0,.25) !important;
+            -webkit-backdrop-filter:blur(10px) saturate(150%) !important; backdrop-filter:blur(10px) saturate(150%) !important;
+        }
+        html body div[data-testid="stDialog"]:has(.pend-root) .st-key-pending_delete_all button:hover:not(#_pb_x):not(#_pb_y),
+        html body div[data-testid="stDialog"]:has(.pend-root) .st-key-pending_close button:hover:not(#_pb_x):not(#_pb_y),
+        html body div[data-testid="stDialog"]:has(.pend-root) [data-testid="stForm"] button:hover:not(#_pb_x):not(#_pb_y) {
+            background:rgba(255,255,255,.22) !important; border-color:rgba(255,255,255,.85) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 6px 16px rgba(0,0,0,.3) !important;
+        }
         /* Estilo vidrio (igual que el login): solo borde, esquinas y blur. El background del popup no cambia. */
         div[data-testid="stDialog"]:has(.pend-root) > div:first-child {
             border:1px solid rgba(255,255,255,.55) !important; border-radius:28px !important;
@@ -10472,6 +10489,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
