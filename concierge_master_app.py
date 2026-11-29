@@ -6417,31 +6417,64 @@ CALCULATOR_HTML = """
 <html>
 <head>
 <style>
-body{margin:0;background:#000000;font-family:Segoe UI,sans-serif;display:grid;place-items:center;padding:8px;color:#eafaff}
-.calculator{width:280px;padding:14px;background:#0d0d0d;border:1px solid #222222;border-radius:16px;box-shadow:0 12px 35px #0008}
-#display{background:#000000;border:1px solid #00e5ff;border-radius:10px;color:#00e5ff;font:700 28px monospace;padding:12px;text-align:right;overflow:hidden;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-button{border:0;border-radius:8px;padding:12px 4px;background:#1a1a1a;color:#eafaff;font-weight:800;font-size:15px;cursor:pointer}
-button:hover{filter:brightness(1.2)}
-button:active{transform:scale(0.96)}
-.op{background:#7c3aed}
-.equal{background:#00c6df;color:#01171d}
-.clear{background:#e11d48}
-.hint{color:#8ca4ba;font-size:10px;text-align:center;margin-top:8px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#eafaff;display:flex;align-items:center;justify-content:center;padding:6px;outline:none}
+.calculator{
+  width:100%;max-width:440px;height:100%;max-height:520px;padding:14px 14px 10px;border-radius:20px;
+  background:
+    linear-gradient(rgba(0,229,255,.05) 1px,transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg,rgba(0,229,255,.05) 1px,transparent 1px) 0 0/22px 22px,
+    radial-gradient(120% 90% at 10% 0%,rgba(168,85,247,.35),transparent 60%),
+    radial-gradient(120% 90% at 100% 100%,rgba(34,211,238,.28),transparent 60%),
+    linear-gradient(160deg,#0b1030 0%,#070a1f 100%);
+  border:1px solid rgba(120,200,255,.45);
+  box-shadow:0 0 26px rgba(34,211,238,.25),inset 0 1px 0 rgba(255,255,255,.12);
+  display:flex;flex-direction:column;gap:10px;
+}
+#display{
+  position:relative;flex:0 0 auto;min-height:74px;padding:12px 14px;border-radius:14px;
+  background:
+    linear-gradient(rgba(34,211,238,.10) 1px,transparent 1px) 0 0/16px 16px,
+    linear-gradient(90deg,rgba(34,211,238,.10) 1px,transparent 1px) 0 0/16px 16px,
+    linear-gradient(180deg,rgba(34,211,238,.20),rgba(34,211,238,.04));
+  border:1px solid rgba(34,211,238,.7);
+  box-shadow:0 0 18px rgba(34,211,238,.35),inset 0 0 22px rgba(34,211,238,.15);
+  color:#e6fdff;font:700 30px/1.1 Consolas,"Courier New",monospace;text-align:right;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  display:flex;align-items:center;justify-content:flex-end;
+}
+#display .tag{position:absolute;left:12px;top:8px;font:600 10px Consolas,monospace;letter-spacing:.12em;color:#22d3ee;opacity:.85}
+.grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px;min-height:0}
+button{
+  position:relative;border-radius:12px;padding:0;cursor:pointer;
+  font:800 20px "Segoe UI",Arial,sans-serif;color:#e8f9ff;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));
+  border:1px solid rgba(160,220,255,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 10px rgba(34,211,238,.12);
+  transition:transform .08s,box-shadow .15s,filter .15s;
+}
+button:hover{filter:brightness(1.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 16px rgba(34,211,238,.35)}
+button:active{transform:scale(.95)}
+.op{color:#d8b4fe;border-color:rgba(168,85,247,.85);background:linear-gradient(160deg,rgba(168,85,247,.38),rgba(88,28,135,.22));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 14px rgba(168,85,247,.55)}
+.clear{color:#ffd1dc;border-color:rgba(255,59,107,.95);background:linear-gradient(160deg,rgba(255,59,107,.45),rgba(136,19,55,.25));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 16px rgba(255,59,107,.6)}
+.back{color:#9fd8ea;font-size:17px;opacity:.85}
+.equal{color:#03141c;border-color:#67e8f9;background:linear-gradient(160deg,#67e8f9,#06b6d4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 20px rgba(34,211,238,.8)}
+.hint{flex:0 0 auto;color:#8fb6cc;font-size:11px;text-align:center;letter-spacing:.02em;padding-top:2px}
 </style>
 </head>
 <body tabindex="0">
 <div class="calculator">
-<div id="display">0</div>
+<div id="display"><span class="tag">CALC</span><span id="dtext">0</span></div>
 <div class="grid">
 <button class="clear" onclick="clearAll()">C</button>
-<button onclick="backspace()">⌫</button>
-<button class="op" onclick="add('/')">÷</button>
-<button class="op" onclick="add('*')">×</button>
+<button class="back" onclick="backspace()">&#9003;</button>
+<button class="op" onclick="add('/')">&#247;</button>
+<button class="op" onclick="add('*')">&#215;</button>
 <button onclick="add('7')">7</button>
 <button onclick="add('8')">8</button>
 <button onclick="add('9')">9</button>
-<button class="op" onclick="add('-')">−</button>
+<button class="op" onclick="add('-')">&#8722;</button>
 <button onclick="add('4')">4</button>
 <button onclick="add('5')">5</button>
 <button onclick="add('6')">6</button>
@@ -6452,14 +6485,14 @@ button:active{transform:scale(0.96)}
 <button onclick="add('.')">.</button>
 <button onclick="add('0')">0</button>
 <button onclick="add('%')">%</button>
-<button onclick="toggleSign()">±</button>
+<button onclick="toggleSign()">&#177;</button>
 <button class="equal" onclick="calculate()">=</button>
 </div>
-<div class="hint">⌨️ Teclado activo — usa números, + − × ÷, Enter y Esc</div>
+<div class="hint">Teclado activo &mdash; usa n&uacute;meros, + &minus; &times; &divide;, Enter y Esc</div>
 </div>
 <script>
 let value='';
-const out=document.getElementById('display');
+const out=document.getElementById('dtext');
 function draw(){out.textContent=value||'0'}
 function add(v){if('0123456789.'.includes(v)&&out.textContent==='Error')value='';value+=v;draw()}
 function clearAll(){value='';draw()}
@@ -6521,7 +6554,7 @@ setTimeout(()=>{ document.body.focus(); }, 300);
 @st.dialog("🧮 Calculadora", width="small")
 def calculator_dialog() -> None:
     """Muestra la calculadora como un modal flotante sobre el dashboard."""
-    st.components.v1.html(CALCULATOR_HTML, height=430, scrolling=False)
+    st.components.v1.html(CALCULATOR_HTML, height=500, scrolling=False)
 
 
 CALENDAR_HTML = """
