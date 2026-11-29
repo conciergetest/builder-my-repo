@@ -2812,6 +2812,71 @@ html body .st-key-card_arrivals_back:not(#_pop_bg_x), html body .st-key-card_rem
 """.replace("__GLASS_BG__", GLASS_BG_URL)
 st.markdown(POPUP_BG_CSS, unsafe_allow_html=True)
 
+# ===== Estilo vidrio para TODOS los popups (st.dialog) =====
+# Fondo translucido con blur, borde blanco, botones de vidrio blanco y los 3 puntitos.
+# Pending ya tiene su propio marcador; estas reglas aplican a todos los demas.
+POPUP_GLASS_CSS = """
+<style>
+html body div[data-testid="stDialog"] > div:first-child:not(#_pb_x):not(#_pb_y) {
+    background: linear-gradient(160deg, rgba(40,70,120,.28) 0%, rgba(10,20,45,.42) 100%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important; backdrop-filter: blur(18px) saturate(160%) !important;
+    border: 1px solid rgba(255,255,255,.55) !important; border-radius: 28px !important;
+    box-shadow: 0 10px 36px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 30px rgba(255,255,255,.06) !important;
+    position: relative !important;
+}
+html body div[data-testid="stDialog"] > div:first-child:not(#_pb_x):not(#_pb_y)::before,
+html body div[data-testid="stDialog"] > div:first-child:not(#_pb_x):not(#_pb_y)::after {
+    border-radius: 28px !important;
+}
+html body div[data-testid="stDialog"] > div:first-child:not(#_pb_x):not(#_pb_y)::before {
+    background: conic-gradient(from var(--pop-ang), transparent 0deg, transparent 290deg, rgba(255,255,255,.35) 320deg, #ffffff 344deg, #ffffff 360deg) !important;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,.9)) !important;
+}
+html body div[data-testid="stDialog"] > div:first-child:not(#_pb_x):not(#_pb_y)::after {
+    background: conic-gradient(from calc(var(--pop-ang) + 180deg), transparent 0deg, transparent 290deg, rgba(220,235,255,.35) 320deg, #dcebff 344deg, #ffffff 360deg) !important;
+    filter: drop-shadow(0 0 4px rgba(220,235,255,.9)) !important;
+}
+/* Puntitos rojo/amarillo/verde en el titulo (pending ya los trae en su propio bloque) */
+html body div[data-testid="stDialog"]:not(:has(.pend-root)) h2::before {
+    content: ""; position: absolute; top: 11px; left: 14px; width: 44px; height: 10px; pointer-events: none; z-index: 60;
+    background:
+        radial-gradient(circle at 5px 5px, #ff5f57 4.5px, transparent 5px),
+        radial-gradient(circle at 22px 5px, #febc2e 4.5px, transparent 5px),
+        radial-gradient(circle at 39px 5px, #28c840 4.5px, transparent 5px);
+}
+html body div[data-testid="stDialog"]:not(:has(.pend-root)) h2 { position: relative !important; }
+/* Botones de vidrio blanco en todos los popups (excepto el trash rojo de Pending) */
+html body div[data-testid="stDialog"] [data-testid="stButton"] button:not(#_pb_x):not(#_pb_y):not([class*="pending_del_"] button),
+html body div[data-testid="stDialog"] [data-testid="stFormSubmitButton"] button:not(#_pb_x):not(#_pb_y) {
+    background: rgba(255,255,255,.10) !important; border: 1px solid rgba(255,255,255,.6) !important; border-radius: 14px !important;
+    color: #ffffff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 12px rgba(0,0,0,.25) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(150%) !important; backdrop-filter: blur(10px) saturate(150%) !important;
+}
+html body div[data-testid="stDialog"] [data-testid="stButton"] button:hover:not(#_pb_x):not(#_pb_y),
+html body div[data-testid="stDialog"] [data-testid="stFormSubmitButton"] button:hover:not(#_pb_x):not(#_pb_y) {
+    background: rgba(255,255,255,.22) !important; border-color: rgba(255,255,255,.85) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 16px rgba(0,0,0,.3) !important;
+}
+</style>
+"""
+st.markdown(POPUP_GLASS_CSS, unsafe_allow_html=True)
+
+POPUP_TEXT_CSS = """
+<style>
+html body div[data-testid="stDialog"]:not(:has(.pend-root)) h1,
+html body div[data-testid="stDialog"]:not(:has(.pend-root)) h2,
+html body div[data-testid="stDialog"]:not(:has(.pend-root)) h3 {
+    color: #ffffff !important; text-shadow: 0 1px 6px rgba(0,0,0,.65) !important;
+}
+html body div[data-testid="stDialog"]:not(:has(.pend-root)) [data-testid="stWidgetLabel"] p,
+html body div[data-testid="stDialog"]:not(:has(.pend-root)) [data-testid="stWidgetLabel"] label,
+html body div[data-testid="stDialog"]:not(:has(.pend-root)) label p {
+    color: #e8f1ff !important; text-shadow: 0 1px 4px rgba(0,0,0,.6) !important;
+}
+</style>
+"""
+st.markdown(POPUP_TEXT_CSS, unsafe_allow_html=True)
+
 # Fondo bg.avif detras de TODA la app (en vez del negro)
 APP_BG_CSS = """
 <style>
@@ -10489,6 +10554,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
