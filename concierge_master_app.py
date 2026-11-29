@@ -649,37 +649,35 @@ def check_password() -> bool:
         }
         .st-key-login_card {
             max-width:520px !important; margin:7vh auto 0 auto !important; padding:0 0 34px 0 !important;
-            border:1px solid rgba(212,175,55,.55) !important; border-radius:10px !important;
-            background:
-              linear-gradient(rgba(8,7,5,.55), rgba(8,7,5,.72)),
-              url(""" + GLASS_BG_URL + """) center / cover no-repeat,
-              #161512 !important;
-            box-shadow: 0 0 28px rgba(212,175,55,.22), inset 0 0 40px rgba(0,0,0,.55) !important;
+            border:1px solid rgba(255,255,255,.55) !important; border-radius:28px !important;
+            background:linear-gradient(135deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.05) 45%, rgba(255,255,255,.12) 100%) !important;
+            -webkit-backdrop-filter:blur(22px) saturate(150%) !important; backdrop-filter:blur(22px) saturate(150%) !important;
+            box-shadow: 0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 30px rgba(255,255,255,.04) !important;
             overflow:hidden; position:relative;
         }
         @property --scan-ang { syntax:'<angle>'; inherits:false; initial-value:0deg; }
         @keyframes scan-spin { to { --scan-ang:360deg; } }
         @keyframes scan-spin-rev { to { --scan-ang:-360deg; } }
         .st-key-login_card::before, .st-key-login_card::after {
-            content:""; position:absolute; inset:0; border-radius:10px; padding:2px; pointer-events:none; z-index:2;
+            content:""; position:absolute; inset:0; border-radius:28px; padding:2px; pointer-events:none; z-index:2;
             -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
             -webkit-mask-composite:xor; mask-composite:exclude;
             animation:scan-spin 4s linear infinite;
         }
         .st-key-login_card::before {
-            background:conic-gradient(from var(--scan-ang), transparent 0deg, transparent 290deg, rgba(0,229,255,.35) 320deg, #00e5ff 344deg, #e6fdff 360deg);
-            filter:drop-shadow(0 0 4px rgba(0,229,255,.9));
+            background:conic-gradient(from var(--scan-ang), transparent 0deg, transparent 290deg, rgba(255,255,255,.35) 320deg, #ffffff 344deg, #ffffff 360deg);
+            filter:drop-shadow(0 0 4px rgba(255,255,255,.8));
         }
         .st-key-login_card::after {
-            background:conic-gradient(from calc(var(--scan-ang) + 180deg), transparent 0deg, transparent 290deg, rgba(26,255,200,.35) 320deg, #1affc8 344deg, #d8fff8 360deg);
-            filter:drop-shadow(0 0 4px rgba(26,255,200,.9));
+            background:conic-gradient(from calc(var(--scan-ang) + 180deg), transparent 0deg, transparent 290deg, rgba(255,255,255,.25) 320deg, #e8f7ff 344deg, #ffffff 360deg);
+            filter:drop-shadow(0 0 4px rgba(200,235,255,.8));
             animation:scan-spin-rev 4s linear infinite;
         }
         .login-head {
             font-family:'Cinzel',Georgia,serif; color:#ece3c8; font-size:46px; font-weight:700; letter-spacing:3px;
             text-align:center; padding:22px 0 16px 0; margin:0 0 26px 0;
-            background:linear-gradient(180deg, rgba(35,33,28,.72) 0%, rgba(27,26,22,.72) 100%);
-            border-bottom:1px solid rgba(243,227,161,.55); box-shadow:0 2px 12px rgba(212,175,55,.35);
+            background:linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.04) 100%);
+            border-bottom:1px solid rgba(255,255,255,.40); box-shadow:0 2px 14px rgba(255,255,255,.08);
         }
         .login-fire, .login-head .login-fire { display:inline-block; color:transparent; -webkit-text-fill-color:transparent; text-shadow:none;
             background:url("data:image/gif;base64,""" + (_fire_gif_b64() or "") + """") bottom center / 100% 300%; -webkit-background-clip:text; background-clip:text; }
@@ -688,8 +686,8 @@ def check_password() -> bool:
         .login-logo .login-fire-fw { font-size:40px; font-weight:700; line-height:1; padding-bottom:4px; }
         .login-logo {
             flex:0 0 auto; width:86px; height:86px; border-radius:50%; box-sizing:border-box;
-            border:2px solid #b8962e; background:radial-gradient(circle at 50% 40%, #2a2822 0%, #0d0c0a 80%);
-            box-shadow:0 0 12px rgba(212,175,55,.3), inset 0 0 10px rgba(0,0,0,.8);
+            border:2px solid rgba(255,255,255,.6); background:radial-gradient(circle at 50% 40%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.04) 80%);
+            box-shadow:0 0 14px rgba(255,255,255,.18), inset 0 0 12px rgba(255,255,255,.12);
             display:flex; align-items:center; justify-content:center;
             color:#d9c27a; font-family:'Cinzel',Georgia,serif; font-size:28px; font-weight:600; letter-spacing:1px;
         }
@@ -700,26 +698,32 @@ def check_password() -> bool:
         .st-key-login_card [data-testid="stTextInput"] label p { color:#e8dcc0 !important; font-size:15px !important; font-family:'Cinzel',Georgia,serif; letter-spacing:.5px; }
         .st-key-login_card [data-testid="stTextInput"] [data-baseweb="input"],
         .st-key-login_card [data-testid="stTextInput"] [data-baseweb="base-input"] {
-            background:#15140f !important; border:1px solid #b89a5a !important; border-radius:4px !important;
-            box-shadow:inset 0 0 8px rgba(0,0,0,.6);
+            background:rgba(255,255,255,.07) !important; border:1px solid rgba(255,255,255,.5) !important; border-radius:14px !important;
+            box-shadow:inset 0 0 10px rgba(255,255,255,.06);
         }
-        .st-key-login_card [data-testid="stTextInput"] > div > div > div { background:#15140f !important; border-color:#b89a5a !important; }
-        .st-key-login_card [data-testid="stTextInput"] > div > div { background:#15140f !important; border:1px solid #b89a5a !important; border-radius:4px !important; }
+        .st-key-login_card [data-testid="stTextInput"] > div > div > div { background:transparent !important; border-color:rgba(255,255,255,.5) !important; }
+        .st-key-login_card [data-testid="stTextInput"] > div > div { background:rgba(255,255,255,.07) !important; border:1px solid rgba(255,255,255,.5) !important; border-radius:14px !important; }
         .st-key-login_card [data-testid="stTextInput"] input { background:transparent !important; color:#00e5ff !important; -webkit-text-fill-color:#00e5ff !important; font-size:24px !important; letter-spacing:3px; }
         .st-key-login_card [data-testid="stTextInput"] div[data-baseweb="input"] button { color:#d4af37 !important; background:transparent !important; }
         .st-key-login_card [data-testid="stTextInput"] div[data-baseweb="input"] button svg { fill:#d4af37 !important; color:#d4af37 !important; }
         [data-testid="stFormSubmitButton"] button {
-            background:linear-gradient(90deg, #c9a84c 0%, #f3e3a1 50%, #c9a84c 100%) !important;
-            color:#111 !important; border:none !important; border-radius:4px !important; height:46px;
+            background:linear-gradient(90deg, rgba(201,168,76,.82) 0%, rgba(243,227,161,.85) 50%, rgba(201,168,76,.82) 100%) !important;
+            color:#111 !important; border:1px solid rgba(255,255,255,.45) !important; border-radius:14px !important; height:46px;
             font-family:'Cinzel',Georgia,serif !important; font-weight:700 !important; font-size:16px !important; letter-spacing:2px;
-            width:100%; margin-top:16px; box-shadow:0 0 16px rgba(243,227,161,.45);
+            width:100%; margin-top:16px; box-shadow:0 0 16px rgba(243,227,161,.35), inset 0 1px 0 rgba(255,255,255,.5);
         }
         [data-testid="stFormSubmitButton"] button:hover, [data-testid="stFormSubmitButton"] button:focus {
             background:linear-gradient(90deg, #d9b95c 0%, #fff0b8 50%, #d9b95c 100%) !important; color:#111 !important;
         }
         [data-testid="stFormSubmitButton"] button p { color:#111 !important; }
+        .login-dots { position:absolute; top:16px; left:18px; display:flex; gap:8px; z-index:3; }
+        .login-dots i { width:12px; height:12px; border-radius:50%; display:block; box-shadow:inset 0 0 0 1px rgba(0,0,0,.25), 0 0 6px rgba(255,255,255,.25); }
+        .login-dots .ld-r { background:#ff5f57; }
+        .login-dots .ld-y { background:#febc2e; }
+        .login-dots .ld-g { background:#28c840; }
         .login-err { font-family:'Cinzel',Georgia,serif; color:#ff7b7b; font-size:13px; text-align:center; margin-top:12px; letter-spacing:.5px; }
         </style>
+        <div class="login-dots"><i class="ld-r"></i><i class="ld-y"></i><i class="ld-g"></i></div>
         <div class="login-head"><span class="login-fire">WELCOME BACK</span></div>
         <div class="login-brand">
           <div class="login-logo"><span class="login-fire login-fire-fw">FW</span></div>
@@ -10411,6 +10415,8 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
+
 
 
 
