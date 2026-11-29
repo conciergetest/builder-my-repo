@@ -6419,9 +6419,9 @@ CALCULATOR_HTML = """
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:transparent}
-body{font-family:"Segoe UI",Arial,sans-serif;color:#eafaff;display:flex;align-items:center;justify-content:center;padding:6px;outline:none}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#eafaff;display:flex;align-items:center;justify-content:center;padding:0;outline:none}
 .calculator{
-  width:100%;max-width:440px;height:100%;max-height:520px;padding:14px 14px 10px;border-radius:20px;
+  width:100%;max-width:none;height:100%;max-height:none;padding:12px 12px 8px;border-radius:0;
   background:
     linear-gradient(rgba(0,229,255,.05) 1px,transparent 1px) 0 0/22px 22px,
     linear-gradient(90deg,rgba(0,229,255,.05) 1px,transparent 1px) 0 0/22px 22px,
@@ -6551,10 +6551,56 @@ setTimeout(()=>{ document.body.focus(); }, 300);
 """
 
 
+CALC_FRAME_FILE = "CalcFrame.avif"
+
+def _calc_frame_uri() -> str:
+    """Marco HUD de la calculadora: lee CalcFrame.avif junto a la app (no va embebido en el .py)."""
+    _pth = os.path.join(os.path.dirname(os.path.abspath(__file__)), CALC_FRAME_FILE)
+    if not os.path.isfile(_pth):
+        return ""
+    with open(_pth, "rb") as _fh:
+        return "data:image/avif;base64," + base64.b64encode(_fh.read()).decode("utf-8")
+
+# Popup de calculadora con el marco HUD como fondo. Solo aplica al dialog que contiene .st-key-calc_box.
+CALC_FRAME_CSS = """
+<style>
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y) {
+    background: url("__FRAME__") center / 100% 100% no-repeat !important;
+    border: none !important; box-shadow: none !important; border-radius: 0 !important;
+    width: min(520px, 94vw) !important; max-width: min(520px, 94vw) !important;
+    aspect-ratio: 992 / 1087 !important; height: auto !important; padding: 0 !important;
+    overflow: hidden !important; background-color: transparent !important;
+}
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::before,
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::after { display: none !important; }
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) h2,
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) h2::before { display: none !important; }
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child > div { height: 100% !important; }
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="Close"] {
+    position: absolute !important; left: calc(92.5% - 18px) !important; top: calc(7.8% - 18px) !important;
+    right: auto !important; width: 36px !important; height: 36px !important; min-height: 36px !important;
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
+}
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box {
+    position: absolute !important; left: 5.6%; top: 14%; width: 88.6%; height: 79.8%;
+    margin: 0 !important; padding: 0 !important; overflow: hidden !important; z-index: 5;
+}
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box iframe {
+    width: 100% !important; height: 100% !important; display: block; border: 0;
+}
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box [data-testid="stElementContainer"],
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box [data-testid="stIFrame"] { width: 100% !important; height: 100% !important; }
+</style>
+"""
+
+
 @st.dialog("🧮 Calculadora", width="small")
 def calculator_dialog() -> None:
-    """Muestra la calculadora como un modal flotante sobre el dashboard."""
-    st.components.v1.html(CALCULATOR_HTML, height=500, scrolling=False)
+    """Calculadora dentro del marco HUD (fondo del popup = marco)."""
+    st.markdown(CALC_FRAME_CSS.replace("__FRAME__", _calc_frame_uri()), unsafe_allow_html=True)
+    with st.container(key="calc_box"):
+        st.components.v1.html(CALCULATOR_HTML, height=460, scrolling=False)
 
 
 CALENDAR_HTML = """
@@ -10595,6 +10641,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
