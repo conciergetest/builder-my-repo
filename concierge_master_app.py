@@ -8277,6 +8277,7 @@ def pending_dialog() -> None:
     )
     st.markdown(
         """
+        <i class="pend-root" hidden></i>
         <style>
         .pend-card {
             display:flex; align-items:center; gap:14px; margin:0 0 10px 0; padding:12px 18px;
@@ -8290,6 +8291,39 @@ def pending_dialog() -> None:
             min-height:44px !important; padding:0 !important;
         }
         [class*="st-key-pending_del_"] button:hover { background:#E11D48 !important; color:#fff !important; }
+        /* Estilo vidrio (igual que el login): solo borde, esquinas y blur. El background del popup no cambia. */
+        div[data-testid="stDialog"]:has(.pend-root) > div:first-child {
+            border:1px solid rgba(255,255,255,.55) !important; border-radius:28px !important;
+            box-shadow:0 10px 36px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 30px rgba(255,255,255,.06) !important;
+            -webkit-backdrop-filter:blur(14px) saturate(160%) !important; backdrop-filter:blur(14px) saturate(160%) !important;
+        }
+        div[data-testid="stDialog"]:has(.pend-root) > div:first-child::before,
+        div[data-testid="stDialog"]:has(.pend-root) > div:first-child::after {
+            border-radius:28px !important;
+        }
+        div[data-testid="stDialog"]:has(.pend-root) > div:first-child::before {
+            background:conic-gradient(from var(--pop-ang), transparent 0deg, transparent 290deg, rgba(255,255,255,.35) 320deg, #ffffff 344deg, #ffffff 360deg) !important;
+            filter:drop-shadow(0 0 4px rgba(255,255,255,.9)) !important;
+        }
+        div[data-testid="stDialog"]:has(.pend-root) > div:first-child::after {
+            background:conic-gradient(from calc(var(--pop-ang) + 180deg), transparent 0deg, transparent 290deg, rgba(220,235,255,.35) 320deg, #dcebff 344deg, #ffffff 360deg) !important;
+            filter:drop-shadow(0 0 4px rgba(220,235,255,.9)) !important;
+        }
+        div[data-testid="stDialog"]:has(.pend-root) .pend-card {
+            background:rgba(255,255,255,.08) !important; border:1px solid rgba(255,255,255,.45) !important;
+            border-radius:16px !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 4px 14px rgba(0,0,0,.3) !important;
+            -webkit-backdrop-filter:blur(10px) saturate(150%); backdrop-filter:blur(10px) saturate(150%);
+        }
+        div[data-testid="stDialog"]:has(.pend-root) [data-testid="stForm"] {
+            background:rgba(255,255,255,.06) !important; border:1px solid rgba(255,255,255,.45) !important;
+            border-radius:22px !important; padding:14px !important;
+            -webkit-backdrop-filter:blur(12px) saturate(150%); backdrop-filter:blur(12px) saturate(150%);
+        }
+        div[data-testid="stDialog"]:has(.pend-root) [data-testid="stTextInput"] > div > div {
+            background:rgba(255,255,255,.08) !important; border:1px solid rgba(255,255,255,.5) !important; border-radius:14px !important;
+        }
+        div[data-testid="stDialog"]:has(.pend-root) [data-testid="stTextInput"] [data-baseweb="input"],
+        div[data-testid="stDialog"]:has(.pend-root) [data-testid="stTextInput"] [data-baseweb="base-input"] { background:transparent !important; }
         </style>
         """,
         unsafe_allow_html=True,
