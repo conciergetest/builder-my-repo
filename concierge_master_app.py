@@ -2790,12 +2790,12 @@ html body [data-testid="stMainBlockContainer"], html body .main, html body .bloc
 }
 /* bg.avif solo hasta la linea roja (530px); debajo queda negro */
 html::before {
-  content:""; position:fixed; top:0; left:0; width:100vw; height:530px; z-index:-1; pointer-events:none;
+  content:""; position:absolute; top:0; left:0; width:100vw; height:530px; z-index:-1; pointer-events:none;
   background: url("__GLASS_BG__") center / cover no-repeat;
 }
-/* FRED WAYNE fijo a la linea negra (pseudo del html: no se mueve con el scroll) */
+/* FRED WAYNE anclado a la linea negra: mismo sistema de coordenadas del documento, se mueve con el scroll */
 html:has(.fw-brand)::after {
-  content:"FRED WAYNE"; position:fixed; top:530px; left:563px; transform:translateY(-80%); z-index:5; pointer-events:none;
+  content:"FRED WAYNE"; position:absolute; top:530px; left:563px; transform:translateY(-80%); z-index:5; pointer-events:none;
   font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1; white-space:nowrap;
   color:transparent; -webkit-text-fill-color:transparent;
   background:url("__FW_BG__") center / 260% auto repeat; -webkit-background-clip:text; background-clip:text;
@@ -10397,6 +10397,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
