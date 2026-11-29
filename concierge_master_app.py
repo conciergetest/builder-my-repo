@@ -1,7 +1,5 @@
 """Concierge Master — Streamlit + Supabase.
 
-I"""Concierge Master — Streamlit + Supabase.
-
 Instalación:
     pip install -r requirements_streamlit.txt
 Ejecución:
@@ -10413,6 +10411,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
