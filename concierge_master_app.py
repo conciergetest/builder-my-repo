@@ -6566,7 +6566,7 @@ CALC_FRAME_CSS = """
 <style>
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y) {
     background: url("__FRAME__") center / 100% 100% no-repeat !important;
-    border: none !important; box-shadow: none !important; border-radius: 0 !important;
+    border: none !important; box-shadow: none !important; border-radius: 0 !important; position: relative !important;
     width: min(520px, 94vw) !important; max-width: min(520px, 94vw) !important;
     aspect-ratio: 992 / 1087 !important; height: auto !important; padding: 0 !important;
     overflow: hidden !important; background-color: transparent !important;
@@ -10641,6 +10641,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
