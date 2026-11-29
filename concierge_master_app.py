@@ -6577,13 +6577,13 @@ html body div[data-testid="stDialog"]:has(.st-key-calc_box) h2,
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) h2::before { display: none !important; }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child > div { height: 100% !important; }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="Close"] {
-    position: absolute !important; left: calc(92.5% - 18px) !important; top: calc(7.8% - 18px) !important;
+    position: absolute !important; left: calc(92.3% - 18px) !important; top: calc(7.5% - 18px) !important;
     right: auto !important; width: 36px !important; height: 36px !important; min-height: 36px !important;
     background: transparent !important; border: none !important; box-shadow: none !important;
     color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box {
-    position: absolute !important; left: 5.6%; top: 14%; width: 88.6%; height: 79.8%;
+    position: absolute !important; left: 6.76%; top: 8.0%; width: 87.3%; height: 83.5%;
     margin: 0 !important; padding: 0 !important; overflow: hidden !important; z-index: 5;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box iframe {
@@ -6600,7 +6600,7 @@ def calculator_dialog() -> None:
     """Calculadora dentro del marco HUD (fondo del popup = marco)."""
     st.markdown(CALC_FRAME_CSS.replace("__FRAME__", _calc_frame_uri()), unsafe_allow_html=True)
     with st.container(key="calc_box"):
-        st.components.v1.html(CALCULATOR_HTML, height=460, scrolling=False)
+        st.components.v1.html(CALCULATOR_HTML, height=476, scrolling=False)
 
 
 CALENDAR_HTML = """
@@ -10641,6 +10641,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
