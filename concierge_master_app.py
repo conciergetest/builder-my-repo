@@ -2793,8 +2793,16 @@ html::before {
   content:""; position:fixed; top:0; left:0; width:100vw; height:530px; z-index:-1; pointer-events:none;
   background: url("__GLASS_BG__") center / cover no-repeat;
 }
+/* FRED WAYNE fijo a la linea negra (pseudo del html: no se mueve con el scroll) */
+html:has(.fw-brand)::after {
+  content:"FRED WAYNE"; position:fixed; top:530px; left:563px; transform:translateY(-80%); z-index:5; pointer-events:none;
+  font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1; white-space:nowrap;
+  color:transparent; -webkit-text-fill-color:transparent;
+  background:url("__FW_BG__") center / 260% auto repeat; -webkit-background-clip:text; background-clip:text;
+  animation:fwMove 9s linear infinite; filter:drop-shadow(0 0 6px rgba(212,175,55,.45));
+}
 </style>
-""".replace("__GLASS_BG__", GLASS_BG_URL)
+""".replace("__GLASS_BG__", GLASS_BG_URL).replace("__FW_BG__", FW_BG_URL)
 st.markdown(APP_BG_CSS, unsafe_allow_html=True)
 
 
@@ -9751,7 +9759,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
     with _c_brand:
         st.markdown(
             "<style>"
-            ".fw-brand { font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1;"
+            ".fw-brand { display:none; font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1;"
             " position:fixed; top:530px; left:563px; transform:translateY(-80%); z-index:5; pointer-events:none; text-align:left; white-space:nowrap; color:transparent; -webkit-text-fill-color:transparent;"
             " background:url(\"" + FW_BG_URL + "\") center / 260% auto repeat;"
             " -webkit-background-clip:text; background-clip:text; animation:fwMove 9s linear infinite;"
@@ -10389,6 +10397,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
