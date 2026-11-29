@@ -142,6 +142,17 @@ def _login_icon_uri() -> str:
         return "data:image/webp;base64," + base64.b64encode(_fh.read()).decode("utf-8")
 
 
+LOGIN_WINDOW_BG_NAME = "WindowBG.avif"
+
+
+def _login_window_bg_uri() -> str:
+    _pth = os.path.join(os.path.dirname(os.path.abspath(__file__)), LOGIN_WINDOW_BG_NAME)
+    if not os.path.isfile(_pth):
+        return ""
+    with open(_pth, "rb") as _fh:
+        return "data:image/avif;base64," + base64.b64encode(_fh.read()).decode("utf-8")
+
+
 def _login_db():
     return create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
 
@@ -647,11 +658,15 @@ def check_password() -> bool:
               radial-gradient(ellipse at 50% 35%, rgba(212,175,55,.10) 0%, rgba(0,0,0,0) 55%),
               #0b0a08 !important;
         }
+        .stApp::before {
+            content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+            background:url(""" + _login_window_bg_uri() + """) center / cover no-repeat #0b0a08;
+        }
         .st-key-login_card {
             max-width:520px !important; margin:7vh auto 0 auto !important; padding:0 0 34px 0 !important;
             border:1px solid rgba(255,255,255,.55) !important; border-radius:28px !important;
-            background:linear-gradient(135deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.05) 45%, rgba(255,255,255,.12) 100%) !important;
-            -webkit-backdrop-filter:blur(22px) saturate(150%) !important; backdrop-filter:blur(22px) saturate(150%) !important;
+            background:linear-gradient(135deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 45%, rgba(255,255,255,.10) 100%), rgba(10,10,14,.22) !important;
+            -webkit-backdrop-filter:blur(14px) saturate(160%) !important; backdrop-filter:blur(14px) saturate(160%) !important;
             box-shadow: 0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 30px rgba(255,255,255,.04) !important;
             overflow:hidden; position:relative;
         }
@@ -10415,6 +10430,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
