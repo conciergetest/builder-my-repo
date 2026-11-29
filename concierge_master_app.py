@@ -380,6 +380,11 @@ def _menu_arco_css() -> str:
         'html body div[class*="st-key-arco_btn_"] button:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--arco-c) 60%, transparent) 0%, rgba(255,255,255,.14) 100%) !important; }',
         'html body div[class*="st-key-arco_sub_"] button { background: rgba(255,255,255,.12) !important; border: 1px solid rgba(255,255,255,.45) !important; backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important; }',
         'html body div[class*="st-key-arco_sub_"] button:hover { background: rgba(255,255,255,.24) !important; }',
+        '/* X DORADA v44 */',
+        'html body div[class*="st-key-arco_btn_close"] button { background: radial-gradient(circle, rgba(255,200,40,.22) 0%, rgba(10,14,22,.55) 75%) !important; border: 2px solid #ffd54a !important; box-shadow: 0 0 8px rgba(255,200,40,.45), inset 0 0 8px rgba(255,200,40,.25) !important; backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important; transition: box-shadow .2s ease, border-color .2s ease !important; }',
+        'html body div[class*="st-key-arco_btn_close"] button p { color: #ffd54a !important; font-size: 26px !important; text-shadow: 0 0 6px rgba(255,213,74,.9), 0 0 14px rgba(255,190,0,.7) !important; transition: text-shadow .2s ease, color .2s ease !important; }',
+        'html body div[class*="st-key-arco_btn_close"] button:hover { border-color: #fff3b0 !important; box-shadow: 0 0 14px rgba(255,213,74,.95), 0 0 28px rgba(255,190,0,.7), inset 0 0 12px rgba(255,213,74,.45) !important; }',
+        'html body div[class*="st-key-arco_btn_close"] button:hover p { color: #fff3b0 !important; text-shadow: 0 0 8px #ffe066, 0 0 18px #ffb300, 0 0 26px rgba(255,179,0,.8) !important; }',
     ]
     css = [c.replace("__ARCO_BG__", GLASS_BG_URL) for c in css]
     return "<style>" + "\n".join(css) + "</style>"
@@ -10403,6 +10408,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
