@@ -8278,6 +8278,7 @@ def pending_dialog() -> None:
     st.markdown(
         """
         <i class="pend-root" hidden></i>
+        <div class="pend-dots"><i class="pd-r"></i><i class="pd-y"></i><i class="pd-g"></i></div>
         <style>
         .pend-card {
             display:flex; align-items:center; gap:14px; margin:0 0 10px 0; padding:12px 18px;
@@ -8291,6 +8292,13 @@ def pending_dialog() -> None:
             min-height:44px !important; padding:0 !important;
         }
         [class*="st-key-pending_del_"] button:hover { background:#E11D48 !important; color:#fff !important; }
+        div[data-testid="stDialog"]:has(.pend-root) > div:first-child { position:relative !important; }
+        div[data-testid="stDialog"] div.element-container:has(.pend-dots) { position:static !important; }
+        div[data-testid="stDialog"] .pend-dots { position:absolute; top:11px; left:14px; display:flex; gap:7px; z-index:60; pointer-events:none; }
+        div[data-testid="stDialog"] .pend-dots i { width:10px; height:10px; border-radius:50%; display:block; box-shadow:inset 0 0 0 1px rgba(0,0,0,.25), 0 0 6px rgba(255,255,255,.25); }
+        div[data-testid="stDialog"] .pend-dots .pd-r { background:#ff5f57; }
+        div[data-testid="stDialog"] .pend-dots .pd-y { background:#febc2e; }
+        div[data-testid="stDialog"] .pend-dots .pd-g { background:#28c840; }
         /* Estilo vidrio (igual que el login): solo borde, esquinas y blur. El background del popup no cambia. */
         div[data-testid="stDialog"]:has(.pend-root) > div:first-child {
             border:1px solid rgba(255,255,255,.55) !important; border-radius:28px !important;
@@ -10464,6 +10472,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
