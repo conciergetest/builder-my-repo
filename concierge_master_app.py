@@ -2826,7 +2826,7 @@ html body div[data-testid="stDialog"] > div:first-child:not(#_pb_x):not(#_pb_y) 
 }
 html body div[data-testid="stDialog"] > div:first-child:not(#_pb_x):not(#_pb_y)::before,
 html body div[data-testid="stDialog"] > div:first-child:not(#_pb_x):not(#_pb_y)::after {
-    border-radius: 28px !important;
+    border-radius: 28px !important; pointer-events: none !important;
 }
 html body div[data-testid="stDialog"] > div:first-child:not(#_pb_x):not(#_pb_y)::before {
     background: conic-gradient(from var(--pop-ang), transparent 0deg, transparent 290deg, rgba(255,255,255,.35) 320deg, #ffffff 344deg, #ffffff 360deg) !important;
@@ -2867,6 +2867,10 @@ html body div[data-testid="stDialog"]:not(:has(.pend-root)) h1,
 html body div[data-testid="stDialog"]:not(:has(.pend-root)) h2,
 html body div[data-testid="stDialog"]:not(:has(.pend-root)) h3 {
     color: #ffffff !important; text-shadow: 0 1px 6px rgba(0,0,0,.65) !important;
+}
+/* La X de cerrar debe quedar encima del titulo (h2 es relative) */
+html body div[data-testid="stDialog"] button[aria-label="Close"] {
+    z-index: 1000 !important; pointer-events: auto !important;
 }
 html body div[data-testid="stDialog"]:not(:has(.pend-root)) [data-testid="stWidgetLabel"] p,
 html body div[data-testid="stDialog"]:not(:has(.pend-root)) [data-testid="stWidgetLabel"] label,
@@ -10554,6 +10558,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
