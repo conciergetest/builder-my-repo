@@ -9738,13 +9738,28 @@ def render_dashboard(df: pd.DataFrame) -> None:
         "</style>",
         unsafe_allow_html=True,
     )
-    st.text_input(
-        "Búsqueda rápida",
-        key="global_search",
-        placeholder="🔍 Buscar por nombre, teléfono, reserva, VIP, Relaxury...",
-        label_visibility="collapsed",
-        on_change=st.rerun,
-    )
+    _c_busq, _c_brand = st.columns([5, 4], vertical_alignment="center")
+    with _c_busq:
+        st.text_input(
+            "Búsqueda rápida",
+            key="global_search",
+            placeholder="🔍 Buscar por nombre, teléfono, reserva, VIP, Relaxury...",
+            label_visibility="collapsed",
+            on_change=st.rerun,
+        )
+    with _c_brand:
+        st.markdown(
+            "<style>"
+            ".fw-brand { font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1;"
+            " text-align:center; white-space:nowrap; color:transparent; -webkit-text-fill-color:transparent;"
+            " background:url(\"" + GLASS_BG_URL + "\") center / 260% auto repeat;"
+            " -webkit-background-clip:text; background-clip:text; animation:fwMove 9s linear infinite;"
+            " filter:drop-shadow(0 0 6px rgba(212,175,55,.45)); }"
+            "@keyframes fwMove { from { background-position:0% 50%; } to { background-position:100% 50%; } }"
+            "</style>"
+            '<div class="fw-brand">FRED WAYNE</div>',
+            unsafe_allow_html=True,
+        )
     filtered, filters = apply_filters(df)
 
     if filters:
@@ -10371,3 +10386,4 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
