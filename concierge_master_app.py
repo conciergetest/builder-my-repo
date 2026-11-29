@@ -3504,6 +3504,10 @@ MENU_POP_CSS = """
 div[data-testid="stDialog"]:has(.st-key-menu_pop) > div:first-child { background: #050812 !important; }
 .st-key-menu_pop .mn-sec { margin-bottom: 18px !important; }
 .st-key-menu_pop [data-testid="stVerticalBlock"] { gap: 0.6rem; }
+/* MENU MENU VIDRIO */
+.st-key-menu_pop { background: linear-gradient(160deg, rgba(40,110,200,.45) 0%, rgba(10,40,95,.55) 100%) !important; border: 1px solid rgba(255,255,255,.35) !important; border-radius: 22px !important; box-shadow: 0 8px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35) !important; backdrop-filter: blur(16px) saturate(160%) !important; -webkit-backdrop-filter: blur(16px) saturate(160%) !important; }
+div[data-testid="stDialog"]:has(.st-key-menu_pop) > div:first-child { background: rgba(8,22,48,.35) !important; backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important; }
+.st-key-menu_pop :is(.st-key-pop_mn_ops,.st-key-pop_mn_tools,.st-key-pop_mn_services,.st-key-pop_mn_quick) button { background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.08)) !important; border: 1px solid rgba(255,255,255,.45) !important; border-radius: 14px !important; color: #f2fbff !important; backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; }
 </style>
 """
 
@@ -10397,6 +10401,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
