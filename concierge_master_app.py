@@ -4164,6 +4164,10 @@ def render_occupancy_panel(df: pd.DataFrame) -> None:
         ".st-key-occ_wrap, .st-key-occ_back { backface-visibility:hidden !important; -webkit-backface-visibility:hidden !important;"
         " transition:transform .7s cubic-bezier(.4,.2,.2,1); }"
         ".st-key-occ_wrap { transform:perspective(1000px) rotateY(" + rot_front + "deg) !important; }"
+        ".st-key-occ_wrap { visibility:" + ("hidden" if flipped else "visible") + " !important;"
+        " transition:transform .7s cubic-bezier(.4,.2,.2,1), visibility 0s linear " + (".35s" if flipped else "0s") + " !important; }"
+        ".st-key-occ_back { visibility:" + ("visible" if flipped else "hidden") + " !important;"
+        " transition:transform .7s cubic-bezier(.4,.2,.2,1), visibility 0s linear " + ("0s" if flipped else ".35s") + " !important; }"
         ".st-key-occ_back { position:absolute !important; top:0; right:0; width:480px; height:282px; box-sizing:border-box;"
         " margin-top:14px; padding:16px 20px 14px; border:1px solid #1e9bff55; border-radius:12px;"
         " background:linear-gradient(135deg,#1e9bff14 0%,#05080f 85%); box-shadow:0 0 10px rgba(30,155,255,.15);"
@@ -10558,6 +10562,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
