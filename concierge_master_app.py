@@ -9752,7 +9752,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
         st.markdown(
             "<style>"
             ".fw-brand { font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1;"
-            " position:fixed; top:530px; left:563px; transform:translateY(-50%); z-index:5; pointer-events:none; text-align:left; white-space:nowrap; color:transparent; -webkit-text-fill-color:transparent;"
+            " position:fixed; top:530px; left:563px; transform:translateY(-80%); z-index:5; pointer-events:none; text-align:left; white-space:nowrap; color:transparent; -webkit-text-fill-color:transparent;"
             " background:url(\"" + FW_BG_URL + "\") center / 260% auto repeat;"
             " -webkit-background-clip:text; background-clip:text; animation:fwMove 9s linear infinite;"
             " filter:drop-shadow(0 0 6px rgba(212,175,55,.45)); }"
@@ -10389,5 +10389,6 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
