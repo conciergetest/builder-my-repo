@@ -6565,7 +6565,7 @@ def _calc_frame_uri() -> str:
 CALC_FRAME_CSS = """
 <style>
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y) {
-    background: url("__FRAME__") center / 100% 100% no-repeat !important;
+    background: none !important;
     border: none !important; box-shadow: none !important; border-radius: 0 !important; position: relative !important;
     width: min(520px, 94vw) !important; max-width: min(520px, 94vw) !important;
     aspect-ratio: 992 / 1087 !important; height: auto !important; padding: 0 !important;
@@ -6583,14 +6583,20 @@ html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="C
     color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box {
-    position: absolute !important; left: 6.76%; top: 8.0%; width: 87.3%; height: 83.5%;
-    margin: 0 !important; padding: 0 !important; overflow: hidden !important; z-index: 5;
+    position: absolute !important; left: 5.5%; top: 6.8%; width: 90.0%; height: 86.4%;
+    margin: 0 !important; padding: 0 !important; overflow: visible !important; z-index: 5;
+}
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box::after {
+    content: "" !important; display: block !important; position: absolute !important;
+    left: -6.111%; top: -7.870%; width: 111.111%; height: 115.741%;
+    background: url("__FRAME__") center / 100% 100% no-repeat !important;
+    pointer-events: none !important; z-index: 6 !important;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box iframe {
-    width: 100% !important; height: 100% !important; display: block; border: 0;
+    width: 100% !important; height: 100% !important; display: block; border: 0; overflow: hidden !important;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box [data-testid="stElementContainer"],
-html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box [data-testid="stIFrame"] { width: 100% !important; height: 100% !important; }
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box [data-testid="stIFrame"] { width: 100% !important; height: 100% !important; overflow: visible !important; }
 </style>
 """
 
@@ -10641,6 +10647,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
