@@ -2861,6 +2861,45 @@ html body div[data-testid="stDialog"] [data-testid="stFormSubmitButton"] button:
 """
 st.markdown(POPUP_GLASS_CSS, unsafe_allow_html=True)
 
+
+# ===== Marco AppFrame para TODOS los popups (st.dialog), excepto la calculadora =====
+# El marco se pinta como border-image (esquinas fijas, centro estirado).
+APP_FRAME_FILE = "AppFrame.avif"
+
+def _app_frame_uri() -> str:
+    """Lee AppFrame.avif junto a la app y devuelve data URI (no va embebido en el .py)."""
+    _pth = os.path.join(os.path.dirname(os.path.abspath(__file__)), APP_FRAME_FILE)
+    if not os.path.isfile(_pth):
+        return ""
+    with open(_pth, "rb") as _fh:
+        return "data:image/avif;base64," + base64.b64encode(_fh.read()).decode("utf-8")
+
+APP_FRAME_CSS = """
+<style>
+html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) > div:first-child:not(#_pb_x):not(#_pb_y) {
+    background: linear-gradient(160deg, #0e1a36 0%, #070d1f 100%) !important; background-color: #070d1f !important;
+    background-clip: padding-box !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    box-shadow: none !important; border-radius: 0 !important; position: relative !important;
+    border-style: solid !important; border-color: transparent !important;
+    border-width: 47px 33px 51px 36px !important;
+    border-image: url("__FRAME__") 104 72 112 80 fill stretch !important;
+}
+html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) > div:first-child:not(#_pb_x):not(#_pb_y)::before,
+html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) > div:first-child:not(#_pb_x):not(#_pb_y)::after { display: none !important; }
+html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) h2::before { display: none !important; }
+html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) [data-testid="stCaptionContainer"],
+html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) [data-testid="stCaptionContainer"] p { color: rgba(220,235,255,.88) !important; }
+html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) button[aria-label="Close"] {
+    position: absolute !important; left: calc(92.3% - 18px) !important; top: calc(7.5% - 18px) !important;
+    right: auto !important; width: 36px !important; height: 36px !important; min-height: 36px !important;
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
+}
+</style>
+"""
+st.markdown(APP_FRAME_CSS.replace("__FRAME__", _app_frame_uri()), unsafe_allow_html=True)
+
 POPUP_TEXT_CSS = """
 <style>
 html body div[data-testid="stDialog"]:not(:has(.pend-root)) h1,
@@ -10647,6 +10686,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
