@@ -1272,7 +1272,7 @@ st.markdown(
         box-shadow: 0 0 8px rgba(0,229,255,.35), 0 0 20px rgba(0,229,255,.10) !important;
     }
     /* Botones de TODOS los popups con el estilo neón de los botones de la app (excepto el MENÚ y el Reporte, que ya tienen su estilo) */
-    div[data-testid="stDialog"]:not(:has(.st-key-menu_pop)):not(:has(.occ-detail-title)):not(:has(.st-key-occ_wrap)):not(:has(.notas-root)):not(:has(.st-key-guest_mini_panel)) [data-testid="stButton"] button {
+    div[data-testid="stDialog"]:not(:has(.st-key-menu_pop)):not(:has(.occ-detail-title)):not(:has(.st-key-occ_wrap)):not(:has(.notas-root)):not(:has(.st-key-guest_mini_panel)) [data-testid="stButton"] button:not([class*="checkin_cal_hit_"] button):not([class*="checkin_cal_miss_"] button):not([class*="checkin_cal_today_"] button):not([class*="checkin_cal_sel_"] button) {
         display:flex !important; align-items:center !important; justify-content:center !important;
         min-height:42px !important; padding:0 20px !important; border-radius:999px !important;
         border:2px solid #00e5ff !important;
@@ -1284,7 +1284,7 @@ st.markdown(
         box-shadow:0 0 3px #00e5ff, 0 0 9px rgba(0,229,255,.3), inset 0 0 8px rgba(0,229,255,.18) !important;
         transition:box-shadow .2s ease !important;
     }
-    div[data-testid="stDialog"]:not(:has(.st-key-menu_pop)):not(:has(.occ-detail-title)):not(:has(.st-key-occ_wrap)):not(:has(.notas-root)):not(:has(.st-key-guest_mini_panel)) [data-testid="stButton"] button:hover {
+    div[data-testid="stDialog"]:not(:has(.st-key-menu_pop)):not(:has(.occ-detail-title)):not(:has(.st-key-occ_wrap)):not(:has(.notas-root)):not(:has(.st-key-guest_mini_panel)) [data-testid="stButton"] button:hover:not([class*="checkin_cal_hit_"] button):not([class*="checkin_cal_miss_"] button):not([class*="checkin_cal_today_"] button):not([class*="checkin_cal_sel_"] button) {
         box-shadow:0 0 4px #00e5ff, 0 0 14px rgba(0,229,255,.4), inset 0 0 10px rgba(0,229,255,.25) !important;
         color:#ffffff !important;
     }
@@ -2846,13 +2846,13 @@ html body div[data-testid="stDialog"]:not(:has(.pend-root)) h2::before {
 }
 html body div[data-testid="stDialog"]:not(:has(.pend-root)) h2 { position: relative !important; }
 /* Botones de vidrio blanco en todos los popups (excepto el trash rojo de Pending) */
-html body div[data-testid="stDialog"] [data-testid="stButton"] button:not(#_pb_x):not(#_pb_y):not([class*="pending_del_"] button),
+html body div[data-testid="stDialog"] [data-testid="stButton"] button:not(#_pb_x):not(#_pb_y):not([class*="pending_del_"] button):not([class*="checkin_cal_hit_"] button):not([class*="checkin_cal_miss_"] button):not([class*="checkin_cal_today_"] button):not([class*="checkin_cal_sel_"] button),
 html body div[data-testid="stDialog"] [data-testid="stFormSubmitButton"] button:not(#_pb_x):not(#_pb_y) {
     background: rgba(255,255,255,.10) !important; border: 1px solid rgba(255,255,255,.6) !important; border-radius: 14px !important;
     color: #ffffff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 12px rgba(0,0,0,.25) !important;
     -webkit-backdrop-filter: blur(10px) saturate(150%) !important; backdrop-filter: blur(10px) saturate(150%) !important;
 }
-html body div[data-testid="stDialog"] [data-testid="stButton"] button:hover:not(#_pb_x):not(#_pb_y),
+html body div[data-testid="stDialog"] [data-testid="stButton"] button:hover:not(#_pb_x):not(#_pb_y):not([class*="checkin_cal_hit_"] button):not([class*="checkin_cal_miss_"] button):not([class*="checkin_cal_today_"] button):not([class*="checkin_cal_sel_"] button),
 html body div[data-testid="stDialog"] [data-testid="stFormSubmitButton"] button:hover:not(#_pb_x):not(#_pb_y) {
     background: rgba(255,255,255,.22) !important; border-color: rgba(255,255,255,.85) !important;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 16px rgba(0,0,0,.3) !important;
@@ -10718,6 +10718,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
