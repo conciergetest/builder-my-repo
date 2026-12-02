@@ -3928,6 +3928,66 @@ def concierge_services_dialog() -> None:
                 _menu_go(open_checkin_dia=True)
 
 
+FX_API_URL = "https://open.er-api.com/v6/latest/USD"
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fx_usd_crc_rate():
+    """Tipo de cambio USD -> CRC (referencia de mercado). Se refresca cada hora."""
+    try:
+        import urllib.request
+        req = urllib.request.Request(FX_API_URL, headers={"User-Agent": "concierge-app"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return float(data["rates"]["CRC"]), str(data.get("time_last_update_utc", ""))[:16]
+    except Exception:
+        return None
+
+
+@st.dialog("💱 TIPO DE CAMBIO", width="small")
+def tipo_cambio_dialog() -> None:
+    """Popup: tipo de cambio actual USD/CRC y conversion en ambos sentidos."""
+    fx = fx_usd_crc_rate()
+    if fx is None:
+        st.warning("No pude obtener el tipo de cambio ahora. Intenta de nuevo en un momento.")
+        return
+    rate, updated = fx
+    st.markdown(
+        "<div style=\"font:700 22px 'Segoe UI',Arial,sans-serif;color:#ffd84a;\">1 USD = ₡" + f"{rate:,.2f}" + "</div>"
+        "<div style=\"font:400 12px 'Segoe UI',Arial,sans-serif;color:#9fb3c8;margin-bottom:12px;\">"
+        "Referencia de mercado · actualizado " + html.escape(updated) + " UTC</div>",
+        unsafe_allow_html=True,
+    )
+    st.markdown("<div style=\"font:700 14px 'Segoe UI',Arial,sans-serif;color:#00e5ff;letter-spacing:1px;margin:10px 0 4px 0;\">DÓLARES → COLONES</div>", unsafe_allow_html=True)
+    usd = st.number_input("Monto en USD ($)", min_value=0.0, value=100.0, step=1.0, format="%.2f", key="fx_usd_in")
+    st.markdown(
+        "<div style=\"font:700 20px 'Segoe UI',Arial,sans-serif;color:#e9f3ff;margin:2px 0 14px 0;\">= ₡" + f"{usd * rate:,.2f}" + "</div>",
+        unsafe_allow_html=True,
+    )
+    st.markdown("<div style=\"font:700 14px 'Segoe UI',Arial,sans-serif;color:#00e5ff;letter-spacing:1px;margin:10px 0 4px 0;\">COLONES → DÓLARES</div>", unsafe_allow_html=True)
+    crc = st.number_input("Monto en colones (₡)", min_value=0.0, value=10000.0, step=500.0, format="%.2f", key="fx_crc_in")
+    st.markdown(
+        "<div style=\"font:700 20px 'Segoe UI',Arial,sans-serif;color:#e9f3ff;margin:2px 0 0 0;\">= $" + f"{crc / rate:,.2f}" + "</div>",
+        unsafe_allow_html=True,
+    )
+
+
+def _fx_button() -> None:
+    """Icono flotante 💱 (abajo a la derecha) que abre el popup de tipo de cambio."""
+    st.markdown(
+        "<style>"
+        'div[class*="st-key-fx_fab"] { position:fixed !important; right:22px !important; bottom:22px !important; width:auto !important; z-index:999 !important; margin:0 !important; }'
+        'div[class*="st-key-fx_fab"] [data-testid="stButton"] { width:auto !important; }'
+        'div[class*="st-key-fx_fab"] button { width:54px !important; height:54px !important; min-height:54px !important; border-radius:50% !important; padding:0 !important; font-size:24px !important; '
+        'background:radial-gradient(circle, #2a2000 0%, #0b0b0b 75%) !important; border:2px solid #ffd54a !important; box-shadow:0 0 14px rgba(255,213,74,.55) !important; }'
+        "</style>",
+        unsafe_allow_html=True,
+    )
+    with st.container(key="fx_fab"):
+        if st.button("💱", key="fx_open_btn", help="Tipo de cambio USD / CRC"):
+            tipo_cambio_dialog()
+
+
 GUEST_MINI_ACTIONS = GLASS_ACTIONS[:6]  # NUEVA, IMPORTAR, EXPORTAR, REPORTE, AGENDA, P. DINNING
 
 GUEST_MINI_CSS = (
@@ -10363,6 +10423,9 @@ if st.session_state.pop("open_pending", False):
 if st.session_state.pop("open_recognition", False):
     recognition_dialog()
 
+# Icono flotante del tipo de cambio.
+_fx_button()
+
 # Auto-abrir el contador compartido.
 if st.session_state.pop("open_shared_counter", False):
     shared_counter_dialog()
@@ -10720,6 +10783,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
