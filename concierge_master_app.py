@@ -4905,10 +4905,11 @@ def _edit_reservation_form(reservation: dict, context: str = "page") -> None:
     )
     info_text_key = field_key("information")
     info_category_key = field_key("information_category")
-    info_text = third[1].text_input(
+    info_text = third[1].text_area(
         "Information",
         value=str(reservation.get("info", "") or ""),
         key=info_text_key,
+        height=120,
     )
     info_category = third[2].selectbox(
         "Categoría",
@@ -9219,6 +9220,7 @@ GRID_CSS = {
     ".selected-transparent .ag-cell": {"color": "#e6f3fb !important", "font-weight": "800 !important"},
 
     ".ag-paging-panel": {"border-top": "none !important", "background-color": "#050505 !important", "color": "#cceaf6 !important"},
+    ".ag-body, .ag-body-viewport, .ag-body-horizontal-scroll, .ag-body-horizontal-scroll-viewport, .ag-body-horizontal-scroll-container": {"background-color": "#050505 !important"},
     ".ag-header-icon": {"display": "none !important"},
 }
 
@@ -9264,15 +9266,18 @@ def format_integerish(value) -> str:
     return str(int(number)) if number.is_integer() else text
 
 
+GRID_LOGO_STRIP_PX = 112
+
+
 @st.cache_data(show_spinner=False)
 def _grid_logo_uri() -> str | None:
-    """Logo Waldorf reducido (PNG base64) para el espacio vacío del grid."""
+    """Logo Waldorf reducido (PNG base64) para la franja fija bajo la grilla."""
     b64 = _waldorf_logo_b64()
     if not b64:
         return None
     from PIL import Image
     img = Image.open(BytesIO(base64.b64decode(b64))).convert("RGBA")
-    ancho = 360
+    ancho = 240
     alto = max(1, round(img.height * ancho / img.width))
     img = img.resize((ancho, alto), Image.LANCZOS)
     out = BytesIO()
@@ -9281,32 +9286,26 @@ def _grid_logo_uri() -> str | None:
 
 
 def _grid_fit_js(logo_b64: str | None) -> str:
-    """Función JS del grid: pinta el espacio vacío bajo las filas en oscuro y
-    ubica el logo ahí, escalado al alto que queda libre."""
+    """Función JS del grid: agrega una franja fija al final del grid (fuera del
+    área de scroll de las filas) donde siempre se ve el logo, sin importar
+    cuántas reservas haya."""
     img_tag = (
         "var img=document.createElement('img');"
         "img.src='data:image/png;base64," + logo_b64.replace('/', '\\/') + "';"
-        "img.style.cssText='max-height:100%;max-width:70%;object-fit:contain;opacity:.9;';"
+        "img.style.cssText='max-height:96px;max-width:90%;object-fit:contain;opacity:.9;';"
         "box.appendChild(img);"
     ) if logo_b64 else ""
     return (
         "function(p){"
         "var root=document.querySelector('.ag-root-wrapper');"
-        "var vp=document.querySelector('.ag-body-viewport');"
-        "if(!root||!vp||!p.api){return;}"
-        "root.style.position='relative';"
-        "var box=document.getElementById('wa-empty');"
-        "if(!box){box=document.createElement('div');box.id='wa-empty';"
-        "box.style.cssText='position:absolute;left:0;right:0;display:none;align-items:center;"
-        "justify-content:center;pointer-events:none;background:#050505;z-index:2;overflow:hidden;';"
+        "if(!root){return;}"
+        "if(document.getElementById('wa-empty')){return;}"
+        "var box=document.createElement('div');box.id='wa-empty';"
+        "box.style.cssText='position:relative;flex:0 0 " + str(GRID_LOGO_STRIP_PX) + "px;height:" + str(GRID_LOGO_STRIP_PX) + "px;"
+        "display:flex;align-items:center;justify-content:center;background:#050505;"
+        "border-top:1px solid rgba(212,175,55,.35);overflow:hidden;pointer-events:none;';"
         + img_tag +
-        "root.appendChild(box);}"
-        "var rr=root.getBoundingClientRect();var vr=vp.getBoundingClientRect();"
-        "var rowsEnd=(vr.top-rr.top)+p.api.getDisplayedRowCount()*34;"
-        "var vpBottom=vr.bottom-rr.top;"
-        "if(vpBottom-rowsEnd<30){box.style.display='none';return;}"
-        "box.style.display='flex';box.style.top=rowsEnd+'px';"
-        "box.style.bottom=(rr.bottom-vr.bottom)+'px';"
+        "root.appendChild(box);"
         "}"
     )
 
@@ -9445,7 +9444,7 @@ def render_reservations_grid(df: pd.DataFrame) -> None:
         gridOptions=builder.build(),
         custom_css=GRID_CSS,
         theme="alpine",
-        height=625,
+        height=625 + GRID_LOGO_STRIP_PX,
         fit_columns_on_grid_load=False,
         allow_unsafe_jscode=True,
         update_mode=GridUpdateMode.SELECTION_CHANGED,
@@ -10783,6 +10782,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
