@@ -2880,7 +2880,7 @@ html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) > div:first-ch
     background: linear-gradient(160deg, #0e1a36 0%, #070d1f 100%) !important; background-color: #070d1f !important;
     background-clip: padding-box !important;
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-    box-shadow: none !important; border-radius: 0 !important; position: relative !important;
+    box-shadow: none !important; border-radius: 0 !important; position: relative !important; overflow: visible !important;
     border-style: solid !important; border-color: transparent !important;
     border-width: 47px 33px 51px 36px !important;
     border-image: url("__FRAME__") 104 72 112 80 fill stretch !important;
@@ -2891,8 +2891,8 @@ html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) h2::before { d
 html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) [data-testid="stCaptionContainer"],
 html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) [data-testid="stCaptionContainer"] p { color: rgba(220,235,255,.88) !important; }
 html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) button[aria-label="Close"] {
-    position: absolute !important; left: calc(92.3% - 18px) !important; top: calc(7.5% - 18px) !important;
-    right: auto !important; width: 36px !important; height: 36px !important; min-height: 36px !important;
+    position: absolute !important; right: 6px !important; top: -15px !important;
+    left: auto !important; width: 36px !important; height: 36px !important; min-height: 36px !important;
     background: transparent !important; border: none !important; box-shadow: none !important;
     color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
 }
@@ -10686,6 +10686,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
