@@ -1139,6 +1139,8 @@ st.markdown(
     header[data-testid="stHeader"] { display: none; }
     .block-container { max-width: 100%; padding: 0 1.1rem 1.4rem; }
     [data-testid="stMainBlockContainer"] { padding-top: 0 !important; }
+    /* Contenedores de style vacios (hijos directos del bloque principal) suman gap; compensar para subir el logo */
+    [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:has(style):nth-child(-n+9) { margin-bottom: -0.45rem !important; }
     div[data-testid="stElementContainer"]:has(.wa-brand) { margin-top: -26px !important; }
     [data-testid="stVerticalBlock"] { gap: .45rem; }
     [data-testid="stTextInput"] input, [data-testid="stDateInput"] input {
@@ -2929,14 +2931,14 @@ html body, html body .stApp, html body [data-testid="stApp"], html body [data-te
 html body [data-testid="stMainBlockContainer"], html body .main, html body .block-container, html body [data-testid="stHeader"] {
   background: transparent !important;
 }
-/* bg.avif solo hasta la linea roja (530px); debajo queda negro */
+/* bg.avif solo hasta la linea roja (465px, tras subir la app); debajo queda negro */
 html::before {
-  content:""; position:absolute; top:0; left:0; width:100vw; height:530px; z-index:-1; pointer-events:none;
+  content:""; position:absolute; top:0; left:0; width:100vw; height:465px; z-index:-1; pointer-events:none;
   background: url("__GLASS_BG__") center / cover no-repeat;
 }
 /* FRED WAYNE anclado a la linea negra: mismo sistema de coordenadas del documento, se mueve con el scroll */
 html:has(.fw-brand)::after {
-  content:"FRED WAYNE"; position:absolute; top:530px; left:auto; right:24px; transform:translateY(-80%); z-index:5; pointer-events:none;
+  content:"FRED WAYNE"; position:absolute; top:465px; left:auto; right:24px; transform:translateY(-80%); z-index:5; pointer-events:none;
   font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1; white-space:nowrap;
   color:transparent; -webkit-text-fill-color:transparent;
   background:url("__FW_BG__") center / 260% auto repeat; -webkit-background-clip:text; background-clip:text;
@@ -10718,6 +10720,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
