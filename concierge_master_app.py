@@ -6640,10 +6640,42 @@ html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box [da
 """
 
 
+# ===== Borde ARRIVALS en TODOS los popups (encima del marco AppFrame / CalcFrame) =====
+# Cyan 2px + linea dorada que recorre el contorno, igual que el flip card de Arrivals By Date.
+ARRIVALS_BORDER_CSS = """
+<style>
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::before,
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::after,
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::before,
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::after {
+    display: block !important; content: "" !important; position: absolute !important; inset: 0 !important;
+    border-radius: 14px !important; padding: 3px !important; pointer-events: none !important; z-index: 50 !important;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+    -webkit-mask-composite: xor !important; mask-composite: exclude !important;
+}
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::before,
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::before {
+    background: conic-gradient(from var(--pop-ang), transparent 0deg, transparent 290deg, rgba(255,196,0,.35) 320deg, #ffc400 344deg, #fff6c2 360deg) !important;
+    filter: drop-shadow(0 0 4px rgba(255,196,0,.95)) !important; animation: pop-scan-fwd 4s linear infinite !important;
+}
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::after,
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::after {
+    background: conic-gradient(from calc(var(--pop-ang) + 180deg), transparent 0deg, transparent 290deg, rgba(255,215,90,.35) 320deg, #ffd75a 344deg, #fffbe0 360deg) !important;
+    filter: drop-shadow(0 0 4px rgba(255,215,90,.95)) !important; animation: pop-scan-rev 4s linear infinite !important;
+}
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y),
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y) {
+    border-color: #00e5ff !important; box-shadow: inset 0 0 0 2px #00e5ff, 0 0 8px rgba(0,229,255,.35), 0 0 20px rgba(0,229,255,.10) !important;
+}
+</style>
+"""
+st.markdown(ARRIVALS_BORDER_CSS, unsafe_allow_html=True)
+
 @st.dialog("🧮 Calculadora", width="small")
 def calculator_dialog() -> None:
     """Calculadora dentro del marco HUD (fondo del popup = marco)."""
     st.markdown(CALC_FRAME_CSS.replace("__FRAME__", _calc_frame_uri()), unsafe_allow_html=True)
+    st.markdown(ARRIVALS_BORDER_CSS, unsafe_allow_html=True)
     with st.container(key="calc_box"):
         st.components.v1.html(CALCULATOR_HTML, height=476, scrolling=False)
 
