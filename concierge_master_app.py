@@ -884,30 +884,6 @@ html body .st-key-main_menu_btn button {
         conic-gradient(from var(--rb-ang), #00e5ff 0deg, #ff2bd6 120deg, #00e5ff 240deg, #ff2bd6 300deg, #00e5ff 360deg) border-box !important;
     animation: rb-spin 4s linear infinite !important;
 }
-html body .st-key-glow_nav_btn_vip, html body .st-key-glow_nav_btn_guests, html body .st-key-glow_nav_btn_pending,
-html body .st-key-glow_nav_btn_tools, html body .st-key-glow_nav_btn_occ,
-html body .st-key-do_top_ico_calc, html body .st-key-do_top_ico_almanaque, html body .st-key-do_top_ico_contador,
-html body .st-key-do_top_ico_notas, html body .st-key-do_top_ico_directorio, html body .st-key-do_top_ico_box,
-html body .st-key-do_top_ico_bonus, html body .st-key-do_top_ico_guest {
-    position: relative !important;
-    isolation: isolate !important;
-}
-html body :is(.st-key-glow_nav_btn_vip, .st-key-glow_nav_btn_guests, .st-key-glow_nav_btn_pending, .st-key-glow_nav_btn_tools, .st-key-glow_nav_btn_occ,
-    .st-key-do_top_ico_calc, .st-key-do_top_ico_almanaque, .st-key-do_top_ico_contador, .st-key-do_top_ico_notas, .st-key-do_top_ico_directorio,
-    .st-key-do_top_ico_box, .st-key-do_top_ico_bonus, .st-key-do_top_ico_guest)::before {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    padding: 2px;
-    background: conic-gradient(from var(--rb-ang), #00e5ff 0deg, #ff2bd6 120deg, #00e5ff 240deg, #ff2bd6 300deg, #00e5ff 360deg);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    animation: rb-spin 4s linear infinite;
-    pointer-events: none;
-    z-index: -1;
-}
 </style>
 """
 
@@ -10844,6 +10820,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
