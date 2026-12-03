@@ -776,6 +776,7 @@ def check_password() -> bool:
             st.session_state.pop("login_info_open", None)
             st.session_state.auth_ok = True
             st.session_state.last_activity = _time.time()
+            st.session_state.login_started_at = _time.time()
             st.session_state.login_expired = False
             st.session_state.pop("login_pwd", None)
             st.rerun()
@@ -783,7 +784,12 @@ def check_password() -> bool:
             _login_registrar("failed")
             st.markdown('<div class="login-err">Clave incorrecta</div>', unsafe_allow_html=True)
     elif st.session_state.get("login_expired"):
-        st.markdown('<div class="login-err">Sesión cerrada por inactividad</div>', unsafe_allow_html=True)
+        _ult = st.session_state.get("login_started_at")
+        _ult_txt = ""
+        if _ult:
+            from datetime import datetime as _dt
+            _ult_txt = " Last login: " + _dt.fromtimestamp(_ult, LOGIN_TZ).strftime("%b %d, %Y %I:%M %p")
+        st.markdown('<div class="login-err">Session closed due to inactivity.' + _ult_txt + '</div>', unsafe_allow_html=True)
     if st.session_state.get("login_info_open"):
         with st.container(key="login_info_panel"):
             _login_info_panel()
@@ -10782,6 +10788,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
