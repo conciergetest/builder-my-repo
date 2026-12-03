@@ -812,10 +812,14 @@ def check_password() -> bool:
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
   body { margin:0; background:transparent; font-family:Segoe UI,sans-serif; text-align:center; }
-  #digital-box { display:inline-block; padding:4px 14px 3px 14px; border-radius:10px; border:2px solid #00e5ff; background:linear-gradient(180deg,#041a24,#02101a); box-shadow:0 0 10px rgba(0,229,255,.55), inset 0 0 12px rgba(0,229,255,.25); }
-  #local-clock { font-family:'Orbitron','Digital-7','Courier New',monospace; color:#7ff6ff; font-size:26px; font-weight:700; line-height:1.1; letter-spacing:2px; text-shadow:0 0 6px #00e5ff, 0 0 16px rgba(0,229,255,.8); white-space:nowrap; }
-  #local-ampm { font-size:12px; margin-left:4px; color:#7ff6ff; text-shadow:0 0 6px #00e5ff; }
-  #local-date { color:#00e5ff; font-size:14px; font-weight:700; margin-top:5px; text-transform:capitalize; }
+  @property --rb-ang { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+  @keyframes rb-spin { to { --rb-ang:360deg; } }
+  #digital-box { display:inline-block; padding:6px 22px 5px 22px; border-radius:14px; border:4px solid transparent;
+    background: linear-gradient(180deg,#041a24,#02101a) padding-box, conic-gradient(from var(--rb-ang), #00e5ff 0deg, #ff2bd6 120deg, #00e5ff 240deg, #ff2bd6 300deg, #00e5ff 360deg) border-box;
+    animation: rb-spin 4s linear infinite; box-shadow:0 0 10px rgba(0,229,255,.55), inset 0 0 12px rgba(0,229,255,.25); }
+  #local-clock { font-family:'Orbitron','Digital-7','Courier New',monospace; color:#7ff6ff; font-size:40px; font-weight:700; line-height:1.1; letter-spacing:2px; text-shadow:0 0 6px #00e5ff, 0 0 16px rgba(0,229,255,.8); white-space:nowrap; }
+  #local-ampm { font-size:18px; margin-left:6px; color:#7ff6ff; text-shadow:0 0 6px #00e5ff; }
+  #local-date { color:#00e5ff; font-size:21px; font-weight:700; margin-top:8px; text-transform:capitalize; }
 </style>
 </head>
 <body>
@@ -840,7 +844,7 @@ def check_password() -> bool:
 </body>
 </html>
             """,
-            height=100,
+            height=160,
             scrolling=False,
         )
     return False
@@ -10846,6 +10850,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
