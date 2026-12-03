@@ -877,6 +877,23 @@ html body:not(#_rb) .st-key-btn_header_reminders button, html body:not(#_rb) .st
         conic-gradient(from var(--rb-ang), #00e5ff 0deg, #ff2bd6 120deg, #00e5ff 240deg, #ff2bd6 300deg, #00e5ff 360deg) border-box !important;
     animation: rb-spin 4s linear infinite, reminderPulse 1.6s ease-in-out infinite !important;
 }
+html body:not(#_rb) .st-key-selection_actions button,
+html body:not(#_rb) .st-key-selection_actions button:hover,
+html body:not(#_rb) .st-key-selection_actions button:focus,
+html body:not(#_rb) .st-key-selection_actions button:focus-visible,
+html body:not(#_rb) .st-key-selection_actions button:active,
+html body:not(#_rb) .st-key-glow_nav {
+    border: 4px solid transparent !important;
+    background:
+        linear-gradient(90deg, #05080f 0%, #0d1320 55%, #05080f 100%) padding-box,
+        conic-gradient(from var(--rb-ang), #00e5ff 0deg, #ff2bd6 120deg, #00e5ff 240deg, #ff2bd6 300deg, #00e5ff 360deg) border-box !important;
+    animation: rb-spin 4s linear infinite !important;
+}
+html body:not(#_rb) .st-key-glow_nav {
+    background:
+        linear-gradient(120deg,#1c0a57 0%,#2e006e 45%,#14006b 75%,#08022c 100%) padding-box,
+        conic-gradient(from var(--rb-ang), #00e5ff 0deg, #ff2bd6 120deg, #00e5ff 240deg, #ff2bd6 300deg, #00e5ff 360deg) border-box !important;
+}
 html body:not(#_rb) .st-key-main_menu_btn button {
     border: 4px solid transparent !important;
     background:
@@ -10820,6 +10837,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
