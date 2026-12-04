@@ -715,8 +715,8 @@ def check_password() -> bool:
             display:flex; align-items:center; justify-content:center;
             color:#d9c27a; font-family:'Cinzel',Georgia,serif; font-size:28px; font-weight:600; letter-spacing:1px;
         }
-        .login-name { font-family:'Cinzel',Georgia,serif; color:#00e5ff; font-size:34px; text-shadow:0 0 8px rgba(0,229,255,.55); letter-spacing:2px; line-height:1.1; margin:0; }
-        .login-sub { font-family:'Cinzel',Georgia,serif; color:#ffd84a; text-shadow:0 0 6px rgba(255,216,74,.45); font-size:11.5px; letter-spacing:.6px; margin:6px 0 0 0; white-space:nowrap; }
+        .login-name { font-family:'Cinzel',Georgia,serif; color:#00e5ff; font-size:36px; text-shadow:0 0 8px rgba(0,229,255,.55); letter-spacing:2px; line-height:1.1; margin:0; }
+        .login-sub { font-family:'Cinzel',Georgia,serif; color:#ffd84a; text-shadow:0 0 6px rgba(255,216,74,.45); font-size:13px; letter-spacing:.6px; margin:6px 0 0 0; white-space:nowrap; }
         @media (max-width:480px) { .login-sub { white-space:normal !important; font-size:10px !important; letter-spacing:.2px !important; line-height:1.35; } }
         .st-key-login_card [data-testid="stForm"] { border:none !important; padding:0 34px !important; }
         .st-key-login_card [data-testid="stTextInput"] label p { color:#e8dcc0 !important; font-size:15px !important; font-family:'Cinzel',Georgia,serif; letter-spacing:.5px; }
@@ -10850,6 +10850,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
