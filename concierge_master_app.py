@@ -707,11 +707,11 @@ def check_password() -> bool:
             background:url("data:image/gif;base64,""" + (_fire_gif_b64() or "") + """") bottom center / 100% 300%; -webkit-background-clip:text; background-clip:text; }
         .login-head .login-fire { padding-bottom:4px; }
         .login-brand { display:flex; align-items:center; gap:22px; padding:0 34px; margin-bottom:26px; }
-        .login-logo .login-fire-fw { font-size:40px; font-weight:700; line-height:1; padding-bottom:4px; }
+        .login-logo .login-fire-fw { font-size:76px; font-weight:700; line-height:1; padding-bottom:4px; }
         .login-logo {
-            flex:0 0 auto; width:86px; height:86px; border-radius:50%; box-sizing:border-box;
-            border:2px solid rgba(255,255,255,.6); background:radial-gradient(circle at 50% 40%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.04) 80%);
-            box-shadow:0 0 14px rgba(255,255,255,.18), inset 0 0 12px rgba(255,255,255,.12);
+            flex:0 0 auto; width:auto; height:auto; border-radius:0; box-sizing:border-box;
+            border:none; background:none;
+            box-shadow:none;
             display:flex; align-items:center; justify-content:center;
             color:#d9c27a; font-family:'Cinzel',Georgia,serif; font-size:28px; font-weight:600; letter-spacing:1px;
         }
@@ -10850,6 +10850,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
