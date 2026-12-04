@@ -707,6 +707,7 @@ def check_password() -> bool:
             background:url("data:image/gif;base64,""" + (_fire_gif_b64() or "") + """") bottom center / 100% 300%; -webkit-background-clip:text; background-clip:text; }
         .login-head .login-fire { padding-bottom:4px; }
         .login-brand { display:flex; align-items:center; gap:22px; padding:0 34px; margin-bottom:26px; }
+        .login-brand > div { text-align:center; }
         .login-logo .login-fire-fw { font-size:76px; font-weight:700; line-height:1; padding-bottom:4px; }
         .login-logo {
             flex:0 0 auto; width:auto; height:auto; border-radius:0; box-sizing:border-box;
@@ -10850,48 +10851,4 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
