@@ -4367,6 +4367,20 @@ def _ver_info_go(delta: int) -> None:
         st.query_params["sel_id"] = str(recs[idx].get("id"))
 
 
+VER_INFO_HOVER_CSS = """<style>
+/* VER INFO: << >> y CERRAR se vuelven dorados al pasar el mouse (mismo efecto que Guest Services) */
+html body div[data-testid="stDialog"]:has(.st-key-ver_info_prev) div[class*="st-key-ver_info_prev"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z),
+html body div[data-testid="stDialog"]:has(.st-key-ver_info_prev) div[class*="st-key-ver_info_next"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z),
+html body div[data-testid="stDialog"]:has(.st-key-ver_info_prev) div[class*="st-key-close_ver_info_dialog"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z) {
+  background:linear-gradient(90deg,#fff6c4,#ffe27a) !important; border-color:#ffd84a !important;
+  color:#1a1400 !important; text-shadow:none !important; box-shadow:0 0 14px rgba(255,216,74,.7) !important;
+}
+html body div[data-testid="stDialog"]:has(.st-key-ver_info_prev) div[class*="st-key-ver_info_prev"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z) p,
+html body div[data-testid="stDialog"]:has(.st-key-ver_info_prev) div[class*="st-key-ver_info_next"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z) p,
+html body div[data-testid="stDialog"]:has(.st-key-ver_info_prev) div[class*="st-key-close_ver_info_dialog"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z) p { color:#1a1400 !important; }
+</style>"""
+
+
 @st.dialog("👤 Información de la Reservación", width="large")
 def ver_info_dialog() -> None:
     """VER INFO: solo lectura, con << >> para recorrer las reservas visibles y copiar campos."""
@@ -4376,6 +4390,7 @@ def ver_info_dialog() -> None:
         return
     total = len(recs)
     idx = min(max(int(st.session_state.get("ver_info_idx", 0)), 0), total - 1)
+    st.markdown(VER_INFO_HOVER_CSS, unsafe_allow_html=True)
     c_prev, c_cnt, c_next = st.columns([1, 2, 1])
     with c_prev:
         st.button("<<", key="ver_info_prev", disabled=idx <= 0, use_container_width=True,
@@ -10985,6 +11000,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
