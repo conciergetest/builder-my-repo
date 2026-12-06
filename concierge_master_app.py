@@ -4207,7 +4207,7 @@ def _occ_open_edit(reservation: dict) -> None:
 
 
 OCC_COPY_GRID_HEIGHT = 440
-OCC_COPY_KEYS = ("Email", "Reservation #", "Teléfono", "Information", "IRD")
+OCC_COPY_KEYS = ("Nombre", "Email", "Reservation #", "Teléfono", "Information", "IRD")
 
 
 def _occ_copy_grid_html(fields: list, logo_b64: str) -> str:
@@ -10975,5 +10975,6 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
