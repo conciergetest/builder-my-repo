@@ -4078,6 +4078,14 @@ html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] butt
   justify-content:flex-start !important; color:#e9f3ff !important; filter:none !important;
 }
 html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] button:hover { background:rgba(255,255,255,.12) !important; filter:none !important; box-shadow:none !important; }
+/* hover dorado: tarjeta exterior y pildora interior */
+html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] > div { transition:background .25s ease, box-shadow .25s ease, transform .25s ease !important; }
+html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] > div:hover { background:linear-gradient(135deg,#fff1a8 0%,#ffd84a 55%,#e2b23c 100%) !important; box-shadow:0 10px 28px rgba(255,216,74,.45) !important; border-color:rgba(255,216,74,.9) !important; }
+html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] > div:hover button p { color:#1a1400 !important; }
+html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] > div:hover button { color:#1a1400 !important; }
+html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] button:hover { background:linear-gradient(90deg,#fff6c4,#ffe27a) !important; box-shadow:0 0 14px rgba(255,216,74,.7) !important; }
+html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] button:hover p { color:#1a1400 !important; }
+html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] > div:hover button::before, html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] button:hover::before { filter:brightness(0) !important; }
 html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] button > div { justify-content:flex-start !important; width:100% !important; text-align:left !important; }
 html body div[data-testid="stDialog"] div[class*="st-key-guest_mini_panel"] button p {
   margin:0 !important; font:700 14px 'Segoe UI',Arial,sans-serif !important; color:#e9f3ff !important; text-align:left !important; letter-spacing:.3px !important;
@@ -10977,6 +10985,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
