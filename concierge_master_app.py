@@ -49,6 +49,21 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+# Hover dorado global para botones dentro de cualquier popup/ventana (st.dialog)
+DIALOG_GOLD_HOVER_CSS = """<style>
+html body div[data-testid="stDialog"] [data-testid="stButton"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z):not([class*="checkin_cal_"] button):not([class*="pending_del_"] button),
+html body div[data-testid="stDialog"] [data-testid="stFormSubmitButton"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z),
+html body div[data-testid="stDialog"] [data-testid="stDownloadButton"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z),
+html body div[data-testid="stDialog"] button[aria-label="Close"]:hover:not(#_pb_x):not(#_pb_y):not(#_pb_z) {
+  background:linear-gradient(90deg,#fff6c4,#ffe27a) !important; border-color:#ffd84a !important;
+  color:#1a1400 !important; text-shadow:none !important; box-shadow:0 0 14px rgba(255,216,74,.7) !important;
+}
+html body div[data-testid="stDialog"] [data-testid="stButton"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z):not([class*="checkin_cal_"] button):not([class*="pending_del_"] button) p,
+html body div[data-testid="stDialog"] [data-testid="stFormSubmitButton"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z) p,
+html body div[data-testid="stDialog"] [data-testid="stDownloadButton"] button:hover:not(:disabled):not(#_pb_x):not(#_pb_y):not(#_pb_z) p { color:#1a1400 !important; }
+</style>"""
+st.markdown(DIALOG_GOLD_HOVER_CSS, unsafe_allow_html=True)
+
 # Scrollbar personalizado: delgado, track negro, thumb cian neón (página y tablas)
 st.markdown(
     """
@@ -11000,6 +11015,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
