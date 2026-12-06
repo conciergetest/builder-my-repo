@@ -9146,7 +9146,9 @@ def render_bonus() -> None:
     for idx, month_name in enumerate(months):
         c = cols[idx % 6]
         with c:
-            st.markdown(f'<div class="bonus-month"><h4>{month_name} {year}</h4>', unsafe_allow_html=True)
+            # Periodo del aguinaldo CR: diciembre del año anterior + enero a noviembre del año en curso.
+            label_year = year - 1 if idx == 0 else year
+            st.markdown(f'<div class="bonus-month"><h4>{month_name} {label_year}</h4>', unsafe_allow_html=True)
             v1 = st.text_input(f"M{idx}_1", value=str(data[idx][0]), label_visibility="collapsed", key=f"b_{year}_{idx}_1")
             v2 = st.text_input(f"M{idx}_2", value=str(data[idx][1]), label_visibility="collapsed", key=f"b_{year}_{idx}_2")
             st.markdown('</div>', unsafe_allow_html=True)
@@ -10975,6 +10977,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
