@@ -4206,9 +4206,67 @@ def _occ_open_edit(reservation: dict) -> None:
     _app_rerun()
 
 
-@st.dialog("👤 Información de la Reservación", width="large")
-def occ_guest_dialog(reservation: dict, allow_edit: bool = True) -> None:
-    """Solo lectura: muestra todo lo que aparece en EDITAR, sin formulario. allow_edit agrega el botón EDIT."""
+OCC_COPY_GRID_HEIGHT = 440
+OCC_COPY_KEYS = ("Email", "Reservation #", "Teléfono", "Information", "IRD")
+
+
+def _occ_copy_grid_html(fields: list, logo_b64: str) -> str:
+    """Grid de tarjetas para el iframe de VER INFO: los campos clave tienen icono de copiar."""
+    cells = []
+    for k, v in fields:
+        wide = " occ-g-wide" if k in ("Information", "Transportation") else ""
+        val = safe_text(v) or "—"
+        btn = ""
+        if k in OCC_COPY_KEYS and v:
+            btn = (
+                f"<button class='occ-copy' type='button' title='Copiar {html.escape(k, quote=True)}' "
+                f"data-copy='{html.escape(str(v), quote=True)}' onclick='occCopy(this)'>&#10697;</button>"
+            )
+        cells.append(
+            f"<div class='occ-g-cell{wide}'><div class='occ-g-top'>"
+            f"<div class='occ-g-label'>{safe_text(k)}</div>{btn}</div>"
+            f"<div class='occ-g-value'>{val}</div></div>"
+        )
+    if logo_b64:
+        cells.append(f"<div class='occ-g-cell occ-g-logo'><img src='data:image/png;base64,{logo_b64}' alt='Waldorf'></div>")
+    return (
+        "<!doctype html><html><head><meta charset='utf-8'>"
+        "<style>@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap');"
+        "html,body{margin:0;padding:0;background:transparent;}"
+        ".occ-g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-content:start;}"
+        ".occ-g-cell{background:#0b1220;border:1px solid #D4AF3744;border-radius:8px;padding:8px 10px;min-width:0;min-height:62px;box-sizing:border-box;}"
+        ".occ-g-top{display:flex;align-items:center;justify-content:space-between;gap:6px;}"
+        ".occ-g-label{color:#D4AF37;font:700 10px/1.2 'Orbitron','Segoe UI',sans-serif;letter-spacing:1px;text-transform:uppercase;}"
+        ".occ-g-value{color:#f0faff;font:500 14px/1.35 'Segoe UI',sans-serif;margin-top:4px;word-break:break-word;white-space:pre-wrap;}"
+        ".occ-g-wide{grid-column:span 2;}"
+        ".occ-g-logo{display:flex;align-items:center;justify-content:flex-end;padding-right:28px;background:transparent;border:none;grid-column:1 / -1;}"
+        ".occ-g-logo img{max-width:100%;max-height:150px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(212,175,55,.35));}"
+        ".occ-copy{flex:0 0 auto;width:24px;height:24px;padding:0;border:1px solid #D4AF37;border-radius:6px;background:transparent;"
+        "color:#D4AF37;font-size:14px;line-height:22px;cursor:pointer;}"
+        ".occ-copy:hover{background:#D4AF3722;box-shadow:0 0 6px rgba(212,175,55,.45);}"
+        ".occ-copy.ok{border-color:#22c55e;color:#22c55e;}"
+        ".occ-copy.fail{border-color:#E11D48;color:#E11D48;}"
+        "</style></head><body>"
+        f"<div class='occ-g-grid'>{''.join(cells)}</div>"
+        "<script>"
+        "function occCopy(btn){"
+        "var t=btn.getAttribute('data-copy')||'';"
+        "var done=function(ok){btn.innerHTML=ok?'&#10003;':'&#10007;';btn.classList.add(ok?'ok':'fail');"
+        "setTimeout(function(){btn.innerHTML='&#10697;';btn.classList.remove('ok','fail');},1200);};"
+        "var fallback=function(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');"
+        "ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);"
+        "ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}"
+        "document.body.removeChild(ta);done(ok);};"
+        "if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(true);},fallback);}"
+        "else{fallback();}}"
+        "</script></body></html>"
+    )
+
+
+def _occ_guest_body(reservation: dict, allow_edit: bool = True, interactive: bool = False) -> None:
+    """Cuerpo del popup de información. interactive=True (VER INFO) agrega icono de copiar en los campos clave."""
+    import streamlit.components.v1 as components
+
     room = _occ_clean(reservation.get("room")) or "—"
     name = _occ_clean(reservation.get("name")) or "SIN NOMBRE"
     info_cat, info_notes = split_information_category(reservation.get("info", ""))
@@ -4233,41 +4291,98 @@ def occ_guest_dialog(reservation: dict, allow_edit: bool = True) -> None:
         ("Transportation", _occ_clean(reservation.get("trans"))),
         ("Recognition", "Sí" if recognized else "No"),
     ]
-    cells = "".join(
-        f"<div class='occ-g-cell{' occ-g-wide' if k in ('Information', 'Transportation') else ''}'>"
-        f"<div class='occ-g-label'>{safe_text(k)}</div>"
-        f"<div class='occ-g-value'>{safe_text(v) or '—'}</div>"
-        "</div>"
-        for k, v in fields
-    )
     _g_logo = _waldorf_mini_logo_b64()
-    if _g_logo:
-        cells += f"<div class='occ-g-cell occ-g-logo'><img src='data:image/png;base64,{_g_logo}' alt='Waldorf'></div>"
-    st.markdown(
-        "<style>"
-        ".occ-g-head { color:#D4AF37; font:800 15px/1.3 'Orbitron','Segoe UI',sans-serif; letter-spacing:1.4px;"
-        " text-transform:uppercase; margin-bottom:12px; text-shadow:0 0 6px rgba(212,175,55,.5); }"
-        ".occ-g-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }"
-        ".occ-g-cell { background:#0b1220; border:1px solid #D4AF3744; border-radius:8px; padding:8px 10px; min-width:0; }"
-        ".occ-g-label { color:#D4AF37; font:700 10px/1.2 'Orbitron','Segoe UI',sans-serif; letter-spacing:1px; text-transform:uppercase; }"
-        ".occ-g-value { color:#f0faff; font:500 14px/1.35 'Segoe UI',sans-serif; margin-top:4px; word-break:break-word; white-space:pre-wrap; }"
-        ".occ-g-cell { min-height:62px; }"
-        ".occ-g-wide { grid-column:span 2; }"
-        ".occ-g-grid { min-height:380px; align-content:start; }"
-        ".occ-g-logo { display:flex; align-items:center; justify-content:flex-end; padding-right:28px; background:transparent; border:none; grid-column:1 / -1; }"
-        "div[data-testid='stDialog']:has(.occ-g-grid) > div { width:min(94vw,1450px) !important; max-width:94vw !important; }"
-        ".occ-g-logo img { max-width:100%; max-height:150px; object-fit:contain; filter:drop-shadow(0 0 8px rgba(212,175,55,.35)); }"
-        "</style>"
-        f"<div class='occ-g-head'>{safe_text(name)} &nbsp;·&nbsp; Room {safe_text(room)}</div>"
-        f"<div class='occ-g-grid'>{cells}</div>",
-        unsafe_allow_html=True,
-    )
+    if interactive:
+        st.markdown(
+            "<style>"
+            ".occ-g-head { color:#D4AF37; font:800 15px/1.3 'Orbitron','Segoe UI',sans-serif; letter-spacing:1.4px;"
+            " text-transform:uppercase; margin-bottom:12px; text-shadow:0 0 6px rgba(212,175,55,.5); }"
+            "div[data-testid='stDialog']:has(.occ-g-grid) > div { width:min(94vw,1450px) !important; max-width:94vw !important; }"
+            "</style>"
+            f"<div class='occ-g-head'>{safe_text(name)} &nbsp;·&nbsp; Room {safe_text(room)}</div>"
+            "<div class='occ-g-grid' style='display:none'></div>",
+            unsafe_allow_html=True,
+        )
+        components.html(_occ_copy_grid_html(fields, _g_logo or ""), height=OCC_COPY_GRID_HEIGHT)
+    else:
+        cells = "".join(
+            f"<div class='occ-g-cell{' occ-g-wide' if k in ('Information', 'Transportation') else ''}'>"
+            f"<div class='occ-g-label'>{safe_text(k)}</div>"
+            f"<div class='occ-g-value'>{safe_text(v) or '—'}</div>"
+            "</div>"
+            for k, v in fields
+        )
+        if _g_logo:
+            cells += f"<div class='occ-g-cell occ-g-logo'><img src='data:image/png;base64,{_g_logo}' alt='Waldorf'></div>"
+        st.markdown(
+            "<style>"
+            ".occ-g-head { color:#D4AF37; font:800 15px/1.3 'Orbitron','Segoe UI',sans-serif; letter-spacing:1.4px;"
+            " text-transform:uppercase; margin-bottom:12px; text-shadow:0 0 6px rgba(212,175,55,.5); }"
+            ".occ-g-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }"
+            ".occ-g-cell { background:#0b1220; border:1px solid #D4AF3744; border-radius:8px; padding:8px 10px; min-width:0; }"
+            ".occ-g-label { color:#D4AF37; font:700 10px/1.2 'Orbitron','Segoe UI',sans-serif; letter-spacing:1px; text-transform:uppercase; }"
+            ".occ-g-value { color:#f0faff; font:500 14px/1.35 'Segoe UI',sans-serif; margin-top:4px; word-break:break-word; white-space:pre-wrap; }"
+            ".occ-g-cell { min-height:62px; }"
+            ".occ-g-wide { grid-column:span 2; }"
+            ".occ-g-grid { min-height:380px; align-content:start; }"
+            ".occ-g-logo { display:flex; align-items:center; justify-content:flex-end; padding-right:28px; background:transparent; border:none; grid-column:1 / -1; }"
+            "div[data-testid='stDialog']:has(.occ-g-grid) > div { width:min(94vw,1450px) !important; max-width:94vw !important; }"
+            ".occ-g-logo img { max-width:100%; max-height:150px; object-fit:contain; filter:drop-shadow(0 0 8px rgba(212,175,55,.35)); }"
+            "</style>"
+            f"<div class='occ-g-head'>{safe_text(name)} &nbsp;·&nbsp; Room {safe_text(room)}</div>"
+            f"<div class='occ-g-grid'>{cells}</div>",
+            unsafe_allow_html=True,
+        )
     if allow_edit:
         _, edit_col = st.columns([3, 1])
         with edit_col:
             if st.button("✏️ EDIT", use_container_width=True, key="occ_guest_edit", help="Editar esta reservación"):
                 _occ_open_edit(reservation)
+
+
+@st.dialog("👤 Información de la Reservación", width="large")
+def occ_guest_dialog(reservation: dict, allow_edit: bool = True) -> None:
+    """Solo lectura: muestra todo lo que aparece en EDITAR, sin formulario. allow_edit agrega el botón EDIT."""
+    _occ_guest_body(reservation, allow_edit=allow_edit, interactive=False)
     if st.button("Cerrar", use_container_width=True, key="close_occ_guest_dialog"):
+        st.rerun()
+
+
+def _ver_info_go(delta: int) -> None:
+    """Pasa a la reserva anterior/siguiente de la tabla visible, sin cerrar el popup."""
+    recs = st.session_state.get("ver_info_recs") or []
+    idx = int(st.session_state.get("ver_info_idx", 0)) + delta
+    if 0 <= idx < len(recs):
+        st.session_state["ver_info_idx"] = idx
+        st.session_state["selected_reservation"] = recs[idx]
+        st.session_state["selected_reservation_id"] = recs[idx].get("id")
+        st.query_params["sel_id"] = str(recs[idx].get("id"))
+
+
+@st.dialog("👤 Información de la Reservación", width="large")
+def ver_info_dialog() -> None:
+    """VER INFO: solo lectura, con << >> para recorrer las reservas visibles y copiar campos."""
+    recs = st.session_state.get("ver_info_recs") or []
+    if not recs:
+        st.info("No hay reservaciones para mostrar.")
+        return
+    total = len(recs)
+    idx = min(max(int(st.session_state.get("ver_info_idx", 0)), 0), total - 1)
+    c_prev, c_cnt, c_next = st.columns([1, 2, 1])
+    with c_prev:
+        st.button("<<", key="ver_info_prev", disabled=idx <= 0, use_container_width=True,
+                  on_click=_ver_info_go, args=(-1,))
+    with c_cnt:
+        st.markdown(
+            f"<div style='text-align:center;color:#D4AF37;font:700 13px Orbitron,Segoe UI,sans-serif;padding-top:6px'>"
+            f"{idx + 1} / {total}</div>",
+            unsafe_allow_html=True,
+        )
+    with c_next:
+        st.button(">>", key="ver_info_next", disabled=idx >= total - 1, use_container_width=True,
+                  on_click=_ver_info_go, args=(1,))
+    _occ_guest_body(recs[idx], allow_edit=False, interactive=True)
+    if st.button("Cerrar", use_container_width=True, key="close_ver_info_dialog"):
         st.rerun()
 
 
@@ -10315,6 +10430,11 @@ def render_dashboard(df: pd.DataFrame) -> None:
             with act_info:
                 with st.container(key="btn_sel_info"):
                     if st.button("VER INFO", use_container_width=True, key="do_sel_info"):
+                        _vi_recs = filtered.to_dict("records")
+                        _vi_ids = [str(r.get("id")) for r in _vi_recs]
+                        _vi_sel = str(selected.get("id")) if selected else ""
+                        st.session_state["ver_info_recs"] = _vi_recs
+                        st.session_state["ver_info_idx"] = _vi_ids.index(_vi_sel) if _vi_sel in _vi_ids else 0
                         st.session_state["open_ver_info"] = True
                         st.rerun()
             with act2:
@@ -10526,9 +10646,13 @@ if _occ_pick is not None:
 
 # Popup VER INFO (solo lectura) desde los botones de la reserva seleccionada.
 if st.session_state.pop("open_ver_info", False):
-    _ver_info_res = st.session_state.get("selected_reservation")
-    if _ver_info_res:
-        occ_guest_dialog(_ver_info_res, allow_edit=False)
+    if not st.session_state.get("ver_info_recs"):
+        _vi_sel = st.session_state.get("selected_reservation")
+        if _vi_sel:
+            st.session_state["ver_info_recs"] = [_vi_sel]
+            st.session_state["ver_info_idx"] = 0
+    if st.session_state.get("ver_info_recs"):
+        ver_info_dialog()
 
 
 WAYNE_PHOTO_FILENAMES = ("Wayne Foto.png", "Wayne_Foto.png", "wayne_foto.png", "WayneFoto.png", "wayne foto.png")
@@ -10851,4 +10975,5 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
