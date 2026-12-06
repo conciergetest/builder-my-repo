@@ -4057,7 +4057,7 @@ def _fx_button() -> None:
             tipo_cambio_dialog()
 
 
-GUEST_MINI_ACTIONS = GLASS_ACTIONS[:6]  # NUEVA, IMPORTAR, EXPORTAR, REPORTE, AGENDA, P. DINNING
+GUEST_MINI_ACTIONS = GLASS_ACTIONS  # NUEVA, IMPORTAR, EXPORTAR, REPORTE, AGENDA, P. DINNING, CHECK-IN DEL DÍA, RECOGNITION
 
 GUEST_MINI_CSS = (
     "<style>"
@@ -10977,6 +10977,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
