@@ -4159,8 +4159,11 @@ def _occ_clean(value: object) -> str:
 _OCC_GUEST_FLAG = "occ_guest_detail"
 
 
-def _occ_pick_guest(record: dict) -> None:
-    """Guarda la reserva elegida y reabre la app: el popup de info se abre desde el nivel principal."""
+def _occ_pick_guest(record: dict, recs: list | None = None, idx: int = 0) -> None:
+    """Guarda la reserva elegida (y la lista de su categoria para << >>) y reabre la app."""
+    if recs:
+        st.session_state["ver_info_recs"] = recs
+        st.session_state["ver_info_idx"] = idx
     st.session_state[_OCC_GUEST_FLAG] = record
     _app_rerun()
 
@@ -4217,7 +4220,7 @@ def occ_detail_dialog(label: str, frame: pd.DataFrame) -> None:
             for c, (col, value) in enumerate(zip(cols, values)):
                 with col:
                     if st.button(value, key=f"occ_pick_{i}_{c}", use_container_width=True, help="Ver información completa"):
-                        _occ_pick_guest(g.to_dict())
+                        _occ_pick_guest(g.to_dict(), frame.to_dict("records"), i)
 
 
 def _occ_open_edit(reservation: dict) -> None:
@@ -4365,7 +4368,27 @@ def _occ_guest_body(reservation: dict, allow_edit: bool = True, interactive: boo
 
 @st.dialog("👤 Información de la Reservación", width="large")
 def occ_guest_dialog(reservation: dict, allow_edit: bool = True) -> None:
-    """Solo lectura: muestra todo lo que aparece en EDITAR, sin formulario. allow_edit agrega el botón EDIT."""
+    """Solo lectura: muestra todo lo que aparece en EDITAR, sin formulario. allow_edit agrega el botón EDIT.
+    Si viene de la lista del Reporte de Ocupación, << >> recorre esa categoría (igual que VER INFO)."""
+    recs = st.session_state.get("ver_info_recs") or []
+    if recs:
+        total = len(recs)
+        idx = min(max(int(st.session_state.get("ver_info_idx", 0)), 0), total - 1)
+        reservation = recs[idx]
+        st.markdown(VER_INFO_HOVER_CSS, unsafe_allow_html=True)
+        c_prev, c_cnt, c_next = st.columns([1, 2, 1])
+        with c_prev:
+            st.button("<<", key="ver_info_prev", disabled=idx <= 0, use_container_width=True,
+                      on_click=_ver_info_go, args=(-1,))
+        with c_cnt:
+            st.markdown(
+                f"<div style='text-align:center;color:#D4AF37;font:700 13px Orbitron,Segoe UI,sans-serif;padding-top:6px'>"
+                f"{idx + 1} / {total}</div>",
+                unsafe_allow_html=True,
+            )
+        with c_next:
+            st.button(">>", key="ver_info_next", disabled=idx >= total - 1, use_container_width=True,
+                      on_click=_ver_info_go, args=(1,))
     _occ_guest_body(reservation, allow_edit=allow_edit, interactive=False)
     if st.button("Cerrar", use_container_width=True, key="close_occ_guest_dialog"):
         st.rerun()
@@ -11015,6 +11038,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
