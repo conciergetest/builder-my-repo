@@ -89,8 +89,8 @@ html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb
     background-clip: padding-box !important;
 }
 html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) button[aria-label="Close"] {
-    position: absolute !important; left: auto !important; right: calc(4.42% - 22px) !important; top: 0 !important;
-    width: 36px !important; height: 36px !important; min-height: 36px !important;
+    position: absolute !important; left: auto !important; right: -19px !important; top: -42px !important;
+    width: 60px !important; height: 44px !important; min-height: 44px !important;
     background: transparent !important; border: none !important; box-shadow: none !important;
     color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
 }
