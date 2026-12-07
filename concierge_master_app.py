@@ -64,6 +64,38 @@ html body div[data-testid="stDialog"] [data-testid="stDownloadButton"] button:ho
 </style>"""
 st.markdown(DIALOG_GOLD_HOVER_CSS, unsafe_allow_html=True)
 
+# Marco HUD (CalcFrame.avif) en TODOS los popups st.dialog, igual que la calculadora.
+# Se usa como border-image 9-slice del envoltorio: grosores fijos en px, el marco
+# conserva su tamano sin importar el ancho del popup. La calculadora tiene su propio CSS.
+DIALOG_FRAME_FILE = "CalcFrame.avif"
+
+def _dialog_frame_uri() -> str:
+    _pth = os.path.join(os.path.dirname(os.path.abspath(__file__)), DIALOG_FRAME_FILE)
+    if not os.path.isfile(_pth):
+        return ""
+    with open(_pth, "rb") as _fh:
+        return "data:image/avif;base64," + base64.b64encode(_fh.read()).decode("utf-8")
+
+DIALOG_FRAME_CSS = """<style>
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) {
+    border-style: solid !important;
+    border-width: 46px 17px 18px 17px !important;
+    border-image-source: url("__FRAME__") !important;
+    border-image-slice: 105 40 45 40 fill !important;
+    border-image-width: 46px 17px 18px 17px !important;
+    border-image-repeat: stretch !important;
+    background: transparent !important;
+}
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) button[aria-label="Close"] {
+    position: absolute !important; left: -1px !important; top: 0 !important;
+    width: 36px !important; height: 36px !important; min-height: 36px !important;
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
+}
+</style>"""
+DIALOG_FRAME_CSS = DIALOG_FRAME_CSS.replace("__FRAME__", _dialog_frame_uri())
+st.markdown(DIALOG_FRAME_CSS, unsafe_allow_html=True)
+
 # Scrollbar personalizado: delgado, track negro, thumb cian neón (página y tablas)
 st.markdown(
     """
@@ -11038,6 +11070,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
