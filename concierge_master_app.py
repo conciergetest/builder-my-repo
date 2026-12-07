@@ -89,10 +89,21 @@ html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb
     background-clip: padding-box !important;
 }
 html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) button[aria-label="Close"] {
-    position: absolute !important; left: auto !important; right: -19px !important; top: -42px !important;
-    width: 60px !important; height: 44px !important; min-height: 44px !important;
-    background: transparent !important; border: none !important; box-shadow: none !important;
-    color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
+    position: absolute !important; left: auto !important; right: -9px !important; top: -37px !important;
+    width: 34px !important; height: 32px !important; min-height: 32px !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    background: linear-gradient(180deg,#1a4a7a,#0b2446) !important; border: 1px solid #5fd6ff !important;
+    border-radius: 8px !important; box-shadow: 0 0 8px rgba(0,229,255,.35) !important;
+    color: #e8f6ff !important; opacity: 1 !important; z-index: 1000 !important;
+}
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) button[aria-label="Close"] svg { display: none !important; }
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) button[aria-label="Close"]::after {
+    content: "\\2715" !important; font: 700 15px/1 "Segoe UI", sans-serif !important; color: #e8f6ff !important;
+}
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) > section::before {
+    content: "Concierge Master | Waldorf Astoria CR" !important; position: absolute !important;
+    left: 8px !important; top: calc(12px - 49px) !important; z-index: 1001 !important; pointer-events: none !important;
+    font: 800 13px/26px "Segoe UI", sans-serif !important; color: #bfefff !important; white-space: nowrap !important;
 }
 </style>"""
 DIALOG_FRAME_CSS = DIALOG_FRAME_CSS.replace("__FRAME__", _dialog_frame_uri())
@@ -3010,12 +3021,6 @@ html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) > div:first-ch
 html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) h2::before { display: none !important; }
 html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) [data-testid="stCaptionContainer"],
 html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) [data-testid="stCaptionContainer"] p { color: rgba(220,235,255,.88) !important; }
-html body div[data-testid="stDialog"]:not(:has(.st-key-calc_box)) button[aria-label="Close"] {
-    position: absolute !important; right: 6px !important; top: -15px !important;
-    left: auto !important; width: 36px !important; height: 36px !important; min-height: 36px !important;
-    background: transparent !important; border: none !important; box-shadow: none !important;
-    color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
-}
 </style>
 """
 st.markdown(APP_FRAME_CSS.replace("__FRAME__", _app_frame_uri()), unsafe_allow_html=True)
@@ -6959,10 +6964,21 @@ html body div[data-testid="stDialog"]:has(.st-key-calc_box) h2,
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) h2::before { display: none !important; }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child > div { height: 100% !important; }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="Close"] {
-    position: absolute !important; left: calc(95.58% - 22px) !important; top: calc(3.34% - 22px) !important;
-    right: auto !important; width: 36px !important; height: 36px !important; min-height: 36px !important;
-    background: transparent !important; border: none !important; box-shadow: none !important;
-    color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
+    position: absolute !important; left: auto !important; right: 15px !important; top: 12px !important;
+    width: 28px !important; height: 28px !important; min-height: 28px !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    background: linear-gradient(180deg,#1a4a7a,#0b2446) !important; border: 1px solid #5fd6ff !important;
+    border-radius: 7px !important; box-shadow: 0 0 6px rgba(0,229,255,.35) !important;
+    color: #e8f6ff !important; opacity: 1 !important; z-index: 1000 !important;
+}
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="Close"] svg { display: none !important; }
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="Close"]::after {
+    content: "\\2715" !important; font: 700 13px/1 "Segoe UI", sans-serif !important; color: #e8f6ff !important;
+}
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child > section::before {
+    content: "Concierge Master | Waldorf Astoria CR" !important; position: absolute !important;
+    left: 12px !important; top: 9px !important; z-index: 1001 !important; pointer-events: none !important;
+    font: 800 10px/14px "Segoe UI", sans-serif !important; color: #bfefff !important; white-space: nowrap !important;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box {
     position: absolute !important; left: 4.3115%; top: 7.3125%; width: 91.5160%; height: 88.1875%;
@@ -11073,8 +11089,6 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
-
-
 
 
 
