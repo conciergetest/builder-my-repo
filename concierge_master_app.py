@@ -79,15 +79,17 @@ def _dialog_frame_uri() -> str:
 DIALOG_FRAME_CSS = """<style>
 html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) {
     border-style: solid !important;
-    border-width: 46px 17px 18px 17px !important;
+    border-width: 49px 25px 30px 26px !important;
     border-image-source: url("__FRAME__") !important;
-    border-image-slice: 105 40 45 40 fill !important;
-    border-image-width: 46px 17px 18px 17px !important;
+    border-image-slice: 117 60 72 62 fill !important;
+    border-image-width: 49px 25px 30px 26px !important;
     border-image-repeat: stretch !important;
-    background: transparent !important;
+    background-color: #0d2140 !important;
+    background-image: linear-gradient(165deg, #10284a 0%, #0d2140 55%, #08162e 100%) !important;
+    background-clip: padding-box !important;
 }
 html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) button[aria-label="Close"] {
-    position: absolute !important; left: -1px !important; top: 0 !important;
+    position: absolute !important; left: auto !important; right: calc(4.42% - 22px) !important; top: 0 !important;
     width: 36px !important; height: 36px !important; min-height: 36px !important;
     background: transparent !important; border: none !important; box-shadow: none !important;
     color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
@@ -6947,8 +6949,9 @@ html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:no
     background: none !important;
     border: none !important; box-shadow: none !important; border-radius: 0 !important; position: relative !important;
     width: min(520px, 94vw) !important; max-width: min(520px, 94vw) !important;
-    aspect-ratio: 1189 / 1323 !important; height: auto !important; padding: 0 !important;
+    aspect-ratio: 1438 / 1600 !important; height: auto !important; padding: 0 !important;
     overflow: hidden !important; background-color: transparent !important;
+    isolation: isolate !important; background-image: linear-gradient(165deg, #10284a 0%, #0d2140 55%, #08162e 100%) !important; background-clip: padding-box !important;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::before,
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::after { display: none !important; }
@@ -6956,18 +6959,18 @@ html body div[data-testid="stDialog"]:has(.st-key-calc_box) h2,
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) h2::before { display: none !important; }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child > div { height: 100% !important; }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="Close"] {
-    position: absolute !important; left: calc(4.7% - 18px) !important; top: calc(4.1% - 18px) !important;
+    position: absolute !important; left: calc(95.58% - 22px) !important; top: calc(3.34% - 22px) !important;
     right: auto !important; width: 36px !important; height: 36px !important; min-height: 36px !important;
     background: transparent !important; border: none !important; box-shadow: none !important;
     color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box {
-    position: absolute !important; left: 3.4482%; top: 10.2796%; width: 93.3551%; height: 84.5805%;
+    position: absolute !important; left: 4.3115%; top: 7.3125%; width: 91.5160%; height: 88.1875%;
     margin: 0 !important; padding: 0 !important; overflow: visible !important; z-index: 5;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box::after {
     content: "" !important; display: block !important; position: absolute !important;
-    left: -3.6937%; top: -12.1537%; width: 107.117%; height: 118.2306%;
+    left: -4.7106%; top: -8.2930%; width: 109.2623%; height: 113.3972%;
     background: url("__FRAME__") center / 100% 100% no-repeat !important;
     pointer-events: none !important; z-index: -1 !important;
 }
@@ -11070,6 +11073,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
