@@ -6915,7 +6915,7 @@ html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:no
     background: none !important;
     border: none !important; box-shadow: none !important; border-radius: 0 !important; position: relative !important;
     width: min(520px, 94vw) !important; max-width: min(520px, 94vw) !important;
-    aspect-ratio: 992 / 1087 !important; height: auto !important; padding: 0 !important;
+    aspect-ratio: 1189 / 1323 !important; height: auto !important; padding: 0 !important;
     overflow: hidden !important; background-color: transparent !important;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y)::before,
@@ -6924,20 +6924,20 @@ html body div[data-testid="stDialog"]:has(.st-key-calc_box) h2,
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) h2::before { display: none !important; }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child > div { height: 100% !important; }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="Close"] {
-    position: absolute !important; left: calc(92.3% - 18px) !important; top: calc(7.5% - 18px) !important;
+    position: absolute !important; left: calc(4.7% - 18px) !important; top: calc(4.1% - 18px) !important;
     right: auto !important; width: 36px !important; height: 36px !important; min-height: 36px !important;
     background: transparent !important; border: none !important; box-shadow: none !important;
     color: transparent !important; opacity: 0 !important; z-index: 1000 !important;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box {
-    position: absolute !important; left: 5.5%; top: 6.8%; width: 90.0%; height: 86.4%;
+    position: absolute !important; left: 3.4482%; top: 10.2796%; width: 93.3551%; height: 84.5805%;
     margin: 0 !important; padding: 0 !important; overflow: visible !important; z-index: 5;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box::after {
     content: "" !important; display: block !important; position: absolute !important;
-    left: -6.111%; top: -7.870%; width: 111.111%; height: 115.741%;
+    left: -3.6937%; top: -12.1537%; width: 107.117%; height: 118.2306%;
     background: url("__FRAME__") center / 100% 100% no-repeat !important;
-    pointer-events: none !important; z-index: 6 !important;
+    pointer-events: none !important; z-index: -1 !important;
 }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) .st-key-calc_box iframe {
     width: 100% !important; height: 100% !important; display: block; border: 0; overflow: hidden !important;
