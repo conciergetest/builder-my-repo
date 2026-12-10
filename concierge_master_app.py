@@ -10616,19 +10616,41 @@ def render_dashboard(df: pd.DataFrame) -> None:
     if st.session_state.get("show_grid_list", False):
         render_reservations_grid(filtered)
     else:
-        _cur_h = 260
-        st.markdown(
-            f'<div class="grid-curtain" style="height:{_cur_h}px; box-sizing:border-box; border-radius:14px;'
-            ' border:2px solid #00e5ff; box-shadow:0 0 14px rgba(0,229,255,.35), inset 0 0 30px rgba(0,0,0,.6);'
-            ' background:linear-gradient(165deg,rgba(16,40,74,.96) 0%,rgba(8,22,46,.98) 100%);'
-            ' display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;'
-            ' font-family:Orbitron,Segoe UI,sans-serif; color:#bfefff; text-align:center;">'
-            '<div style="font-weight:800; letter-spacing:3px; font-size:18px; color:#FFD700;'
-            ' text-shadow:0 0 8px rgba(255,215,0,.6);">LIST HIDDEN</div>'
-            '<div style="font-size:13px; letter-spacing:1px; opacity:.85;">'
-            'Turn on the switch above to view the reservations</div></div>',
-            unsafe_allow_html=True,
+        _wave = ("url(\"data:image/svg+xml;utf8,"
+                 "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 260' preserveAspectRatio='none'%3E"
+                 "%3Cpath d='M0 170 C200 120 350 220 520 170 S850 110 1000 160' fill='none' stroke='%23d4af37' stroke-width='2' opacity='.85'/%3E"
+                 "%3Cpath d='M0 200 C220 150 380 250 560 195 S860 140 1000 190' fill='none' stroke='%23ffd700' stroke-width='1.4' opacity='.55'/%3E"
+                 "%3Cpath d='M0 235 C250 190 400 270 600 225 S900 180 1000 220' fill='none' stroke='%23d4af37' stroke-width='1' opacity='.45'/%3E"
+                 "%3C/svg%3E\")")
+        _eye = ('<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.6"'
+                ' stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(255,215,0,.6))">'
+                '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>')
+        _html = (
+            "<style>"
+            ".grid-curtain{position:relative;height:260px;box-sizing:border-box;border-radius:16px;"
+            "border:2px solid #d4af37;box-shadow:0 0 18px rgba(212,175,55,.35),inset 0 0 40px rgba(0,0,0,.55);"
+            "background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.22),rgba(0,0,0,0) 60%)," + _wave + " center bottom / 100% 100% no-repeat,"
+            "linear-gradient(170deg,#0c1a38 0%,#070e22 60%,#05080f 100%);"
+            "display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:22px;text-align:center;"
+            "font-family:Orbitron,'Segoe UI',sans-serif;}"
+            ".gc-title{font-weight:800;letter-spacing:3px;font-size:26px;color:#FFD700;text-shadow:0 0 10px rgba(255,215,0,.5);margin-top:8px;}"
+            ".gc-sub{font-size:14px;letter-spacing:.5px;color:#f3e7b5;opacity:.9;margin-top:6px;}"
+            "[class*='st-key-curtain_show_btn']{margin-top:-84px !important;position:relative;z-index:3;width:100% !important;}[class*='st-key-curtain_show_btn'] [data-testid='stButton']{display:flex !important;justify-content:center !important;width:100% !important;}"
+            "[class*='st-key-curtain_show_btn'] button{background:linear-gradient(180deg,#1f1804,#0a0803) !important;"
+            "border:2px solid #d4af37 !important;color:#FFD700 !important;border-radius:999px !important;padding:6px 28px !important;"
+            "min-height:0 !important;height:auto !important;width:auto !important;font-family:Orbitron,'Segoe UI',sans-serif !important;"
+            "font-weight:800 !important;letter-spacing:1.5px !important;box-shadow:0 0 14px rgba(212,175,55,.45) !important;}"
+            "[class*='st-key-curtain_show_btn'] button:hover{background:#d4af37 !important;color:#05080f !important;}"
+            "[class*='st-key-curtain_show_btn'] button p{color:inherit !important;font-size:14px !important;}"
+            "</style>"
+            "<div class='grid-curtain'>" + _eye +
+            "<div class='gc-title'>LIST HIDDEN</div>"
+            "<div class='gc-sub'>Press Show list or turn on the switch above to view the reservations</div>"
+            "</div>"
         )
+        st.markdown(_html, unsafe_allow_html=True)
+        st.button("Show list", key="curtain_show_btn",
+                  on_click=lambda: st.session_state.__setitem__("show_grid_list", True))
 
 
 # -----------------------------------------------------------------------------
@@ -11118,6 +11140,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
