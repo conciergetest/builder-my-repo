@@ -10341,8 +10341,8 @@ def render_dashboard(df: pd.DataFrame) -> None:
             html body .chip-day { min-height:24px !important; padding:2px 18px !important; font-size:10.5px !important; }
             html body .st-key-bulk_row button { height:28px !important; min-height:28px !important; }
             /* Quitar el espacio de los bloques que solo llevan CSS */
-            html body div[data-testid="stLayoutWrapper"]:has(.chip-day) ~ div[data-testid="stElementContainer"]:has(style):not(:has(a)):not(:has(button)):not(:has(input)):not(:has(.total-badge)):not(:has([data-testid="stDataFrame"])) { display:none !important; }
-            html body div[data-testid="stLayoutWrapper"]:has(.chip-day) ~ div[data-testid="stElementContainer"]:not(:has(a,button,input,.total-badge,canvas,iframe,img,svg,p,span,table,[role="grid"],[role="table"],[class*="dataframe" i],[class*="DataFrame"],[data-testid*="Frame"],[data-testid*="Table"])):not(:has(*:not(style):not(div):not(hr)))  { display:none !important; }
+            html body div[data-testid="stLayoutWrapper"]:has(.chip-day) ~ div[data-testid="stElementContainer"]:has(style):not(:has(a)):not(:has(button)):not(:has(input)):not(:has(.total-badge)):not(:has([data-testid="stDataFrame"])):not(:has(.grid-curtain)) { display:none !important; }
+            html body div[data-testid="stLayoutWrapper"]:has(.chip-day) ~ div[data-testid="stElementContainer"]:not(:has(a,button,input,.total-badge,canvas,iframe,img,svg,p,span,table,[role="grid"],[role="table"],[class*="dataframe" i],[class*="DataFrame"],[data-testid*="Frame"],[data-testid*="Table"])):not(:has(*:not(style):not(div):not(hr))):not(:has(.grid-curtain)) { display:none !important; }
             </style>
             """,
             unsafe_allow_html=True,
@@ -10447,6 +10447,9 @@ def render_dashboard(df: pd.DataFrame) -> None:
             on_change=st.rerun,
         )
     with _c_brand:
+        # Toggle de la cortina de la lista: apagado = la tabla no se dibuja
+        # (los datos de huéspedes no llegan al navegador hasta activarlo).
+        st.toggle("Mostrar lista", key="show_grid_list", value=False)
         st.markdown(
             "<style>"
             ".fw-brand { display:none; font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1;"
@@ -10609,7 +10612,22 @@ def render_dashboard(df: pd.DataFrame) -> None:
             unsafe_allow_html=True,
         )
 
-    render_reservations_grid(filtered)
+    if st.session_state.get("show_grid_list", False):
+        render_reservations_grid(filtered)
+    else:
+        _cur_h = 260
+        st.markdown(
+            f'<div class="grid-curtain" style="height:{_cur_h}px; box-sizing:border-box; border-radius:14px;'
+            ' border:2px solid #00e5ff; box-shadow:0 0 14px rgba(0,229,255,.35), inset 0 0 30px rgba(0,0,0,.6);'
+            ' background:linear-gradient(165deg,rgba(16,40,74,.96) 0%,rgba(8,22,46,.98) 100%);'
+            ' display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;'
+            ' font-family:Orbitron,Segoe UI,sans-serif; color:#bfefff; text-align:center;">'
+            '<div style="font-weight:800; letter-spacing:3px; font-size:18px; color:#FFD700;'
+            ' text-shadow:0 0 8px rgba(255,215,0,.6);">LISTA OCULTA</div>'
+            '<div style="font-size:13px; letter-spacing:1px; opacity:.85;">'
+            'Activa &quot;Mostrar lista&quot; arriba para ver las reservas</div></div>',
+            unsafe_allow_html=True,
+        )
 
 
 # -----------------------------------------------------------------------------
@@ -11099,6 +11117,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
