@@ -10450,6 +10450,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
         # Toggle de la cortina de la lista: apagado = la tabla no se dibuja
         # (los datos de huéspedes no llegan al navegador hasta activarlo).
         st.toggle("Mostrar lista", key="show_grid_list", value=False)
+        st.markdown("<style>[class*=\"st-key-show_grid_list\"] label:has(input:checked) > div:first-of-type { background-color:#00e5ff !important; }</style>", unsafe_allow_html=True)
         st.markdown(
             "<style>"
             ".fw-brand { display:none; font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1;"
@@ -10623,9 +10624,9 @@ def render_dashboard(df: pd.DataFrame) -> None:
             ' display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;'
             ' font-family:Orbitron,Segoe UI,sans-serif; color:#bfefff; text-align:center;">'
             '<div style="font-weight:800; letter-spacing:3px; font-size:18px; color:#FFD700;'
-            ' text-shadow:0 0 8px rgba(255,215,0,.6);">LISTA OCULTA</div>'
+            ' text-shadow:0 0 8px rgba(255,215,0,.6);">LIST HIDDEN</div>'
             '<div style="font-size:13px; letter-spacing:1px; opacity:.85;">'
-            'Activa &quot;Mostrar lista&quot; arriba para ver las reservas</div></div>',
+            'Turn on the switch above to view the reservations</div></div>',
             unsafe_allow_html=True,
         )
 
@@ -11117,6 +11118,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
