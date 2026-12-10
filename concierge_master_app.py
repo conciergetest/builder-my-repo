@@ -100,6 +100,11 @@ html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb
 html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) button[aria-label="Close"]::after {
     content: "\\2715" !important; font: 700 15px/1 "Segoe UI", sans-serif !important; color: #e8f6ff !important;
 }
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) button[aria-label="Close"]:hover {
+    background: linear-gradient(90deg,#fff6c4,#ffe27a) !important; border-color: #ffd84a !important;
+    box-shadow: 0 0 14px rgba(255,216,74,.7) !important;
+}
+html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) button[aria-label="Close"]:hover::after { color: #1a1400 !important; }
 html body div[data-testid="stDialog"] > div:first-child:not(#_pop_bg_x):not(#_pb_x):not(#_pb_y):not(:has(.st-key-calc_box)) > section::before {
     content: "Concierge Master | Waldorf Astoria CR" !important; position: absolute !important;
     left: 8px !important; top: calc(12px - 49px) !important; z-index: 1001 !important; pointer-events: none !important;
@@ -6975,6 +6980,11 @@ html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="C
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="Close"]::after {
     content: "\\2715" !important; font: 700 13px/1 "Segoe UI", sans-serif !important; color: #e8f6ff !important;
 }
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="Close"]:hover {
+    background: linear-gradient(90deg,#fff6c4,#ffe27a) !important; border-color: #ffd84a !important;
+    box-shadow: 0 0 14px rgba(255,216,74,.7) !important;
+}
+html body div[data-testid="stDialog"]:has(.st-key-calc_box) button[aria-label="Close"]:hover::after { color: #1a1400 !important; }
 html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child > section::before {
     content: "Concierge Master | Waldorf Astoria CR" !important; position: absolute !important;
     left: 12px !important; top: 9px !important; z-index: 1001 !important; pointer-events: none !important;
@@ -11089,6 +11099,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
