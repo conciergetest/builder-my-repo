@@ -2689,46 +2689,45 @@ BTN_FRED_CSS = BTN_FRED_CSS.replace("__BG__", BTN_FRED_BG)
 
 BTN_FRED_ICON_CSS = """
 <style>
-/* Barra glow: la imagen FredWayneButton como fondo del boton */
-html body:not(#_rb) .stApp .st-key-glow_nav [data-testid='stButton'] button {
+/* Barra glow (5 iconos): UNA sola imagen FredWayneButton como fondo de toda la barra */
+html body:not(#_rb) .stApp .st-key-glow_nav {
     background: url("__BG__") center / 100% 100% no-repeat !important;
-    background-color: transparent !important;
     border: none !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
     border-radius: 0 !important;
-}
-html body:not(#_rb) .stApp .st-key-glow_nav [data-testid='stButton'] button:hover {
-    background: url("__BG__") center / 100% 100% no-repeat !important;
-    background-color: transparent !important;
     box-shadow: none !important;
-    filter: brightness(1.25) drop-shadow(0 0 6px #1e9bff) !important;
 }
-/* Iconos top: la imagen va como capa detras (el PNG del icono se conserva encima) */
+html body:not(#_rb) .stApp .st-key-glow_nav [data-testid='stButton'] button,
+html body:not(#_rb) .stApp .st-key-glow_nav [data-testid='stButton'] button:hover {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+/* Fila de iconos top (8): UNA sola imagen FredWayneButton detras de toda la fila */
+html body:not(#_rb) .stApp .st-key-top_ico_bar {
+    background: url("__BG__") center / 100% 100% no-repeat !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 8px 18px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+}
 html body:not(#_rb) .stApp [class*="st-key-top_ico_"] button,
 html body:not(#_rb) .stApp [class*="st-key-top_ico_box"] a {
-    position: relative !important;
+    background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
 html body:not(#_rb) .stApp [class*="st-key-top_ico_"] button::before,
 html body:not(#_rb) .stApp [class*="st-key-top_ico_box"] a::before {
-    content: "" !important;
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: -1 !important;
-    background: url("__BG__") center / 100% 100% no-repeat !important;
-    filter: none !important;
-    width: auto !important;
-    height: auto !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    transform: none !important;
+    content: none !important;
+    display: none !important;
 }
-html body:not(#_rb) .stApp [class*="st-key-top_ico_"] button:hover::before,
-html body:not(#_rb) .stApp [class*="st-key-top_ico_box"] a:hover::before {
-    filter: brightness(1.25) drop-shadow(0 0 6px #1e9bff) !important;
+html body:not(#_rb) .stApp [class*="st-key-top_ico_"] button:hover,
+html body:not(#_rb) .stApp [class*="st-key-top_ico_box"] a:hover {
+    filter: drop-shadow(0 0 6px #1e9bff) brightness(1.2) !important;
 }
 </style>
 """
@@ -10339,7 +10338,8 @@ def render_dashboard(df: pd.DataFrame) -> None:
         with nav_col:
             _glow_nav_bar()
         with ico_host:
-            ico_calc_col, ico_cal_col, ico_cnt_col, ico_notas_col, ico_dir_col, ico_box_col, ico_bonus_col, ico_guest_col = st.columns(8, gap="small")
+            with st.container(key="top_ico_bar"):
+                ico_calc_col, ico_cal_col, ico_cnt_col, ico_notas_col, ico_dir_col, ico_box_col, ico_bonus_col, ico_guest_col = st.columns(8, gap="small")
         _top_icons = [
             (ico_calc_col, "🧮", "Calculadora", "top_ico_calc", "open_calculator"),
             (ico_cal_col, "📆", "Almanaque", "top_ico_almanaque", "open_calendar"),
@@ -11236,6 +11236,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
