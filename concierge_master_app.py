@@ -3172,16 +3172,20 @@ components.html(
   var D = P.document;
   var RE = /[0-9]+ de [0-9]+ seleccionadas/;
   function upd() {
-    var els = D.querySelectorAll('div'), best = null;
-    for (var i = 0; i < els.length; i++) {
-      var e = els[i];
-      if (e.children.length === 0 && RE.test(e.textContent)) best = e;
-    }
-    if (!best) return;
-    var r = best.getBoundingClientRect();
     var h = D.documentElement.getBoundingClientRect();
-    var y = Math.round(r.bottom - h.top + 6);
-    if (y > 150) D.documentElement.style.setProperty('--fw-line', y + 'px');
+    var fr = D.querySelector('iframe[title="st_aggrid.AgGrid.agGrid"]');
+    var y = null;
+    if (fr) {
+      y = Math.round(fr.getBoundingClientRect().top - h.top);
+    } else {
+      var els = D.querySelectorAll('div'), best = null;
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i];
+        if (e.children.length === 0 && RE.test(e.textContent)) best = e;
+      }
+      if (best) y = Math.round(best.getBoundingClientRect().bottom - h.top + 6);
+    }
+    if (y && y > 150) D.documentElement.style.setProperty('--fw-line', y + 'px');
   }
   if (P.__fwLineObs) P.__fwLineObs.disconnect();
   P.__fwLineObs = new P.MutationObserver(upd);
@@ -11263,6 +11267,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
