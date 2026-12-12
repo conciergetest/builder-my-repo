@@ -10449,7 +10449,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
     with _c_brand:
         # Toggle de la cortina de la lista: apagado = la tabla no se dibuja
         # (los datos de huéspedes no llegan al navegador hasta activarlo).
-        if st.session_state.get("show_grid_list", False):
+        if st.session_state.get("show_grid_list", True):
             st.toggle("Hide List", key="grid_hide_toggle", value=True,
                       on_change=lambda: st.session_state.__setitem__("show_grid_list", False))
             st.markdown("<style>[class*=\"st-key-grid_hide_toggle\"] label:has(input:checked) > div:first-of-type { background-color:#00e5ff !important; }</style>", unsafe_allow_html=True)
@@ -10615,7 +10615,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
             unsafe_allow_html=True,
         )
 
-    if st.session_state.get("show_grid_list", False):
+    if st.session_state.get("show_grid_list", True):
         render_reservations_grid(filtered)
     else:
         _wave = ("url(\"data:image/svg+xml;utf8,"
