@@ -3150,14 +3150,14 @@ html body, html body .stApp, html body [data-testid="stApp"], html body [data-te
 html body [data-testid="stMainBlockContainer"], html body .main, html body .block-container, html body [data-testid="stHeader"] {
   background: transparent !important;
 }
-/* bg.avif hasta la linea amarilla (485px, debajo de "0 de N seleccionadas"); debajo queda azul marino */
+/* bg.avif hasta la linea amarilla (var --fw-line, calculada por JS debajo de "N de M seleccionadas"); debajo queda azul marino */
 html::before {
-  content:""; position:absolute; top:0; left:0; width:100vw; height:485px; z-index:-1; pointer-events:none;
+  content:""; position:absolute; top:0; left:0; width:100vw; height:var(--fw-line,485px); z-index:-1; pointer-events:none;
   background: url("__GLASS_BG__") center / cover no-repeat;
 }
 /* FRED WAYNE anclado a la linea negra: mismo sistema de coordenadas del documento, se mueve con el scroll */
 html:has(.fw-brand)::after {
-  content:"FRED WAYNE"; position:absolute; top:485px; left:auto; right:24px; transform:translateY(-80%); z-index:5; pointer-events:none;
+  content:"FRED WAYNE"; position:absolute; top:var(--fw-line,485px); left:auto; right:24px; transform:translateY(-80%); z-index:5; pointer-events:none;
   font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1; white-space:nowrap;
   color:transparent; -webkit-text-fill-color:transparent;
   background:url("__FW_BG__") center / 260% auto repeat; -webkit-background-clip:text; background-clip:text;
@@ -3166,6 +3166,40 @@ html:has(.fw-brand)::after {
 </style>
 """.replace("__GLASS_BG__", GLASS_BG_URL).replace("__FW_BG__", FW_BG_URL)
 st.markdown(APP_BG_CSS, unsafe_allow_html=True)
+
+import streamlit.components.v1 as components
+
+# Linea del fondo: se calcula en JS justo debajo de "N de M seleccionadas" y se recalcula con el layout
+components.html(
+    """
+<script>
+(function () {
+  var P = window.parent;
+  if (!P || !P.document) return;
+  var D = P.document;
+  var RE = /[0-9]+ de [0-9]+ seleccionadas/;
+  function upd() {
+    var els = D.querySelectorAll('div'), best = null;
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.children.length === 0 && RE.test(e.textContent)) best = e;
+    }
+    if (!best) return;
+    var r = best.getBoundingClientRect();
+    var h = D.documentElement.getBoundingClientRect();
+    var y = Math.round(r.bottom - h.top + 6);
+    if (y > 150) D.documentElement.style.setProperty('--fw-line', y + 'px');
+  }
+  if (P.__fwLineObs) P.__fwLineObs.disconnect();
+  P.__fwLineObs = new P.MutationObserver(upd);
+  P.__fwLineObs.observe(D.body, { childList: true, subtree: true, characterData: true });
+  P.addEventListener('resize', upd);
+  upd();
+})();
+</script>
+""",
+    height=0,
+)
 
 
 def _glass_icon_uri(path: str) -> str:
@@ -11236,6 +11270,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
