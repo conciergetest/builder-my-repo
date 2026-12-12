@@ -3153,15 +3153,8 @@ html body [data-testid="stMainBlockContainer"], html body .main, html body .bloc
 /* bg.avif hasta la linea amarilla (var --fw-line, calculada por JS debajo de "N de M seleccionadas"); debajo queda azul marino */
 html::before {
   content:""; position:absolute; top:0; left:0; width:100vw; height:var(--fw-line,485px); z-index:-1; pointer-events:none;
+  box-shadow:0 2px 0 #d4af37, 0 0 12px 1px rgba(212,175,55,.55);
   background: url("__GLASS_BG__") center / cover no-repeat;
-}
-/* FRED WAYNE anclado a la linea negra: mismo sistema de coordenadas del documento, se mueve con el scroll */
-html:has(.fw-brand)::after {
-  content:"FRED WAYNE"; position:absolute; top:var(--fw-line,485px); left:auto; right:24px; transform:translateY(-80%); z-index:5; pointer-events:none;
-  font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1; white-space:nowrap;
-  color:transparent; -webkit-text-fill-color:transparent;
-  background:url("__FW_BG__") center / 260% auto repeat; -webkit-background-clip:text; background-clip:text;
-  animation:fwMove 9s linear infinite; filter:drop-shadow(0 0 6px rgba(212,175,55,.45));
 }
 </style>
 """.replace("__GLASS_BG__", GLASS_BG_URL).replace("__FW_BG__", FW_BG_URL)
@@ -11270,6 +11263,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
