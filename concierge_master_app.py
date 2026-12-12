@@ -10449,9 +10449,10 @@ def render_dashboard(df: pd.DataFrame) -> None:
     with _c_brand:
         # Toggle de la cortina de la lista: apagado = la tabla no se dibuja
         # (los datos de huéspedes no llegan al navegador hasta activarlo).
-        st.toggle("Hide List", key="show_grid_list", value=False,
-                  label_visibility=("visible" if st.session_state.get("show_grid_list", False) else "collapsed"))
-        st.markdown("<style>[class*=\"st-key-show_grid_list\"] label:has(input:checked) > div:first-of-type { background-color:#00e5ff !important; }</style>", unsafe_allow_html=True)
+        if st.session_state.get("show_grid_list", False):
+            st.toggle("Hide List", key="grid_hide_toggle", value=True,
+                      on_change=lambda: st.session_state.__setitem__("show_grid_list", False))
+            st.markdown("<style>[class*=\"st-key-grid_hide_toggle\"] label:has(input:checked) > div:first-of-type { background-color:#00e5ff !important; }</style>", unsafe_allow_html=True)
         st.markdown(
             "<style>"
             ".fw-brand { display:none; font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1;"
@@ -10646,7 +10647,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
             "</style>"
             "<div class='grid-curtain'>" + _eye +
             "<div class='gc-title'>LIST HIDDEN</div>"
-            "<div class='gc-sub'>Press Show list or turn on the switch above to view the reservations</div>"
+            "<div class='gc-sub'>Press Show list to view the reservations</div>"
             "</div>"
         )
         st.markdown(_html, unsafe_allow_html=True)
@@ -11141,6 +11142,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
