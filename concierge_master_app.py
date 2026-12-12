@@ -2643,6 +2643,50 @@ NEON_PILL_CSS = """
 """
 
 
+BTN_FRED_BG = "data:image/webp;base64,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"
+BTN_FRED_CSS = """
+<style>
+/* Botones con la imagen FredWayneButton de fondo (texto encima) */
+html body:not(#_rb) .stApp .st-key-btn_header_arrivals button,
+html body:not(#_rb) .stApp .st-key-header_arrivals_btn button,
+html body:not(#_rb) .stApp .st-key-btn_header_reminders button,
+html body:not(#_rb) .stApp .st-key-header_reminders_btn button,
+html body:not(#_rb) .stApp .st-key-btn_header_qrcode button,
+html body:not(#_rb) .stApp .st-key-header_qrcode_btn button,
+html body:not(#_rb) .stApp .st-key-bulk_all button,
+html body:not(#_rb) .stApp .st-key-bulk_none button,
+html body:not(#_rb) .stApp [class*="st-key-main_menu_btn"] button,
+html body:not(#_rb) .stApp div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap) a.neon-pill {
+    background: url("__BG__") center / 100% 100% no-repeat !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    color: #f5fbff !important;
+    text-shadow: 0 0 4px #00c8ff, 0 1px 2px #000 !important;
+}
+html body:not(#_rb) .stApp .st-key-btn_header_arrivals button:hover,
+html body:not(#_rb) .stApp .st-key-header_arrivals_btn button:hover,
+html body:not(#_rb) .stApp .st-key-btn_header_reminders button:hover,
+html body:not(#_rb) .stApp .st-key-header_reminders_btn button:hover,
+html body:not(#_rb) .stApp .st-key-btn_header_qrcode button:hover,
+html body:not(#_rb) .stApp .st-key-header_qrcode_btn button:hover,
+html body:not(#_rb) .stApp .st-key-bulk_all button:hover,
+html body:not(#_rb) .stApp .st-key-bulk_none button:hover,
+html body:not(#_rb) .stApp [class*="st-key-main_menu_btn"] button:hover,
+html body:not(#_rb) .stApp div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap) a.neon-pill:hover {
+    background: url("__BG__") center / 100% 100% no-repeat !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    filter: brightness(1.25) drop-shadow(0 0 6px #1e9bff) !important;
+    color: #ffffff !important;
+}
+</style>
+"""
+BTN_FRED_CSS = BTN_FRED_CSS.replace("__BG__", BTN_FRED_BG)
+
+
 MENU_FMT_CSS = """
 <style>
 html body .st-key-btn_header_arrivals button, html body .st-key-btn_header_reminders button, html body .st-key-btn_header_qrcode button,
@@ -3191,6 +3235,7 @@ def show_header() -> None:
         st.button("sess_expire", key="sess_expire_btn", on_click=_sess_expire)
 
     st.markdown(MENU_FMT_CSS, unsafe_allow_html=True)
+    st.markdown(BTN_FRED_CSS, unsafe_allow_html=True)
 
     header_left, header_center, header_right = st.columns([1.15, 1.35, 0.85])
     with header_left:
@@ -11142,6 +11187,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
