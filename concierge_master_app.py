@@ -2687,6 +2687,54 @@ html body:not(#_rb) .stApp div[data-testid="stHorizontalBlock"]:has(.st-key-chec
 BTN_FRED_CSS = BTN_FRED_CSS.replace("__BG__", BTN_FRED_BG)
 
 
+BTN_FRED_ICON_CSS = """
+<style>
+/* Barra glow: la imagen FredWayneButton como fondo del boton */
+html body:not(#_rb) .stApp .st-key-glow_nav [data-testid='stButton'] button {
+    background: url("__BG__") center / 100% 100% no-repeat !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+html body:not(#_rb) .stApp .st-key-glow_nav [data-testid='stButton'] button:hover {
+    background: url("__BG__") center / 100% 100% no-repeat !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    filter: brightness(1.25) drop-shadow(0 0 6px #1e9bff) !important;
+}
+/* Iconos top: la imagen va como capa detras (el PNG del icono se conserva encima) */
+html body:not(#_rb) .stApp [class*="st-key-top_ico_"] button,
+html body:not(#_rb) .stApp [class*="st-key-top_ico_box"] a {
+    position: relative !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+html body:not(#_rb) .stApp [class*="st-key-top_ico_"] button::before,
+html body:not(#_rb) .stApp [class*="st-key-top_ico_box"] a::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    background: url("__BG__") center / 100% 100% no-repeat !important;
+    filter: none !important;
+    width: auto !important;
+    height: auto !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+html body:not(#_rb) .stApp [class*="st-key-top_ico_"] button:hover::before,
+html body:not(#_rb) .stApp [class*="st-key-top_ico_box"] a:hover::before {
+    filter: brightness(1.25) drop-shadow(0 0 6px #1e9bff) !important;
+}
+</style>
+"""
+BTN_FRED_ICON_CSS = BTN_FRED_ICON_CSS.replace("__BG__", BTN_FRED_BG)
+
+
 MENU_FMT_CSS = """
 <style>
 html body .st-key-btn_header_arrivals button, html body .st-key-btn_header_reminders button, html body .st-key-btn_header_qrcode button,
@@ -3236,6 +3284,7 @@ def show_header() -> None:
 
     st.markdown(MENU_FMT_CSS, unsafe_allow_html=True)
     st.markdown(BTN_FRED_CSS, unsafe_allow_html=True)
+    st.markdown(BTN_FRED_ICON_CSS, unsafe_allow_html=True)
 
     header_left, header_center, header_right = st.columns([1.15, 1.35, 0.85])
     with header_left:
@@ -11187,6 +11236,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
