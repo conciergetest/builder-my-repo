@@ -3145,6 +3145,8 @@ st.markdown(POPUP_TEXT_CSS, unsafe_allow_html=True)
 APP_BG_CSS = """
 <style>
 /* Fondo negro original en toda la app */
+/* Subir todo el contenido al borde superior (aprovechar espacio para la tabla) */
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { margin-top:-40px !important; }
 html { background:#0b1421 !important; }
 html body, html body .stApp, html body [data-testid="stApp"], html body [data-testid="stAppViewContainer"], html body [data-testid="stMain"],
 html body [data-testid="stMainBlockContainer"], html body .main, html body .block-container, html body [data-testid="stHeader"] {
@@ -3177,6 +3179,8 @@ components.html(
     var y = null;
     if (fr) {
       y = Math.round(fr.getBoundingClientRect().top - h.top);
+      var hh = Math.max(300, Math.round(P.innerHeight - fr.getBoundingClientRect().top - 6)) + 'px';
+      if (fr.style.height !== hh) fr.style.height = hh;
     } else {
       var els = D.querySelectorAll('div'), best = null;
       for (var i = 0; i < els.length; i++) {
@@ -3189,7 +3193,7 @@ components.html(
   }
   if (P.__fwLineObs) P.__fwLineObs.disconnect();
   P.__fwLineObs = new P.MutationObserver(upd);
-  P.__fwLineObs.observe(D.body, { childList: true, subtree: true, characterData: true });
+  P.__fwLineObs.observe(D.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style'] });
   P.addEventListener('resize', upd);
   upd();
 })();
@@ -11267,6 +11271,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
