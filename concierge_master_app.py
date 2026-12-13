@@ -3147,6 +3147,8 @@ APP_BG_CSS = """
 /* Fondo negro original en toda la app */
 /* Subir todo el contenido al borde superior (aprovechar espacio para la tabla) */
 [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { margin-top:-40px !important; }
+/* Subir el bloque de Checking-Out, categorias y toolbar (bulk_row) bajo el header */
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:has(.st-key-bulk_row) { margin-top:-40px !important; }
 html { background:#0b1421 !important; }
 html body, html body .stApp, html body [data-testid="stApp"], html body [data-testid="stAppViewContainer"], html body [data-testid="stMain"],
 html body [data-testid="stMainBlockContainer"], html body .main, html body .block-container, html body [data-testid="stHeader"] {
@@ -11271,6 +11273,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
