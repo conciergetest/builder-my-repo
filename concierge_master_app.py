@@ -9739,7 +9739,7 @@ def _grid_fit_js(logo_b64: str | None) -> str:
         "function(p){"
         "var root=document.querySelector('.ag-root-wrapper');"
         "if(!root){return;}"
-        "if(document.getElementById('wa-empty')){return;}"
+        "root.style.height='100vh';" "if(document.getElementById('wa-empty')){return;}"
         "var box=document.createElement('div');box.id='wa-empty';"
         "box.style.cssText='position:relative;flex:0 0 " + str(GRID_LOGO_STRIP_PX) + "px;height:" + str(GRID_LOGO_STRIP_PX) + "px;"
         "display:flex;align-items:center;justify-content:center;background:#050505;"
@@ -11276,6 +11276,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
