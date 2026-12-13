@@ -3339,7 +3339,6 @@ def show_header() -> None:
 .wa-div { width:2px; height:66px; flex:0 0 2px; background:linear-gradient(180deg,transparent,#d4af37 20%,#d4af37 80%,transparent); }
 .wa-prod { color:#00e5ff; font:800 24px/1.15 'Segoe UI',Arial,sans-serif; letter-spacing:.3px; text-shadow:0 0 8px rgba(0,229,255,.6); white-space:nowrap; }
 .wa-prod span { color:#8ca4ba; font-weight:700; }
-.wa-prod .wa-fire { display:inline-block; padding-bottom:3px; color:transparent; -webkit-text-fill-color:transparent; text-shadow:none; background:url("data:image/gif;base64,""" + _fire_b64 + """") bottom center / 100% 300%; -webkit-background-clip:text; background-clip:text; }
 .wa-info { position:relative; z-index:5; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:12px; vertical-align:middle; border-radius:50%; text-decoration:none !important; cursor:pointer; transition:transform .2s, filter .2s; filter:drop-shadow(0 0 4px rgba(212,175,55,.6)); }
 .wa-info svg { width:30px; height:30px; display:block; }
 .wa-info:hover { transform:scale(1.12); filter:drop-shadow(0 0 8px #f3e3a1) drop-shadow(0 0 3px #d4af37); }
@@ -3347,7 +3346,7 @@ def show_header() -> None:
 <div class="wa-brand">
   <img class="wa-logo" alt="Waldorf Astoria" src="data:image/png;base64,""" + _logo_b64 + """" />
   <span class="wa-div"></span>
-  <div class="wa-prod"><span class="wa-fire">Concierge Master</span> <span>v6.0</span><a class="wa-info" href="#" title="Foto Fred Wayne"><svg viewBox="0 0 100 100"><defs><linearGradient id="waGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5e6b0"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6f22"/></linearGradient></defs><circle cx="50" cy="50" r="44" fill="none" stroke="url(#waGold)" stroke-width="8"/><rect x="28" y="32" width="44" height="7" fill="url(#waGold)"/><rect x="28" y="46.5" width="44" height="7" fill="url(#waGold)"/><rect x="28" y="61" width="44" height="7" fill="url(#waGold)"/></svg></a></div>
+  <div class="wa-prod"><span style="color:#00e5ff">Concierge Master</span><a class="wa-info" href="#" title="Foto Fred Wayne"><svg viewBox="0 0 100 100"><defs><linearGradient id="waGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5e6b0"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6f22"/></linearGradient></defs><circle cx="50" cy="50" r="44" fill="none" stroke="url(#waGold)" stroke-width="8"/><rect x="28" y="32" width="44" height="7" fill="url(#waGold)"/><rect x="28" y="46.5" width="44" height="7" fill="url(#waGold)"/><rect x="28" y="61" width="44" height="7" fill="url(#waGold)"/></svg></a></div>
 </div>
                 """,
                 unsafe_allow_html=True,
@@ -3410,7 +3409,7 @@ def show_header() -> None:
     with header_center:
         st.markdown(
             "<div style='text-align:center;color:#00e5ff;font-size:13px;font-weight:800;letter-spacing:1px;margin:0 0 4px 0;'>"
-            "Made by FREDDY DIAZ | CONCIERGE</div>",
+            "Made by FREDDY DIAZ | CONCIERGE <span style='color:#d4af37;font-size:15px;font-weight:800;letter-spacing:.5px;margin-left:6px'>v6.0</span></div>",
             unsafe_allow_html=True,
         )
         st.markdown(
@@ -10565,7 +10564,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
             )
     st.markdown(
         "<style>"
-        ".st-key-total_badge_wrap { margin-top:0 !important; width:auto !important; max-width:100% !important; position:fixed !important; top:104px !important; left:435px !important; z-index:30 !important; }"
+        ".st-key-total_badge_wrap { margin-top:0 !important; width:auto !important; max-width:100% !important; position:fixed !important; top:118px !important; left:435px !important; z-index:30 !important; }"
         ".st-key-total_badge_wrap .total-badge { width:auto !important; background:transparent !important; border:none !important; padding:0 !important; margin:0 !important; box-sizing:border-box !important; }"
         "[data-testid='stLayoutWrapper']:has(.st-key-total_badge_wrap) { height:0 !important; min-height:0 !important; }"
         ".st-key-grid_hide_toggle { position:fixed !important; top:322px !important; left:1725px !important; width:auto !important; z-index:30 !important; }"
@@ -11280,6 +11279,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
