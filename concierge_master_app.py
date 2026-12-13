@@ -3407,15 +3407,13 @@ def show_header() -> None:
     )
     with header_center:
         st.markdown(
-            "<div style='text-align:center;color:#00e5ff;font-size:13px;font-weight:800;letter-spacing:1px;margin:0 0 4px 0;'>"
-            "Made by FREDDY DIAZ | CONCIERGE <span style='color:#d4af37;font-size:15px;font-weight:800;letter-spacing:.5px;margin-left:6px'>v6.0</span></div>",
-            unsafe_allow_html=True,
-        )
-        st.markdown(
-            "<div style='text-align:center;margin:2px 0 8px 0;line-height:1.15;font-family:\"Segoe UI\",Arial,sans-serif'>"
-            "<div style='color:#f1f5f9;font-size:15px;letter-spacing:.3px'>Connection Status</div>"
-            "<div style='color:#4ade80;font-size:17px;letter-spacing:1px;margin-top:2px;text-shadow:0 0 8px rgba(74,222,128,.55)'>"
-            "<span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;margin-right:8px;vertical-align:middle'></span>ONLINE</div></div>",
+            "<div style='display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:nowrap;white-space:nowrap;margin:0 0 4px 0;font-family:\"Segoe UI\",Arial,sans-serif'>"
+            "<span style='color:#00e5ff;font-size:13px;font-weight:800;letter-spacing:1px'>Made by FREDDY DIAZ | CONCIERGE "
+            "<span style='color:#d4af37;font-size:15px;font-weight:800;letter-spacing:.5px;margin-left:6px'>v6.0</span></span>"
+            "<span style='color:#f1f5f9;font-size:15px;letter-spacing:.3px'>Connection Status</span>"
+            "<span style='color:#4ade80;font-size:17px;letter-spacing:1px;text-shadow:0 0 8px rgba(74,222,128,.55)'>"
+            "<span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;margin-right:8px;vertical-align:middle'></span>ONLINE</span>"
+            "</div>",
             unsafe_allow_html=True,
         )
         # Botones centrales: reemplazan el logo Fred Wayne. Abren popups de
@@ -11278,6 +11276,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
