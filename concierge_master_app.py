@@ -942,7 +942,7 @@ ROT_BORDER_CSS = """
 @keyframes rb-spin { to { --rb-ang: 360deg; } }
 html body:not(#_rb) .st-key-btn_header_arrivals button, html body:not(#_rb) .st-key-btn_header_qrcode button,
 html body:not(#_rb) .st-key-bulk_all button, html body:not(#_rb) .st-key-bulk_none button,
-html body:not(#_rb) a.neon-pill, html body:not(#_rb) a.logout-btn {
+html body:not(#_rb) a.neon-pill {
     border: 4px solid transparent !important;
     background:
         linear-gradient(90deg, #02101f 0%, #061d38 55%, #02101f 100%) padding-box,
@@ -3479,8 +3479,8 @@ def show_header() -> None:
         display:flex; align-items:center; width:150px; height:40px; box-sizing:border-box;
         border-radius:999px; text-decoration:none !important; cursor:pointer;
         background: linear-gradient(90deg, #02101f 0%, #061d38 55%, #02101f 100%);
-        border: 2px solid #1e9bff;
-        box-shadow: 0 0 6px #1e9bff, 0 0 18px rgba(30,155,255,.55), inset 0 0 14px rgba(30,155,255,.35);
+        border: 2px solid transparent;
+        box-shadow: none;
         transition: box-shadow .2s ease;
     }
     .logout-btn:hover, html body a.logout-btn:hover {
@@ -11276,6 +11276,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
