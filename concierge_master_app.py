@@ -10565,6 +10565,8 @@ def render_dashboard(df: pd.DataFrame) -> None:
         "<style>"
         ".st-key-total_badge_wrap { margin-top:0 !important; width:auto !important; max-width:100% !important; position:fixed !important; top:104px !important; left:435px !important; z-index:30 !important; }"
         ".st-key-total_badge_wrap .total-badge { width:auto !important; background:transparent !important; border:none !important; padding:0 !important; margin:0 !important; box-sizing:border-box !important; }"
+        "[data-testid='stLayoutWrapper']:has(.st-key-total_badge_wrap) { height:0 !important; min-height:0 !important; }"
+        ".st-key-grid_hide_toggle { position:fixed !important; top:322px !important; left:1725px !important; width:auto !important; z-index:30 !important; }"
         "div[data-testid='stTextInput']:has(input[placeholder*='Buscar por nombre']) { position:fixed !important; top:110px !important; left:205px !important; width:220px !important; max-width:220px !important; z-index:30 !important; }"
         ".total-badge .summary-label { color:#FFD700 !important; text-shadow:0 0 6px rgba(255,215,0,.65); }"
         "input[placeholder*='Buscar por nombre'], input[placeholder*='Buscar por nombre']::placeholder { color:#FFD700 !important; opacity:1 !important; text-shadow:0 0 6px rgba(255,215,0,.55); }"
@@ -11276,6 +11278,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
