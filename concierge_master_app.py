@@ -10563,9 +10563,9 @@ def render_dashboard(df: pd.DataFrame) -> None:
             )
     st.markdown(
         "<style>"
-        ".st-key-total_badge_wrap { margin-top:0 !important; width:auto !important; max-width:100% !important; }"
+        ".st-key-total_badge_wrap { margin-top:0 !important; width:auto !important; max-width:100% !important; position:fixed !important; top:104px !important; left:435px !important; z-index:30 !important; }"
         ".st-key-total_badge_wrap .total-badge { width:auto !important; background:transparent !important; border:none !important; padding:0 !important; margin:0 !important; box-sizing:border-box !important; }"
-        "div[data-testid='stTextInput']:has(input[placeholder*='Buscar por nombre']) { width:500px !important; max-width:100% !important; }"
+        "div[data-testid='stTextInput']:has(input[placeholder*='Buscar por nombre']) { position:fixed !important; top:110px !important; left:205px !important; width:220px !important; max-width:220px !important; z-index:30 !important; }"
         ".total-badge .summary-label { color:#FFD700 !important; text-shadow:0 0 6px rgba(255,215,0,.65); }"
         "input[placeholder*='Buscar por nombre'], input[placeholder*='Buscar por nombre']::placeholder { color:#FFD700 !important; opacity:1 !important; text-shadow:0 0 6px rgba(255,215,0,.55); }"
         ".st-key-main_filter_caption, .st-key-main_filter_caption * { color:#FFD700 !important; text-shadow:0 0 6px rgba(255,215,0,.55); }"
@@ -11276,7 +11276,6 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
-
 
 
 
