@@ -3149,6 +3149,8 @@ APP_BG_CSS = """
 [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { margin-top:-40px !important; }
 /* Subir el bloque de Checking-Out, categorias y toolbar (bulk_row) bajo el header */
 [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:has(.st-key-bulk_row) { margin-top:-40px !important; }
+/* Tope de altura del bloque amarillo: quita el hueco bajo la barra de seleccion y sube la tabla */
+[data-testid="stHorizontalBlock"]:has(.st-key-bulk_all) > [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { max-height:260px !important; }
 /* Subir la fila de busqueda + total + toggle y con ella la tabla */
 [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:has(.st-key-total_badge_wrap) { margin-top:-30px !important; }
 html { background:#0b1421 !important; }
@@ -11278,6 +11280,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
