@@ -3159,7 +3159,7 @@ html body [data-testid="stMainBlockContainer"], html body .main, html body .bloc
 /* bg.avif hasta la linea amarilla (var --fw-line, calculada por JS debajo de "N de M seleccionadas"); debajo queda azul marino */
 html::before {
   content:""; position:absolute; top:0; left:0; width:100vw; height:var(--fw-line,485px); z-index:-1; pointer-events:none;
-  box-shadow:0 2px 0 #d4af37, 0 0 12px 1px rgba(212,175,55,.55);
+  box-shadow:none;
   background: url("__GLASS_BG__") center / cover no-repeat;
 }
 </style>
@@ -9706,7 +9706,7 @@ def format_integerish(value) -> str:
     return str(int(number)) if number.is_integer() else text
 
 
-GRID_LOGO_STRIP_PX = 112
+GRID_LOGO_STRIP_PX = 84
 
 
 @st.cache_data(show_spinner=False)
@@ -9717,7 +9717,7 @@ def _grid_logo_uri() -> str | None:
         return None
     from PIL import Image
     img = Image.open(BytesIO(base64.b64decode(b64))).convert("RGBA")
-    ancho = 240
+    ancho = 150
     alto = max(1, round(img.height * ancho / img.width))
     img = img.resize((ancho, alto), Image.LANCZOS)
     out = BytesIO()
@@ -9732,7 +9732,7 @@ def _grid_fit_js(logo_b64: str | None) -> str:
     img_tag = (
         "var img=document.createElement('img');"
         "img.src='data:image/png;base64," + logo_b64.replace('/', '\\/') + "';"
-        "img.style.cssText='max-height:96px;max-width:90%;object-fit:contain;opacity:.9;';"
+        "img.style.cssText='max-height:60px;max-width:90%;object-fit:contain;opacity:.9;';"
         "box.appendChild(img);"
     ) if logo_b64 else ""
     return (
@@ -9802,8 +9802,8 @@ def render_reservations_grid(df: pd.DataFrame) -> None:
     builder.configure_grid_options(
         getRowStyle=ROW_STYLE,
         rowClassRules=ROW_CLASS_RULES,
-        rowHeight=34,
-        headerHeight=37,
+        rowHeight=28,
+        headerHeight=30,
         suppressCellFocus=False,
         suppressRowHoverHighlight=True,
         animateRows=True,
@@ -11276,6 +11276,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
