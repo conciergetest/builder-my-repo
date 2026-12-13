@@ -9804,8 +9804,8 @@ def render_reservations_grid(df: pd.DataFrame) -> None:
     builder.configure_grid_options(
         getRowStyle=ROW_STYLE,
         rowClassRules=ROW_CLASS_RULES,
-        rowHeight=28,
-        headerHeight=30,
+        rowHeight=24,
+        headerHeight=26,
         suppressCellFocus=False,
         suppressRowHoverHighlight=True,
         animateRows=True,
@@ -11280,6 +11280,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
