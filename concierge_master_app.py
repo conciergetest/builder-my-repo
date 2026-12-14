@@ -3413,7 +3413,7 @@ def show_header() -> None:
         st.session_state.setdefault("glass_tools_open", False)
         st.session_state.setdefault("glass_qa_open", False)
         st.markdown(GLASS_CSS, unsafe_allow_html=True)
-        st.button("Abrir panel", key="glass_btn", on_click=_toggle_glass)
+        # Boton User Panel retirado
         if st.session_state["glass_open"]:
             with st.container(key="glass_backdrop"):
                 st.button("Cerrar panel", key="glass_close_btn", on_click=_toggle_glass)
@@ -10358,7 +10358,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
             st.markdown(f'<a class="neon-pill" href="{url_with(fecha_date="", checkout_filtro="", skip_splash="1")}" target="_self" style="--c:#1e9bff;--ico:&quot;✖&quot;;height:40px;position:relative;top:25px;width:fit-content;margin-left:0;margin-right:0;padding:0 10px 0 54px">LIMPIAR FILTROS</a>', unsafe_allow_html=True)
 
         with f4:
-            pass  # MENU retirado
+            render_menu()
 
         st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
         st.markdown(NEON_PILL_CSS, unsafe_allow_html=True)
@@ -11330,6 +11330,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
