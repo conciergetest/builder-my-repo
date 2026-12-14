@@ -253,16 +253,16 @@ def _login_clock_html() -> str:
     background:url("BG_URI") center / 100% 100% no-repeat;
   }
   #clock-row {
-    position:absolute; left:12%; right:12%; top:26%; bottom:26%;
+    position:absolute; left:12%; right:12%; top:26%; bottom:26%; transform:translate(8px,-12px);
     display:flex; align-items:center; justify-content:center; gap:10px;
     font-family:'Segoe UI', Arial, sans-serif; color:#f2fbff; white-space:nowrap;
   }
   #clock-row svg { width:28px; height:28px; flex:0 0 auto; }
   #clock-icon { stroke:#38e8ff; filter:drop-shadow(0 0 4px #00e5ff); }
-  #clock-time { font-size:28px; font-weight:700; letter-spacing:1px; text-shadow:0 0 6px rgba(0,229,255,.7); }
+  #clock-time { font-size:26px; font-weight:700; letter-spacing:1px; text-shadow:0 0 6px rgba(0,229,255,.7); }
   #clock-ampm { font-size:14px; font-weight:700; color:#38e8ff; margin-left:4px; text-shadow:0 0 6px #00e5ff; }
   #clock-sep { width:2px; height:28px; background:linear-gradient(#00e5ff, rgba(0,229,255,.1)); box-shadow:0 0 6px #00e5ff; flex:0 0 auto; }
-  #clock-date { font-size:15px; font-weight:600; color:#f2fbff; text-transform:capitalize; text-shadow:0 0 6px rgba(0,229,255,.5); }
+  #clock-date { font-size:14px; font-weight:600; color:#f2fbff; text-transform:capitalize; text-shadow:0 0 6px rgba(0,229,255,.5); }
   #clock-cal { stroke:#38e8ff; filter:drop-shadow(0 0 4px #00e5ff); }
 </style>
 </head>
@@ -11315,6 +11315,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
