@@ -10675,11 +10675,11 @@ def render_dashboard(df: pd.DataFrame) -> None:
                 filter:brightness(1.15) !important; border-color:var(--c) !important; color:#ffffff !important;
                 box-shadow: 0 0 4px var(--c), 0 0 14px color-mix(in srgb, var(--c) 40%, transparent), inset 0 0 10px color-mix(in srgb, var(--c) 25%, transparent) !important;
             }
-            .st-key-btn_sel_editar { --c:#D97706; --ico:"✎"; }
-            .st-key-btn_sel_info { --c:#1e9bff; --ico:"ℹ"; }
-            .st-key-btn_sel_carta { --c:#7C3AED; --ico:"✉"; }
-            .st-key-btn_sel_borrar { --c:#E11D48; --ico:"🗑"; }
-            .st-key-btn_sel_deselect { --c:#3a3a3a; --ico:"✖"; }
+            .st-key-btn_sel_editar { --c:#22d3ee; --ico:"✎"; }
+            .st-key-btn_sel_info { --c:#2563eb; --ico:"ℹ"; }
+            .st-key-btn_sel_carta { --c:#8b5cf6; --ico:"✉"; }
+            .st-key-btn_sel_borrar { --c:#ef2a3a; --ico:"🗑"; }
+            .st-key-btn_sel_deselect { --c:#cbd5e1; --ico:"✖"; }
             </style>
             """,
             unsafe_allow_html=True,
