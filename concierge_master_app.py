@@ -868,7 +868,7 @@ def check_password() -> bool:
         .st-key-login_card [data-testid="stTextInput"] div[data-baseweb="input"] button svg { fill:#d4af37 !important; color:#d4af37 !important; }
         [data-testid="stFormSubmitButton"] button {
             background:linear-gradient(90deg, rgba(201,168,76,.82) 0%, rgba(243,227,161,.85) 50%, rgba(201,168,76,.82) 100%) !important;
-            color:#111 !important; border:1px solid rgba(255,255,255,.45) !important; border-radius:14px !important; height:46px;
+            color:#111 !important; border:1px solid rgba(255,255,255,.45) !important; border-radius:999px !important; height:46px;
             font-family:'Cinzel',Georgia,serif !important; font-weight:700 !important; font-size:16px !important; letter-spacing:2px;
             width:100%; margin-top:16px; box-shadow:0 0 16px rgba(243,227,161,.35), inset 0 1px 0 rgba(255,255,255,.5);
         }
@@ -11315,6 +11315,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
