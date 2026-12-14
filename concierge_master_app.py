@@ -10358,7 +10358,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
             st.markdown(f'<a class="neon-pill" href="{url_with(fecha_date="", checkout_filtro="", skip_splash="1")}" target="_self" style="--c:#1e9bff;--ico:&quot;✖&quot;;height:40px;position:relative;top:25px;width:fit-content;margin-left:0;margin-right:0;padding:0 10px 0 54px">LIMPIAR FILTROS</a>', unsafe_allow_html=True)
 
         with f4:
-            render_menu()
+            pass  # MENU retirado
 
         st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
         st.markdown(NEON_PILL_CSS, unsafe_allow_html=True)
@@ -11330,6 +11330,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
