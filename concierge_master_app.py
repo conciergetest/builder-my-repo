@@ -10614,7 +10614,24 @@ def render_dashboard(df: pd.DataFrame) -> None:
         "</style>",
         unsafe_allow_html=True,
     )
+    # Buscador rapido colapsable: oculto hasta pulsar la lupa (o si ya hay texto escrito).
+    st.session_state.setdefault("busq_open", False)
+    _busq_visible = bool(st.session_state.get("busq_open", False)) or bool(str(st.session_state.get("global_search", "") or "").strip())
+    st.markdown(
+        "<style>"
+        ".st-key-busq_toggle { position:fixed !important; top:322px !important; left:1670px !important; width:auto !important; z-index:31 !important; }"
+        ".st-key-busq_toggle button { min-height:0 !important; height:30px !important; width:30px !important; padding:0 !important; font-size:14px !important; background:transparent !important; border:1px solid #00e5ff !important; border-radius:6px !important; box-shadow:0 0 6px rgba(0,229,255,.45) !important; }"
+        + ("" if _busq_visible else "div[data-testid='stTextInput']:has(input[placeholder*='Buscar por nombre']) { display:none !important; }")
+        + "</style>",
+        unsafe_allow_html=True,
+    )
     with _c_busq:
+        st.button(
+            "🔍",
+            key="busq_toggle",
+            on_click=lambda: st.session_state.__setitem__("busq_open", not st.session_state.get("busq_open", False)),
+            help="Mostrar/ocultar buscador",
+        )
         st.text_input(
             "Búsqueda rápida",
             key="global_search",
@@ -11330,6 +11347,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
