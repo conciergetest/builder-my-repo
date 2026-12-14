@@ -10607,7 +10607,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
         ".st-key-total_badge_wrap .total-badge { width:auto !important; background:transparent !important; border:none !important; padding:0 !important; margin:0 !important; box-sizing:border-box !important; }"
         "[data-testid='stLayoutWrapper']:has(.st-key-total_badge_wrap) { height:0 !important; min-height:0 !important; }"
         ".st-key-grid_hide_toggle { position:fixed !important; top:322px !important; left:1725px !important; width:auto !important; z-index:30 !important; }"
-        "div[data-testid='stTextInput']:has(input[placeholder*='Buscar por nombre']) { position:fixed !important; top:110px !important; left:205px !important; width:220px !important; max-width:220px !important; z-index:30 !important; }"
+        "div[data-testid='stTextInput']:has(input[placeholder*='Buscar por nombre']) { position:fixed !important; top:374px !important; left:1330px !important; width:330px !important; max-width:330px !important; z-index:30 !important; }"
         ".total-badge .summary-label { color:#FFD700 !important; text-shadow:0 0 6px rgba(255,215,0,.65); }"
         "input[placeholder*='Buscar por nombre'], input[placeholder*='Buscar por nombre']::placeholder { color:#FFD700 !important; opacity:1 !important; text-shadow:0 0 6px rgba(255,215,0,.55); }"
         ".st-key-main_filter_caption, .st-key-main_filter_caption * { color:#FFD700 !important; text-shadow:0 0 6px rgba(255,215,0,.55); }"
@@ -10619,7 +10619,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
     _busq_visible = bool(st.session_state.get("busq_open", False)) or bool(str(st.session_state.get("global_search", "") or "").strip())
     st.markdown(
         "<style>"
-        ".st-key-busq_toggle { position:fixed !important; top:322px !important; left:1670px !important; width:auto !important; z-index:31 !important; }"
+        ".st-key-busq_toggle { position:fixed !important; top:378px !important; left:1670px !important; width:auto !important; z-index:31 !important; }"
         ".st-key-busq_toggle button { min-height:0 !important; height:30px !important; width:30px !important; padding:0 !important; font-size:14px !important; background:transparent !important; border:1px solid #00e5ff !important; border-radius:6px !important; box-shadow:0 0 6px rgba(0,229,255,.45) !important; }"
         + ("" if _busq_visible else "div[data-testid='stTextInput']:has(input[placeholder*='Buscar por nombre']) { display:none !important; }")
         + "</style>",
@@ -11347,6 +11347,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
