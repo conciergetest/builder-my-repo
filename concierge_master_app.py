@@ -253,7 +253,7 @@ def _login_clock_html() -> str:
     background:url("BG_URI") center / 100% 100% no-repeat;
   }
   #clock-row {
-    position:absolute; left:5%; right:5%; top:26%; bottom:26%; transform:translate(8px,-12px);
+    position:absolute; left:11%; right:11%; top:26%; bottom:26%; transform:translate(8px,-12px);
     display:flex; align-items:center; justify-content:center; gap:10px;
     font-family:'Segoe UI', Arial, sans-serif; color:#f2fbff; white-space:nowrap;
   }
@@ -289,8 +289,23 @@ def _login_clock_html() -> str:
     ampmEl.textContent = (partes.find(p => p.type === 'dayPeriod') || {}).value || '';
     dateEl.textContent = dateFormatter.format(now);
   }
-  updateLocalClock();
-  setInterval(updateLocalClock, 1000);
+  function fitRow() {
+    const row = document.getElementById('clock-row');
+    const kids = Array.from(row.children);
+    const avail = row.clientWidth;
+    const total = () => kids.reduce((a, k) => a + k.getBoundingClientRect().width, 0) + 10 * (kids.length - 1);
+    dateEl.style.fontSize = '14px';
+    clock.style.fontSize = '30px';
+    let fd = 14;
+    while (total() > avail && fd > 10) { fd -= 0.5; dateEl.style.fontSize = fd + 'px'; }
+    let ft = 30;
+    while (total() > avail && ft > 20) { ft -= 1; clock.style.fontSize = ft + 'px'; }
+  }
+  function tick() { updateLocalClock(); fitRow(); }
+  tick();
+  setInterval(tick, 1000);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitRow); }
+  window.addEventListener('resize', fitRow);
 </script>
 </body>
 </html>
@@ -11317,6 +11332,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
