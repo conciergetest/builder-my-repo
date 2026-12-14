@@ -10666,9 +10666,21 @@ def render_dashboard(df: pd.DataFrame) -> None:
             .st-key-selection_actions button:focus, .st-key-selection_actions button:focus-visible, .st-key-selection_actions button:active {
                 outline:none !important; border-color:var(--c) !important;
             }
-            .st-key-selection_actions button:hover {
-                filter:brightness(1.15) !important; border-color:var(--c) !important; color:#ffffff !important;
-                box-shadow: 0 0 4px var(--c), 0 0 14px color-mix(in srgb, var(--c) 40%, transparent), inset 0 0 10px color-mix(in srgb, var(--c) 25%, transparent) !important;
+            .st-key-selection_actions button:hover, html body .st-key-selection_actions button:hover {
+                background: color-mix(in srgb, var(--c) 50%, #000) !important;
+                border-color: var(--c) !important; color:#ffffff !important;
+                box-shadow: 0 0 10px var(--c), 0 0 28px color-mix(in srgb, var(--c) 85%, transparent), inset 0 0 18px color-mix(in srgb, var(--c) 55%, transparent) !important;
+            }
+            .st-key-selection_actions button:hover::before {
+                border-color: var(--c);
+                background: radial-gradient(circle, color-mix(in srgb, var(--c) 55%, #000) 0%, color-mix(in srgb, var(--c) 20%, #000) 85%);
+                box-shadow: 0 0 8px var(--c), inset 0 0 8px color-mix(in srgb, var(--c) 50%, transparent);
+            }
+            .st-key-selection_actions button:hover::after {
+                box-shadow: 0 0 10px var(--c);
+            }
+            .st-key-selection_actions button:hover p {
+                text-shadow: 0 0 6px var(--c), 0 0 14px color-mix(in srgb, var(--c) 70%, transparent) !important;
             }
             .st-key-btn_sel_editar { --c:#22d3ee; --ico:"✎"; }
             .st-key-btn_sel_info { --c:#2563eb; --ico:"ℹ"; }
@@ -11271,6 +11283,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
