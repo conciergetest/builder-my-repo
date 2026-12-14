@@ -227,6 +227,76 @@ def _login_card_bg_uri() -> str:
         return "data:image/avif;base64," + base64.b64encode(_fh.read()).decode("utf-8")
 
 
+LOGIN_CLOCK_BG_NAME = "LoginClockBG.avif"
+
+
+def _login_clock_bg_uri() -> str:
+    _pth = os.path.join(os.path.dirname(os.path.abspath(__file__)), LOGIN_CLOCK_BG_NAME)
+    if not os.path.isfile(_pth):
+        return ""
+    with open(_pth, "rb") as _fh:
+        return "data:image/avif;base64," + base64.b64encode(_fh.read()).decode("utf-8")
+
+
+def _login_clock_html() -> str:
+    _bg = _login_clock_bg_uri()
+    return """
+<!doctype html>
+<html>
+<head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+  html, body { margin:0; padding:0; background:transparent; }
+  body { display:flex; justify-content:center; align-items:center; height:100vh; }
+  #clock-bg {
+    position:relative; width:600px; height:200px;
+    background:url("BG_URI") center / 100% 100% no-repeat;
+  }
+  #clock-row {
+    position:absolute; left:12%; right:12%; top:26%; bottom:26%;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    font-family:'Segoe UI', Arial, sans-serif; color:#f2fbff; white-space:nowrap;
+  }
+  #clock-row svg { width:28px; height:28px; flex:0 0 auto; }
+  #clock-icon { stroke:#38e8ff; filter:drop-shadow(0 0 4px #00e5ff); }
+  #clock-time { font-size:28px; font-weight:700; letter-spacing:1px; text-shadow:0 0 6px rgba(0,229,255,.7); }
+  #clock-ampm { font-size:14px; font-weight:700; color:#38e8ff; margin-left:4px; text-shadow:0 0 6px #00e5ff; }
+  #clock-sep { width:2px; height:28px; background:linear-gradient(#00e5ff, rgba(0,229,255,.1)); box-shadow:0 0 6px #00e5ff; flex:0 0 auto; }
+  #clock-date { font-size:15px; font-weight:600; color:#f2fbff; text-transform:capitalize; text-shadow:0 0 6px rgba(0,229,255,.5); }
+  #clock-cal { stroke:#38e8ff; filter:drop-shadow(0 0 4px #00e5ff); }
+</style>
+</head>
+<body>
+  <div id="clock-bg">
+    <div id="clock-row">
+      <svg id="clock-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span id="clock-time">--:--:--</span><span id="clock-ampm"></span>
+      <div id="clock-sep"></div>
+      <svg id="clock-cal" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span id="clock-date">Loading date...</span>
+    </div>
+  </div>
+<script>
+  const clock = document.getElementById('clock-time');
+  const dateEl = document.getElementById('clock-date');
+  const ampmEl = document.getElementById('clock-ampm');
+  const timeFormatter = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+  const dateFormatter = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  function updateLocalClock() {
+    const now = new Date();
+    const partes = timeFormatter.formatToParts(now);
+    clock.textContent = partes.filter(p => p.type !== 'dayPeriod').map(p => p.value).join('').trim();
+    ampmEl.textContent = (partes.find(p => p.type === 'dayPeriod') || {}).value || '';
+    dateEl.textContent = dateFormatter.format(now);
+  }
+  updateLocalClock();
+  setInterval(updateLocalClock, 1000);
+</script>
+</body>
+</html>
+""".replace("BG_URI", _bg)
+
+
 def _login_db():
     return create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
 
@@ -769,7 +839,7 @@ def check_password() -> bool:
             border-bottom:1px solid rgba(255,255,255,.40); box-shadow:0 2px 14px rgba(255,255,255,.08);
         }
         .login-fire, .login-head .login-fire { display:inline-block; color:transparent; -webkit-text-fill-color:transparent; text-shadow:none;
-            background:url("data:image/gif;base64,""" + (_fire_gif_b64() or "") + """") bottom center / 100% 300%; -webkit-background-clip:text; background-clip:text; }
+            background:linear-gradient(180deg,#fff6cf 0%,#f3d77a 40%,#d4af37 70%,#8a6418 100%); -webkit-background-clip:text; background-clip:text; }
         .login-head .login-fire { padding-bottom:4px; }
         .login-brand { display:flex; align-items:center; gap:22px; padding:0 34px; margin-bottom:26px; }
         .login-brand > div { text-align:center; }
@@ -871,46 +941,8 @@ def check_password() -> bool:
     import streamlit.components.v1 as components
     with st.container(key="login_clock"):
         components.html(
-            """
-<!doctype html>
-<html>
-<head>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
-  body { margin:0; background:transparent; font-family:Segoe UI,sans-serif; text-align:center; }
-  @property --rb-ang { syntax:'<angle>'; inherits:false; initial-value:0deg; }
-  @keyframes rb-spin { to { --rb-ang:360deg; } }
-  #digital-box { display:inline-block; padding:6px 22px 5px 22px; border-radius:14px; border:4px solid transparent;
-    background: linear-gradient(180deg,#041a24,#02101a) padding-box, conic-gradient(from var(--rb-ang), #00e5ff 0deg, #ff2bd6 120deg, #00e5ff 240deg, #ff2bd6 300deg, #00e5ff 360deg) border-box;
-    animation: rb-spin 4s linear infinite; box-shadow:0 0 10px rgba(0,229,255,.55), inset 0 0 12px rgba(0,229,255,.25); }
-  #local-clock { font-family:'Orbitron','Digital-7','Courier New',monospace; color:#7ff6ff; font-size:40px; font-weight:700; line-height:1.1; letter-spacing:2px; text-shadow:0 0 6px #00e5ff, 0 0 16px rgba(0,229,255,.8); white-space:nowrap; }
-  #local-ampm { font-size:18px; margin-left:6px; color:#7ff6ff; text-shadow:0 0 6px #00e5ff; }
-  #local-date { color:#00e5ff; font-size:21px; font-weight:700; margin-top:8px; text-transform:capitalize; }
-</style>
-</head>
-<body>
-  <div id="digital-box"><span id="local-clock">--:--:--</span><span id="local-ampm"></span></div>
-  <div id="local-date">Loading date…</div>
-<script>
-  const clock = document.getElementById('local-clock');
-  const date = document.getElementById('local-date');
-  const ampmEl = document.getElementById('local-ampm');
-  const timeFormatter = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
-  const dateFormatter = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  function updateLocalClock() {
-    const now = new Date();
-    const partes = timeFormatter.formatToParts(now);
-    clock.textContent = partes.filter(p => p.type !== 'dayPeriod').map(p => p.value).join('').trim();
-    ampmEl.textContent = (partes.find(p => p.type === 'dayPeriod') || {}).value || '';
-    date.textContent = dateFormatter.format(now);
-  }
-  updateLocalClock();
-  setInterval(updateLocalClock, 1000);
-</script>
-</body>
-</html>
-            """,
-            height=160,
+            _login_clock_html(),
+            height=190,
             scrolling=False,
         )
     return False
@@ -11283,6 +11315,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
