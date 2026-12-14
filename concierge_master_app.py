@@ -253,13 +253,13 @@ def _login_clock_html() -> str:
     background:url("BG_URI") center / 100% 100% no-repeat;
   }
   #clock-row {
-    position:absolute; left:12%; right:12%; top:26%; bottom:26%; transform:translate(8px,-12px);
+    position:absolute; left:5%; right:5%; top:26%; bottom:26%; transform:translate(8px,-12px);
     display:flex; align-items:center; justify-content:center; gap:10px;
     font-family:'Segoe UI', Arial, sans-serif; color:#f2fbff; white-space:nowrap;
   }
   #clock-row svg { width:28px; height:28px; flex:0 0 auto; }
   #clock-icon { stroke:#38e8ff; filter:drop-shadow(0 0 4px #00e5ff); }
-  #clock-time { font-size:26px; font-weight:700; letter-spacing:1px; text-shadow:0 0 6px rgba(0,229,255,.7); }
+  #clock-time { font-family:'Orbitron','Segoe UI',sans-serif; font-size:30px; font-weight:700; letter-spacing:2px; color:#7ff6ff; text-shadow:0 0 6px #00e5ff, 0 0 16px rgba(0,229,255,.8); }
   #clock-ampm { font-size:14px; font-weight:700; color:#38e8ff; margin-left:4px; text-shadow:0 0 6px #00e5ff; }
   #clock-sep { width:2px; height:28px; background:linear-gradient(#00e5ff, rgba(0,229,255,.1)); box-shadow:0 0 6px #00e5ff; flex:0 0 auto; }
   #clock-date { font-size:14px; font-weight:600; color:#f2fbff; text-transform:capitalize; text-shadow:0 0 6px rgba(0,229,255,.5); }
@@ -881,7 +881,8 @@ def check_password() -> bool:
         .login-dots .ld-r { background:#ff5f57; }
         .login-dots .ld-y { background:#febc2e; }
         .login-dots .ld-g { background:#28c840; }
-        .login-err { font-family:'Cinzel',Georgia,serif; color:#ff7b7b; font-size:13px; text-align:center; margin-top:12px; letter-spacing:.5px; }
+        .login-err { font-family:'Cinzel',Georgia,serif; color:#d4af37; font-size:15px; font-weight:700; text-align:center; margin-top:12px; letter-spacing:.5px; text-shadow:0 0 6px rgba(212,175,55,.55); }
+        .st-key-login_clock { margin-top:-24px !important; }
         </style>
         <div class="login-dots"><i class="ld-r"></i><i class="ld-y"></i><i class="ld-g"></i></div>
         <div class="login-head"><span class="login-fire">WELCOME BACK</span></div>
@@ -11316,6 +11317,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
