@@ -807,7 +807,7 @@ def check_password() -> bool:
             background:url(""" + _login_window_bg_uri() + """) center / cover no-repeat #0b0a08;
         }
         .st-key-login_card {
-            max-width:520px !important; margin:7vh auto 0 auto !important; padding:0 0 34px 0 !important;
+            max-width:520px !important; margin:3vh auto 0 auto !important; padding:0 0 34px 0 !important;
             border:1px solid rgba(255,255,255,.55) !important; border-radius:28px !important;
             background:linear-gradient(135deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 45%, rgba(255,255,255,.10) 100%), url(""" + _login_card_bg_uri() + """) center / cover no-repeat, rgba(10,10,14,.22) !important;
             -webkit-backdrop-filter:blur(14px) saturate(160%) !important; backdrop-filter:blur(14px) saturate(160%) !important;
@@ -914,6 +914,7 @@ def check_password() -> bool:
             _otp_components.html(OTP_LOGIN_HTML, height=76)
             pwd = st.text_input("Password", type="password", key="login_pwd")
             submitted = st.form_submit_button("SIGN IN", use_container_width=True)
+        _login_msg_slot = st.empty()
 
     if submitted:
         if hmac.compare_digest(str(pwd), str(expected)):
@@ -927,14 +928,14 @@ def check_password() -> bool:
             st.rerun()
         else:
             _login_registrar("failed")
-            st.markdown('<div class="login-err">Clave incorrecta</div>', unsafe_allow_html=True)
+            _login_msg_slot.markdown('<div class="login-err">Clave incorrecta</div>', unsafe_allow_html=True)
     elif st.session_state.get("login_expired"):
         _ult = st.session_state.get("login_started_at")
         _ult_txt = ""
         if _ult:
             from datetime import datetime as _dt
             _ult_txt = " Last login: " + _dt.fromtimestamp(_ult, LOGIN_TZ).strftime("%b %d, %Y %I:%M %p")
-        st.markdown('<div class="login-err">Session closed due to inactivity.' + _ult_txt + '</div>', unsafe_allow_html=True)
+        _login_msg_slot.markdown('<div class="login-err">Session closed due to inactivity.' + _ult_txt + '</div>', unsafe_allow_html=True)
     if st.session_state.get("login_info_open"):
         with st.container(key="login_info_panel"):
             _login_info_panel()
@@ -11315,6 +11316,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
