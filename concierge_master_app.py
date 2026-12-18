@@ -2412,6 +2412,14 @@ def _reminders_red_css() -> str:
         0%, 100% { box-shadow:0 0 10px rgba(255,23,68,.45); }
         50% { box-shadow:0 0 20px rgba(255,23,68,.85); }
     }
+    /* Texto (REMINDERS + contador) en rojo mientras haya avisos guardados. */
+    html body .stApp .st-key-header_reminders_btn button,
+    html body .stApp .st-key-btn_header_reminders button,
+    html body .stApp .st-key-header_reminders_btn button *,
+    html body .stApp .st-key-btn_header_reminders button * {
+        color:#FF1744 !important;
+        text-shadow:0 0 6px rgba(255,23,68,.8), 0 1px 2px #000 !important;
+    }
     </style>
     """
 
