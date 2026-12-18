@@ -6577,6 +6577,10 @@ def _import_body(context: str = "page") -> None:
     preview["eta"] = preview["eta"].map(normalizar_eta)
     # ROOM: quitar el ".0" que Excel agrega a las celdas numéricas (811.0 -> 811).
     preview["room"] = preview["room"].map(normalizar_room)
+    # Numeros de reserva/telefono: Excel los entrega como float si la columna
+    # tiene celdas vacias (3372840356 -> 3372840356.0). Se limpia el ".0".
+    for col_num in ("res_number", "phone", "ird", "hsk"):
+        preview[col_num] = preview[col_num].map(normalizar_room)
     # RATE: dejar siempre el símbolo $, haya venido o no en el archivo.
     preview["rate"] = preview["rate"].map(normalizar_rate)
     # Reemplazar NaN/None por cadena vacia (o 0 para qty) para visualizacion limpia
@@ -6609,9 +6613,9 @@ def _import_body(context: str = "page") -> None:
                     # Igual que en el preview: conservar el decimal (2.1),
                     # no truncar a entero.
                     value = round(float(pd.to_numeric(value, errors="coerce") or 0), 1)
-                elif column == "room":
-                    # Excel entrega la habitación como número (811.0): se
-                    # guarda limpia, sin el ".0".
+                elif column in ("room", "res_number", "phone", "ird", "hsk"):
+                    # Excel entrega números como float (811.0, 3372840356.0):
+                    # se guardan limpios, sin el ".0".
                     value = normalizar_room(value)
                 elif column == "rate":
                     # Se guarda con el símbolo $ siempre, así la tabla lo
@@ -11420,6 +11424,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
