@@ -8571,47 +8571,132 @@ def notas_dialog() -> None:
         _notas_grid(resto, confirmar_id)
 
 
+DIRECTORIO_DIALOG_CSS = """
+<style>
+div[data-testid="stDialog"] > div {
+    width: 96vw !important;
+    max-width: 1500px !important;
+}
+div[data-testid="stDialog"]:has(.dir-root) h2 { display: none !important; }
+div[data-testid="stDialog"]:has(.dir-root) div[role="dialog"] {
+    background: radial-gradient(ellipse at top, #0e2a52 0%, #071a36 60%, #040e20 100%) !important;
+    border: 1px solid #c9a24a !important;
+    border-radius: 14px !important;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.6) !important;
+}
+.dir-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border-bottom: 1px solid #c9a24a; padding: 4px 4px 10px; margin-bottom: 12px;
+}
+.dir-brand { display: flex; align-items: center; gap: 14px; min-width: 200px; }
+.dir-logo { height: 52px; }
+.dir-brand-txt { color: #e0b860; font-family: Georgia, serif; font-size: 20px; font-weight: 700; line-height: 1.1; }
+.dir-brand-txt span { display: block; font-size: 11px; letter-spacing: 3px; color: #c9a24a; }
+.dir-title { display: flex; align-items: center; gap: 12px; font-family: Georgia, serif; }
+.dir-bell { font-size: 34px; }
+.dir-t1 { color: #ffffff; font-size: 30px; font-weight: 700; line-height: 1; }
+.dir-t2 { color: #e0b860; font-size: 18px; line-height: 1.3; }
+.dir-tag { color: #d8e6f2; letter-spacing: 3px; font-size: 12px; white-space: nowrap; }
+.dir-sub {
+    color: #8ca4ba; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; text-align: center; margin: 0 0 10px;
+}
+.dir-count {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(10, 30, 60, 0.7); border: 1px solid #2f6fb0;
+    border-radius: 10px; padding: 10px 16px; color: #e8f6ff; font-size: 15px;
+}
+.dir-count b { color: #00e5ff; font-weight: 700; }
+.dir-count .dir-phone { font-size: 26px; }
+.dir-foot-r {
+    text-align: right; color: #e0b860; font-family: Georgia, serif;
+    letter-spacing: 2px; font-size: 12px; line-height: 1.3;
+}
+[class*="st-key-open_directorio_new_btn"] button,
+[class*="st-key-open_directorio_import_btn"] button,
+[class*="st-key-close_directorio_dialog"] button {
+    background: linear-gradient(180deg, #2a7ae0 0%, #0d4a9e 100%) !important;
+    border: 1px solid #4fb3ff !important; color: #ffffff !important;
+    border-radius: 999px !important; font-weight: 700 !important; letter-spacing: 1px !important;
+    box-shadow: 0 0 14px rgba(47, 143, 224, 0.55) !important;
+}
+[class*="st-key-directorio_export_xlsx"] button,
+[class*="st-key-directorio_export_pdf"] button {
+    background: rgba(10, 25, 50, 0.85) !important; border: 1px solid #2b4f7a !important;
+    color: #e8f6ff !important; border-radius: 999px !important;
+    font-weight: 700 !important; letter-spacing: 1px !important;
+}
+.dir-head {
+    color: #e6f4ff; font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; padding: 6px 0;
+}
+.dir-cell {
+    color: #dfeff8; font-size: 12px; line-height: 1.35;
+    overflow-wrap: anywhere; padding: 2px 0;
+}
+.dir-cell.dept { color: #8ca4ba; font-size: 11px; }
+[class*="st-key-dir_name_btn_"] button {
+    background: linear-gradient(180deg, #1f6fd1 0%, #0b3d8a 100%) !important;
+    border: 1px solid #3fb0ff !important; border-radius: 999px !important;
+    color: #d6f3ff !important; font-weight: 700 !important; font-size: 12px !important;
+    text-align: left !important; justify-content: flex-start !important;
+    padding: 4px 12px !important; width: 100% !important;
+    box-shadow: 0 0 10px rgba(63, 176, 255, 0.45) !important;
+}
+[class*="st-key-dir_name_btn_"] button:hover { color: #ffffff !important; border-color: #7cf3ff !important; }
+</style>
+"""
+
+DIRECTORIO_HEAD_ICONS = {
+    "COLABORADOR": "👥", "DEPARTAMENTO": "🏢", "PUESTO": "💼",
+    "CORREO": "✉️", "EXT.": "📞", "TELÉFONO": "📞",
+}
+
+
 @st.dialog("📇 Directorio Telefónico", width="large")
 def directorio_dialog() -> None:
     """Popup con el directorio de personal: ver, buscar, editar y agregar."""
     df = cargar_directorio()
     editing_id = st.session_state.get("directorio_inline_edit_id")
 
-    # Ensanchar SOLO este popup. Streamlit monta el dialogo como
-    # div[data-testid="stDialog"] (capa a pantalla completa) y la caja real es
-    # su primer hijo: ahi va el ancho. Como los dialogs son exclusivos (solo
-    # uno montado a la vez), este CSS aplica únicamente con el Directorio
-    # abierto.
+    st.markdown(DIRECTORIO_DIALOG_CSS, unsafe_allow_html=True)
+    st.markdown("<span class='dir-root'></span>", unsafe_allow_html=True)
+
+    logo = _waldorf_logo_b64()
+    if logo:
+        brand_html = "<img class='dir-logo' alt='Waldorf Astoria' src='data:image/png;base64," + logo + "'>"
+    else:
+        brand_html = "<div class='dir-brand-txt'>WALDORF ASTORIA<span>COSTA RICA</span></div>"
     st.markdown(
-        """
-        <style>
-        div[data-testid="stDialog"] > div {
-            width: 96vw !important;
-            max-width: 1500px !important;
-        }
-        </style>
-        """,
+        "<div class='dir-header'>"
+        "<div class='dir-brand'>" + brand_html + "</div>"
+        "<div class='dir-title'><span class='dir-bell'>🛎️</span>"
+        "<div><div class='dir-t1'>Concierge Master</div><div class='dir-t2'>Directorio Telefónico</div></div></div>"
+        "<div class='dir-tag'>EXCEPTIONAL SERVICE. ALWAYS.</div>"
+        "</div>",
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        "<div class='dir-sub'>Directorio telefónico y de contactos del personal · clic en un nombre para editarlo</div>",
         unsafe_allow_html=True,
     )
 
-    st.markdown(
-        "<div style='color:#8ca4ba;font-size:11px;font-weight:700;letter-spacing:1px;"
-        "text-transform:uppercase;text-align:center;margin-bottom:10px;'>"
-        "Directorio telefónico y de contactos del personal · clic en un nombre para editarlo</div>",
-        unsafe_allow_html=True,
-    )
+    # Fila 1: conteo, NUEVO, IMPORTAR
+    row1 = st.columns([2.4, 1, 1], vertical_alignment="center")
+    count_slot = row1[0].empty()
+    if row1[1].button("➕ NUEVO", use_container_width=True, key="open_directorio_new_btn"):
+        st.session_state["open_directorio_new"] = True
+        st.rerun()
+    if row1[2].button("⬆ IMPORTAR", use_container_width=True, key="open_directorio_import_btn"):
+        st.session_state["open_directorio_import"] = True
+        st.rerun()
 
-    top1, top2, top3 = st.columns([2.4, 1, 1])
-    search = top1.text_input(
+    # Fila 2: buscador, EXCEL, PDF
+    row2 = st.columns([2.4, 1, 1], vertical_alignment="center")
+    search = row2[0].text_input(
         "Buscar", key="directorio_search", label_visibility="collapsed",
         placeholder="🔍 Buscar por nombre, departamento, puesto, correo, extensión o teléfono...",
     )
-    if top2.button("➕ NUEVO", use_container_width=True, key="open_directorio_new_btn"):
-        st.session_state["open_directorio_new"] = True
-        st.rerun()
-    if top3.button("⬆ IMPORTAR", use_container_width=True, key="open_directorio_import_btn"):
-        st.session_state["open_directorio_import"] = True
-        st.rerun()
 
     view = df
     if search and search.strip():
@@ -8620,19 +8705,22 @@ def directorio_dialog() -> None:
             lambda row: row.str.lower().str.contains(text, na=False).any(), axis=1
         )]
 
-    count_col, export_xlsx_col, export_pdf_col = st.columns([2.6, 1, 1])
-    count_col.markdown(f"<div style='color:#4a5a6a;font-size:10px;margin:4px 0 8px;'>{len(view)} de {len(df)} registros</div>", unsafe_allow_html=True)
-    # Exportar EXACTAMENTE lo que se está viendo en la tabla (respeta la
-    # búsqueda activa), con los encabezados "bonitos" en español.
+    count_slot.markdown(
+        "<div class='dir-count'><span class='dir-phone'>📞</span>"
+        "<span><b>" + str(len(view)) + "</b> de " + str(len(df)) + " registros</span></div>",
+        unsafe_allow_html=True,
+    )
+
+    # Exportar EXACTAMENTE lo que se está viendo (respeta la búsqueda activa).
     export_headers = {v: k for k, v in DIRECTORIO_EXCEL_HEADERS.items()}
     export_view = view[[c for c in DIRECTORIO_COLUMNS if c in view.columns]] if not view.empty else view
-    export_xlsx_col.download_button(
+    row2[1].download_button(
         "⬇ EXCEL", data=exportar_excel_bytes(export_view, headers=export_headers, sheet_name="Directorio"),
         file_name="directorio_telefonico.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         use_container_width=True, disabled=view.empty, key="directorio_export_xlsx",
     )
-    export_pdf_col.download_button(
+    row2[2].download_button(
         "⬇ PDF", data=exportar_pdf_bytes(export_view, headers=export_headers, title="Directorio Telefónico - Waldorf Astoria"),
         file_name="directorio_telefonico.pdf", mime="application/pdf",
         use_container_width=True, disabled=view.empty, key="directorio_export_pdf",
@@ -8643,37 +8731,12 @@ def directorio_dialog() -> None:
     elif view.empty:
         st.warning("Ningún colaborador coincide con la búsqueda.")
     else:
-        st.markdown(
-            """
-            <style>
-            /* El encabezado usa las mismas columnas que las filas (antes era
-               un grid aparte y los titulos no quedaban sobre su columna). */
-            .dir-head {
-                color:#00e5ff; font-size:9px; font-weight:800; letter-spacing:1px;
-                text-transform:uppercase; padding:4px 0 6px;
-            }
-            /* Celdas: el texto largo (puesto, correo, extension) se ve completo.
-               Si no cabe, baja de linea; ya no se recorta con puntos suspensivos. */
-            .dir-cell {
-                color:#dfeff8; font-size:12px; line-height:1.35;
-                overflow-wrap:anywhere; padding:2px 0;
-            }
-            .dir-cell.dept { color:#8ca4ba; font-size:11px; }
-            [class*="st-key-dir_name_btn_"] button {
-                background:transparent !important; border:none !important; color:#00e5ff !important;
-                font-weight:700 !important; font-size:12px !important; text-align:left !important;
-                justify-content:flex-start !important; padding:0 !important; width:100% !important;
-            }
-            [class*="st-key-dir_name_btn_"] button:hover { color:#7cf3ff !important; text-decoration:underline !important; }
-            </style>
-            """,
-            unsafe_allow_html=True,
-        )
         head_cols = st.columns(DIRECTORIO_ROW_RATIOS)
         for head_col, titulo in zip(head_cols, DIRECTORIO_HEADERS):
-            head_col.markdown(f"<div class='dir-head'>{titulo}</div>", unsafe_allow_html=True)
+            icono = DIRECTORIO_HEAD_ICONS.get(titulo, "")
+            head_col.markdown(f"<div class='dir-head'>{icono} {titulo}</div>", unsafe_allow_html=True)
         st.markdown(
-            "<div style='height:1px;background:#1a1a1a;margin:0 0 4px;'></div>",
+            "<div style='height:1px;background:#c9a24a;opacity:0.6;margin:0 0 6px;'></div>",
             unsafe_allow_html=True,
         )
         with st.container(height=430, key="directorio_list"):
@@ -8682,7 +8745,7 @@ def directorio_dialog() -> None:
                 if editing_id is not None and row_id == editing_id:
                     _directorio_inline_edit_row(row)
                     continue
-                c1, c2, c3, c4, c5, c6 = st.columns(DIRECTORIO_ROW_RATIOS)
+                c1, c2, c3, c4, c5, c6 = st.columns(DIRECTORIO_ROW_RATIOS, vertical_alignment="center")
                 with c1:
                     if st.button(
                         str(row.get("colaborador", "") or "—"),
@@ -8698,9 +8761,11 @@ def directorio_dialog() -> None:
                 c6.markdown(f"<div class='dir-cell'>{safe_text(row.get('telefono_contacto', ''))}</div>", unsafe_allow_html=True)
 
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
-    if st.button("Cerrar", use_container_width=True, key="close_directorio_dialog"):
+    foot_l, foot_c, foot_r = st.columns([1, 1, 1], vertical_alignment="center")
+    if foot_c.button("✕ CERRAR", use_container_width=True, key="close_directorio_dialog"):
         st.session_state.pop("directorio_inline_edit_id", None)
         st.rerun()
+    foot_r.markdown("<div class='dir-foot-r'>WALDORF ASTORIA<br>COSTA RICA</div>", unsafe_allow_html=True)
 
 
 @st.dialog("➕ Nuevo Colaborador", width="large")
