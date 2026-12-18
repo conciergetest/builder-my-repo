@@ -3362,6 +3362,24 @@ def _sess_expire() -> None:
     _quitar_token_auth()
 
 
+def _online_desde_texto() -> str:
+    """Texto de 'Online' para el encabezado: N Years, N Months, N Days.
+    Mismo calculo que tenia el reloj (desde 1 Mar 2026 hasta medianoche de manana)."""
+    from datetime import date as _date, timedelta as _td
+    desde = _date(2026, 3, 1)
+    hasta = ahora_cr().date() + _td(days=1)
+    y = hasta.year - desde.year
+    m = hasta.month - desde.month
+    d = hasta.day - desde.day
+    if d < 0:
+        m -= 1
+        d += (_date(hasta.year, hasta.month, 1) - _td(days=1)).day
+    if m < 0:
+        y -= 1
+        m += 12
+    return f"{y} Years, {m} Months, {d} Days"
+
+
 def show_header() -> None:
     import streamlit.components.v1 as components
 
@@ -3457,12 +3475,13 @@ def show_header() -> None:
     )
     with header_center:
         st.markdown(
-            "<div style='display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:nowrap;white-space:nowrap;margin:0 0 4px 0;font-family:\"Segoe UI\",Arial,sans-serif'>"
+            "<div style='display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;white-space:nowrap;margin:0 0 4px 0;font-family:\"Segoe UI\",Arial,sans-serif'>"
             "<span style='color:#00e5ff;font-size:13px;font-weight:800;letter-spacing:1px'>Made by FREDDY DIAZ | CONCIERGE "
             "<span style='color:#d4af37;font-size:15px;font-weight:800;letter-spacing:.5px;margin-left:6px'>v6.0</span></span>"
             "<span style='color:#f1f5f9;font-size:15px;letter-spacing:.3px'>Connection Status</span>"
             "<span style='color:#4ade80;font-size:17px;letter-spacing:1px;text-shadow:0 0 8px rgba(74,222,128,.55)'>"
             "<span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;margin-right:8px;vertical-align:middle'></span>ONLINE</span>"
+            "<span style='color:#00e5ff;font-size:12px;font-weight:700;letter-spacing:.3px'>(<span style='color:#ff3b3b'>Mar 1, 2026</span>): " + _online_desde_texto() + "</span>"
             "</div>",
             unsafe_allow_html=True,
         )
@@ -3597,14 +3616,12 @@ def show_header() -> None:
 <body>
   <div id="sess-row"><div id="sess-timer" title="Tiempo hasta el cierre de sesión por inactividad"><span class="sess-label">SESIÓN</span><span id="sess-val">--:--</span></div><div id="digital-box"><span id="local-clock">--:--:--</span><span id="local-ampm"></span></div></div>
   <div id="local-date">Loading date…</div>
-  <div id="local-online">Online(<span id="local-since" style="color:#ff3b3b;">Mar 1, 2026</span>): <span id="local-elapsed">…</span></div>
 <script>
   const clock = document.getElementById('local-clock');
   const date = document.getElementById('local-date');
   const ampmEl = document.getElementById('local-ampm');
   const timeFormatter = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
   const dateFormatter = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  const ONLINE_SINCE = new Date(2026, 2, 1);
   const SESS_REST = %%REST%%;
   const sessEnd = Date.now() + SESS_REST * 1000;
   const sessVal = document.getElementById('sess-val');
@@ -3624,23 +3641,12 @@ def show_header() -> None:
   }
   tickSess();
   setInterval(tickSess, 1000);
-  const elapsed = document.getElementById('local-elapsed');
-  function onlineTime(from, to) {
-    let y = to.getFullYear() - from.getFullYear();
-    let m = to.getMonth() - from.getMonth();
-    let d = to.getDate() - from.getDate();
-    if (d < 0) { m -= 1; d += new Date(to.getFullYear(), to.getMonth(), 0).getDate(); }
-    if (m < 0) { y -= 1; m += 12; }
-    return y + ' Years, ' + m + ' Months, ' + d + ' Days';
-  }
   function updateLocalClock() {
     const now = new Date();
     const partes = timeFormatter.formatToParts(now);
     clock.textContent = partes.filter(p => p.type !== 'dayPeriod').map(p => p.value).join('').trim();
     ampmEl.textContent = (partes.find(p => p.type === 'dayPeriod') || {}).value || '';
     date.textContent = dateFormatter.format(now);
-    const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    elapsed.textContent = onlineTime(ONLINE_SINCE, endOfToday);
   }
   updateLocalClock();
   setInterval(updateLocalClock, 1000);
@@ -10369,6 +10375,10 @@ def render_dashboard(df: pd.DataFrame) -> None:
     filtered_preview, active_filters = apply_filters(df)
     total_display = len(filtered_preview) if active_filters else len(df)
     total_label = "RESERVAS FILTRADAS" if active_filters else "TOTAL RESERVAS"
+    total_inline = (
+        f'<span style="white-space:nowrap;color:#FFD700;font-size:12px;font-weight:800;letter-spacing:.6px;text-shadow:0 0 6px rgba(255,215,0,.65)">{total_label}</span> '
+        f'<span style="white-space:nowrap;color:#00e5ff;font-size:15px;font-weight:800">{total_display}</span>'
+    )
 
     left, right = st.columns([1.35, 5.65], gap="small")
     filtered, filters = apply_filters(df)
@@ -10404,9 +10414,10 @@ def render_dashboard(df: pd.DataFrame) -> None:
                     st.session_state.bulk_selected_ids = []
                     st.rerun()
             count_sel = len(st.session_state.get("bulk_selected_ids", []))
-            st.markdown(f'<div style="text-align:center;color:#e8c170;font-size:13px;font-weight:700;margin-top:4px">{count_sel} de {len(all_ids_current)} seleccionadas</div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><span style="color:#e8c170;font-size:13px;font-weight:700">{count_sel} de {len(all_ids_current)} seleccionadas</span>{total_inline}</div>', unsafe_allow_html=True)
         else:
             st.markdown('<div style="color:#8ca4ba;font-size:10px;text-align:center">No hay reservas para seleccionar</div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="display:flex;justify-content:center;margin-top:4px">{total_inline}</div>', unsafe_allow_html=True)
         st.markdown("</div>", unsafe_allow_html=True)
         st.markdown("</div>", unsafe_allow_html=True)
 
@@ -10672,12 +10683,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
     # luego el número — a pedido del usuario.
     _c_busq, _c_tot, _c_brand = st.columns([5, 3, 4], vertical_alignment="center")
     with _c_tot:
-        with st.container(key="total_badge_wrap"):
-            st.markdown(
-                f'<div class="total-badge"><div class="summary-label">{total_label}</div>'
-                f'<div class="summary-value">{total_display}</div></div>',
-                unsafe_allow_html=True,
-            )
+        pass  # el total se muestra junto a "seleccionadas" en el panel izquierdo
     st.markdown(
         "<style>"
         ".st-key-total_badge_wrap { margin-top:0 !important; width:auto !important; max-width:100% !important; position:fixed !important; top:118px !important; left:435px !important; z-index:30 !important; }"
@@ -11424,6 +11430,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
