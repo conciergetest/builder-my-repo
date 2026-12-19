@@ -7259,7 +7259,7 @@ CALENDAR_HTML = """
 *{box-sizing:border-box}
 html,body{margin:0;background:transparent;font-family:"Segoe UI",system-ui,sans-serif;color:#eafaff}
 body{display:flex;justify-content:center;align-items:flex-start;padding:4px}
-.cal{width:100%;max-width:372px;padding:16px 16px 14px;background:#0B1930;border:1px solid rgba(0,217,239,.45);border-radius:14px;box-shadow:0 0 0 1px rgba(0,217,239,.06),0 8px 22px rgba(0,0,0,.35)}
+.cal{width:100%;max-width:640px;padding:16px 16px 14px;background:#0B1930;border:1px solid rgba(0,217,239,.45);border-radius:14px;box-shadow:0 0 0 1px rgba(0,217,239,.06),0 8px 22px rgba(0,0,0,.35)}
 .top{display:flex;justify-content:space-between;align-items:center}
 .label{color:#8ca4ba;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
 .year{padding:2px 10px;border-radius:999px;border:1px solid rgba(214,180,106,.6);color:#D6B46A;font-size:11px;font-weight:700;letter-spacing:.6px}
@@ -7420,7 +7420,7 @@ render(false);
 """
 
 
-@st.dialog("📅 Almanaque", width="small")
+@st.dialog("📅 Almanaque", width="large")
 def calendar_dialog() -> None:
     """Muestra el calendario como un modal flotante sobre el dashboard."""
     st.components.v1.html(CALENDAR_HTML, height=470, scrolling=False)
@@ -11534,6 +11534,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
