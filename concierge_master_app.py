@@ -7254,59 +7254,106 @@ CALENDAR_HTML = """
 <!doctype html>
 <html>
 <head>
+<meta charset="utf-8">
 <style>
-body{margin:0;background:#000000;font-family:Segoe UI,sans-serif;display:grid;place-items:center;padding:8px;color:#eafaff}
-.calendar-box{width:340px;padding:16px;background:#0d0d0d;border:1px solid #222222;border-radius:16px;box-shadow:0 12px 35px #0008}
-.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.cal-title{color:#00e5ff;font:800 16px/1.2 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:1px}
-.cal-nav{display:flex;gap:6px}
-.cal-nav button{width:32px;height:32px;border:0;border-radius:8px;background:#1a1a1a;color:#eafaff;font-weight:800;font-size:16px;cursor:pointer}
-.cal-nav button:hover{filter:brightness(1.3)}
-.cal-nav button:active{transform:scale(0.95)}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.cal-day-label{color:#8ca4ba;font-size:10px;font-weight:800;text-transform:uppercase;padding:6px 0}
-.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:all .12s}
-.cal-day:hover{background:#1a1a1a}
-.cal-day.other{color:#4a5a6a}
-.cal-day.today{background:#00e5ff;color:#00151d;font-weight:900}
-.cal-day.selected{background:#D4AF37;color:#1C1300;font-weight:900}
-.cal-footer{margin-top:14px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:center;color:#8ca4ba;font-size:11px}
-.cal-footer b{color:#00e5ff;font-size:13px}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;font-family:"Segoe UI",system-ui,sans-serif;color:#eafaff}
+body{display:flex;justify-content:center;align-items:flex-start;padding:4px}
+.cal{width:100%;max-width:372px;padding:16px 16px 14px;background:#0B1930;border:1px solid rgba(0,217,239,.45);border-radius:14px;box-shadow:0 0 0 1px rgba(0,217,239,.06),0 8px 22px rgba(0,0,0,.35)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.label{color:#8ca4ba;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.year{padding:2px 10px;border-radius:999px;border:1px solid rgba(214,180,106,.6);color:#D6B46A;font-size:11px;font-weight:700;letter-spacing:.6px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-bottom:12px;border-bottom:1px solid rgba(0,217,239,.18)}
+.month{color:#00D9EF;font-size:22px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:opacity .22s,transform .22s}
+.month.swap{opacity:0;transform:translateX(-6px)}
+.nav{display:flex;gap:8px}
+.nav button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(0,217,239,.35);background:#153452;color:#eafaff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .15s,border-color .15s,transform .12s}
+.nav button:hover{background:#1d4f80;border-color:#00D9EF}
+.nav button:active{transform:scale(.92)}
+.nav svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.wk{margin-top:12px}
+.wk div{color:#8ca4ba;font-size:10px;font-weight:700;letter-spacing:1.2px;padding:4px 0}
+.grid{margin-top:2px}
+.grid.in{animation:fadeIn .28s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.d{position:relative;height:38px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-size:13px;font-weight:700;color:#eafaff;cursor:pointer;transition:background .15s,color .15s,transform .15s,box-shadow .2s;user-select:none}
+.d:hover{background:#1d4f80}
+.d.other{color:#5b6f86;font-weight:600;cursor:default}
+.d.other:hover{background:transparent}
+.d.today::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#D6B46A}
+.d.sel{background:#00D9EF;color:#06202b;font-weight:900;box-shadow:0 4px 14px rgba(0,217,239,.35);transform:scale(1.04)}
+.d.sel:hover{background:#00D9EF}
+.d.sel.today::after{background:#06202b}
+.foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,217,239,.18);display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.wd{color:#D6B46A;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.full{color:#eafaff;font-size:15px;font-weight:700;margin-top:3px;transition:opacity .2s}
+.doy{color:#8ca4ba;font-size:11px;text-align:right;white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="calendar-box">
-<div class="cal-header">
-  <div class="cal-title" id="cal-month">Loading...</div>
-  <div class="cal-nav">
-    <button onclick="changeMonth(-1)">&#9664;</button>
-    <button onclick="goToday()">&#9679;</button>
-    <button onclick="changeMonth(1)">&#9654;</button>
+<div class="cal">
+  <div class="top">
+    <div class="label">Calendar</div>
+    <div class="year" id="cal-year"></div>
+  </div>
+  <div class="head">
+    <div class="month" id="cal-month"></div>
+    <div class="nav">
+      <button onclick="changeMonth(-1)" title="Previous month"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button onclick="goToday()" title="Today"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button>
+      <button onclick="changeMonth(1)" title="Next month"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <div class="wk" id="cal-wk"></div>
+  <div class="grid" id="cal-grid"></div>
+  <div class="foot">
+    <div>
+      <div class="wd" id="sel-wd"></div>
+      <div class="full" id="sel-full"></div>
+    </div>
+    <div class="doy" id="sel-doy"></div>
   </div>
 </div>
-<div class="cal-grid" id="cal-grid"></div>
-<div class="cal-footer" id="cal-footer">Selecciona una fecha</div>
-</div>
 <script>
-const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const DAYS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-let current = new Date();
-let selected = null;
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WEEK = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const FULLDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const now = new Date();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+let current = new Date(today.getFullYear(), today.getMonth(), 1);
+let selected = new Date(today.getTime());
 
-function renderCalendar(){
+function same(a, b){
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+function buildWeekdays(){
+  const wk = document.getElementById('cal-wk');
+  WEEK.forEach(function(w){
+    const el = document.createElement('div');
+    el.textContent = w;
+    wk.appendChild(el);
+  });
+}
+
+function updateFooter(){
+  const s = selected;
+  const year = s.getFullYear();
+  const doy = Math.round((new Date(year, s.getMonth(), s.getDate()) - new Date(year, 0, 1)) / 86400000) + 1;
+  document.getElementById('sel-wd').textContent = FULLDAYS[s.getDay()];
+  document.getElementById('sel-full').textContent = MONTHS[s.getMonth()] + ' ' + s.getDate() + ', ' + year;
+  document.getElementById('sel-doy').textContent = 'Day ' + doy + ' of ' + year;
+}
+
+function render(animate){
   const year = current.getFullYear();
   const month = current.getMonth();
-  document.getElementById('cal-month').textContent = MONTHS[month] + ' ' + year;
+  document.getElementById('cal-month').textContent = MONTHS[month];
+  document.getElementById('cal-year').textContent = year;
 
   const grid = document.getElementById('cal-grid');
   grid.innerHTML = '';
-
-  DAYS.forEach(d => {
-    const el = document.createElement('div');
-    el.className = 'cal-day-label';
-    el.textContent = d;
-    grid.appendChild(el);
-  });
 
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -7314,27 +7361,21 @@ function renderCalendar(){
 
   for(let i = firstDay - 1; i >= 0; i--){
     const el = document.createElement('div');
-    el.className = 'cal-day other';
+    el.className = 'd other';
     el.textContent = daysInPrev - i;
     grid.appendChild(el);
   }
 
-  const today = new Date();
   for(let d = 1; d <= daysInMonth; d++){
+    const date = new Date(year, month, d);
     const el = document.createElement('div');
-    el.className = 'cal-day';
+    el.className = 'd';
     el.textContent = d;
-    if(year === today.getFullYear() && month === today.getMonth() && d === today.getDate()){
-      el.classList.add('today');
-    }
-    if(selected && year === selected.getFullYear() && month === selected.getMonth() && d === selected.getDate()){
-      el.classList.add('selected');
-    }
+    if(same(date, today)) el.classList.add('today');
+    if(same(date, selected)) el.classList.add('sel');
     el.onclick = function(){
-      selected = new Date(year, month, d);
-      renderCalendar();
-      const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
-      document.getElementById('cal-footer').innerHTML = 'Seleccionado: <b>' + selected.toLocaleDateString('es-ES', opts) + '</b>';
+      selected = date;
+      render(false);
     };
     grid.appendChild(el);
   }
@@ -7342,22 +7383,37 @@ function renderCalendar(){
   const remaining = (7 - ((firstDay + daysInMonth) % 7)) % 7;
   for(let d = 1; d <= remaining; d++){
     const el = document.createElement('div');
-    el.className = 'cal-day other';
+    el.className = 'd other';
     el.textContent = d;
     grid.appendChild(el);
   }
+
+  if(animate){
+    grid.classList.remove('in');
+    void grid.offsetWidth;
+    grid.classList.add('in');
+  }
+  updateFooter();
 }
 
 function changeMonth(dir){
-  current.setMonth(current.getMonth() + dir);
-  renderCalendar();
-}
-function goToday(){
-  current = new Date();
-  renderCalendar();
+  const m = document.getElementById('cal-month');
+  m.classList.add('swap');
+  setTimeout(function(){
+    current = new Date(current.getFullYear(), current.getMonth() + dir, 1);
+    render(true);
+    m.classList.remove('swap');
+  }, 140);
 }
 
-renderCalendar();
+function goToday(){
+  current = new Date(today.getFullYear(), today.getMonth(), 1);
+  selected = new Date(today.getTime());
+  render(true);
+}
+
+buildWeekdays();
+render(false);
 </script>
 </body>
 </html>
@@ -7367,7 +7423,7 @@ renderCalendar();
 @st.dialog("📅 Almanaque", width="small")
 def calendar_dialog() -> None:
     """Muestra el calendario como un modal flotante sobre el dashboard."""
-    st.components.v1.html(CALENDAR_HTML, height=460, scrolling=False)
+    st.components.v1.html(CALENDAR_HTML, height=470, scrolling=False)
 
 
 LOGO_FILENAMES = ("fred_wayne.png", "fredwayne.png", "logo_fred_wayne.png", "logo.png")
@@ -11478,6 +11534,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
