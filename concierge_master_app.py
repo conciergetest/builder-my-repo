@@ -8178,14 +8178,14 @@ def _directorio_inline_edit_row(row: dict) -> None:
 # -----------------------------------------------------------------------------
 NOTAS_TABLE = "notas"
 NOTAS_COLORES = {
-    "Cian": "#00e5ff",
-    "Dorado": "#d4af37",
-    "Verde": "#4ade80",
-    "Rojo": "#f87171",
-    "Morado": "#a78bfa",
-    "Naranja": "#fb923c",
-    "Rosa": "#f472b6",
-    "Azul": "#60a5fa",
+    "Cyan": "#00e5ff",
+    "Gold": "#d4af37",
+    "Green": "#4ade80",
+    "Red": "#f87171",
+    "Purple": "#a78bfa",
+    "Orange": "#fb923c",
+    "Pink": "#f472b6",
+    "Blue": "#60a5fa",
 }
 NOTAS_SQL = """create table if not exists public.notas (
   id bigint generated always as identity primary key,
@@ -8296,9 +8296,9 @@ def _nota_fechas_txt(nota: dict) -> str:
     actualizada = _nota_fecha(nota.get("updated_at"))
     partes = []
     if creada:
-        partes.append(f"Creada {creada}")
+        partes.append(f"Created {creada}")
     if actualizada:
-        partes.append(f"Actualizada {actualizada}")
+        partes.append(f"Updated {actualizada}")
     return " · ".join(partes)
 
 
@@ -8315,7 +8315,7 @@ def _nota_cat_html(nota: dict) -> str:
 
 def _nota_card_html(nota: dict) -> str:
     color = nota.get("color") or "#00e5ff"
-    titulo = html.escape(nota.get("titulo") or "(sin título)")
+    titulo = html.escape(nota.get("titulo") or "(untitled)")
     texto = html.escape(nota.get("texto") or "").replace("\n", "<br>")
     pin = '<span class="nota-pin">📌 PINNED</span>' if nota.get("fijada") else ""
     n_links = len([lk for lk in (nota.get("links") or []) if _nota_url(lk.get("url", ""))])
@@ -8334,7 +8334,7 @@ def _nota_card_html(nota: dict) -> str:
 
 def _nota_ver_html(nota: dict) -> str:
     color = nota.get("color") or "#00e5ff"
-    titulo = html.escape(nota.get("titulo") or "(sin título)")
+    titulo = html.escape(nota.get("titulo") or "(untitled)")
     texto = html.escape(nota.get("texto") or "")
     pin = '<span class="nota-pin">📌 PINNED</span>' if nota.get("fijada") else ""
     links_html = ""
@@ -8365,15 +8365,15 @@ def _render_nota_card(nota: dict, confirmar_id: object) -> None:
         st.markdown(_nota_card_html(nota), unsafe_allow_html=True)
         if confirmar_id == nid:
             st.markdown(
-                "<div style='color:#f87171;font-size:12px;font-weight:700;margin-top:4px;'>¿Borrar esta nota?</div>",
+                "<div style='color:#f87171;font-size:12px;font-weight:700;margin-top:4px;'>Delete this note?</div>",
                 unsafe_allow_html=True,
             )
             s1, s2 = st.columns(2)
-            if s1.button("Sí, borrar", key=f"nota_si_{nid}", use_container_width=True):
+            if s1.button("Yes, delete", key=f"nota_si_{nid}", use_container_width=True):
                 try:
                     eliminar_nota(nid)
                 except Exception as e:
-                    st.error(f"No se pudo borrar: {e}")
+                    st.error(f"Could not delete: {e}")
                 st.session_state.pop("notas_confirmar_borrar", None)
                 st.rerun(scope="fragment")
             if s2.button("No", key=f"nota_no_{nid}", use_container_width=True):
@@ -8381,26 +8381,26 @@ def _render_nota_card(nota: dict, confirmar_id: object) -> None:
                 st.rerun(scope="fragment")
             return
         a1, a2, a3, a4 = st.columns([1, 1, 1.25, 0.6], gap="small")
-        if a1.button("Abrir", key=f"nota_ab_{nid}", use_container_width=True):
+        if a1.button("Open", key=f"nota_ab_{nid}", use_container_width=True):
             st.session_state["notas_modo"] = "ver"
             st.session_state["notas_ver_id"] = nid
             st.rerun(scope="fragment")
-        if a2.button("Editar", key=f"nota_ed_{nid}", use_container_width=True):
+        if a2.button("Edit", key=f"nota_ed_{nid}", use_container_width=True):
             st.session_state["notas_modo"] = "editar"
             st.session_state["notas_editando"] = nota
             st.session_state["notas_nonce"] = st.session_state.get("notas_nonce", 0) + 1
             st.rerun(scope="fragment")
-        if a3.button("Quitar pin" if fijada else "Fijar", key=f"nota_pin_{nid}", use_container_width=True):
+        if a3.button("Unpin" if fijada else "Pin", key=f"nota_pin_{nid}", use_container_width=True):
             try:
                 guardar_nota({"fijada": not fijada}, nid)
             except Exception as e:
-                st.error(f"No se pudo fijar: {e}")
+                st.error(f"Could not pin: {e}")
             st.rerun(scope="fragment")
         with a4.popover("⋯", key=f"nota_mas_{nid}", use_container_width=True):
-            if st.button("Duplicar", key=f"nota_dup_{nid}", use_container_width=True):
+            if st.button("Duplicate", key=f"nota_dup_{nid}", use_container_width=True):
                 try:
                     guardar_nota({
-                        "titulo": (nota.get("titulo") or "").strip() + " (copia)",
+                        "titulo": (nota.get("titulo") or "").strip() + " (copy)",
                         "texto": nota.get("texto") or "",
                         "categoria": nota.get("categoria") or "",
                         "color": nota.get("color") or "#00e5ff",
@@ -8408,19 +8408,19 @@ def _render_nota_card(nota: dict, confirmar_id: object) -> None:
                         "fijada": False,
                     })
                 except Exception as e:
-                    st.error(f"No se pudo duplicar: {e}")
+                    st.error(f"Could not duplicate: {e}")
                 st.rerun(scope="fragment")
             nueva_cat = st.text_input(
-                "Categoría", value=nota.get("categoria") or "", max_chars=40,
-                key=f"nota_catchg_{nid}", placeholder="Nueva categoría",
+                "Category", value=nota.get("categoria") or "", max_chars=40,
+                key=f"nota_catchg_{nid}", placeholder="New category",
             )
-            if st.button("Cambiar categoría", key=f"nota_catok_{nid}", use_container_width=True):
+            if st.button("Change category", key=f"nota_catok_{nid}", use_container_width=True):
                 try:
                     guardar_nota({"categoria": nueva_cat.strip()}, nid)
                 except Exception as e:
-                    st.error(f"No se pudo cambiar: {e}")
+                    st.error(f"Could not change: {e}")
                 st.rerun(scope="fragment")
-            if st.button("Eliminar", key=f"nota_del_{nid}", use_container_width=True):
+            if st.button("Delete", key=f"nota_del_{nid}", use_container_width=True):
                 st.session_state["notas_confirmar_borrar"] = nid
                 st.rerun(scope="fragment")
 
@@ -8440,22 +8440,22 @@ def _notas_ver(notas: list[dict]) -> None:
     if nota is None:
         st.session_state["notas_modo"] = None
         st.rerun(scope="fragment")
-    if st.button("← Volver a las notas", key=f"nota_volver_v_{nid}"):
+    if st.button("← Back to notes", key=f"nota_volver_v_{nid}"):
         st.session_state["notas_modo"] = None
         st.session_state.pop("notas_ver_id", None)
         st.rerun(scope="fragment")
     st.markdown(_nota_ver_html(nota), unsafe_allow_html=True)
     v1, v2 = st.columns(2)
-    if v1.button("✏️ Editar", key=f"nota_ed_v_{nid}", use_container_width=True):
+    if v1.button("✏️ Edit", key=f"nota_ed_v_{nid}", use_container_width=True):
         st.session_state["notas_modo"] = "editar"
         st.session_state["notas_editando"] = nota
         st.session_state["notas_nonce"] = st.session_state.get("notas_nonce", 0) + 1
         st.rerun(scope="fragment")
-    if v2.button("Quitar pin" if nota.get("fijada") else "📌 Fijar", key=f"nota_pin_v_{nid}", use_container_width=True):
+    if v2.button("Unpin" if nota.get("fijada") else "📌 Pin", key=f"nota_pin_v_{nid}", use_container_width=True):
         try:
             guardar_nota({"fijada": not bool(nota.get("fijada"))}, nid)
         except Exception as e:
-            st.error(f"No se pudo fijar: {e}")
+            st.error(f"Could not pin: {e}")
         st.rerun(scope="fragment")
 
 
@@ -8465,27 +8465,27 @@ def _notas_editor() -> None:
     n = st.session_state.get("notas_nonce", 0)
     es_edicion = nota is not None
 
-    if st.button("← Volver a las notas", key=f"nota_volver_{n}"):
+    if st.button("← Back to notes", key=f"nota_volver_{n}"):
         st.session_state["notas_modo"] = None
         st.rerun(scope="fragment")
 
     st.markdown(
         "<div style='color:#d4af37;font-size:13px;font-weight:800;letter-spacing:1.2px;margin:6px 0 10px 0;'>"
-        + ("✏️ EDITAR NOTA" if es_edicion else "➕ NUEVA NOTA")
+        + ("✏️ EDIT NOTE" if es_edicion else "➕ NEW NOTE")
         + "</div>",
         unsafe_allow_html=True,
     )
-    titulo = st.text_input("Título", value=(nota or {}).get("titulo", ""), max_chars=120, key=f"nota_tit_{n}")
+    titulo = st.text_input("Title", value=(nota or {}).get("titulo", ""), max_chars=120, key=f"nota_tit_{n}")
     c1, c2 = st.columns([2, 1])
     categoria = c1.text_input(
-        "Categoría / etiqueta", value=(nota or {}).get("categoria", ""), max_chars=40,
-        placeholder="Ej. Restaurantes, Proveedores, Contactos", key=f"nota_cat_{n}",
+        "Category / tag", value=(nota or {}).get("categoria", ""), max_chars=40,
+        placeholder="E.g. Restaurants, Vendors, Contacts", key=f"nota_cat_{n}",
     )
     nombres_color = list(NOTAS_COLORES.keys())
     color_actual = (nota or {}).get("color", "#00e5ff")
     idx_color = next((i for i, k in enumerate(nombres_color) if NOTAS_COLORES[k] == color_actual), 0)
     nombre_color = c2.selectbox("Color", nombres_color, index=idx_color, key=f"nota_col_{n}")
-    texto = st.text_area("Texto", value=(nota or {}).get("texto", ""), height=150, key=f"nota_txt_{n}")
+    texto = st.text_area("Text", value=(nota or {}).get("texto", ""), height=150, key=f"nota_txt_{n}")
 
     # Cada fila de link tiene un id propio para que las claves de los widgets no se mezclen al quitar filas
     links_key = f"nota_links_{n}"
@@ -8505,23 +8505,23 @@ def _notas_editor() -> None:
     for fila in st.session_state[links_key]:
         rid = fila["rid"]
         l1, l2, l3 = st.columns([2, 4, 0.7])
-        l1.text_input("Nombre", value=fila["nombre"], key=f"nota_ln_{n}_{rid}",
-                      placeholder="Nombre (opcional)", label_visibility="collapsed")
+        l1.text_input("Name", value=fila["nombre"], key=f"nota_ln_{n}_{rid}",
+                      placeholder="Name (optional)", label_visibility="collapsed")
         l2.text_input("URL", value=fila["url"], key=f"nota_lu_{n}_{rid}",
                       placeholder="https://...", label_visibility="collapsed")
-        if l3.button("✖", key=f"nota_ld_{n}_{rid}", help="Quitar link"):
+        if l3.button("✖", key=f"nota_ld_{n}_{rid}", help="Remove link"):
             st.session_state[links_key] = [f for f in st.session_state[links_key] if f["rid"] != rid]
             st.rerun(scope="fragment")
-    if st.button("＋ Agregar link", key=f"nota_addlink_{n}"):
+    if st.button("＋ Add link", key=f"nota_addlink_{n}"):
         nuevo = st.session_state[f"{links_key}_next"]
         st.session_state[f"{links_key}_next"] = nuevo + 1
         st.session_state[links_key].append({"rid": nuevo, "nombre": "", "url": ""})
         st.rerun(scope="fragment")
 
     b1, b2 = st.columns(2)
-    if b1.button("💾 GUARDAR NOTA", use_container_width=True, type="primary", key=f"nota_guardar_{n}"):
+    if b1.button("💾 SAVE NOTE", use_container_width=True, type="primary", key=f"nota_guardar_{n}"):
         if not titulo.strip():
-            st.error("Ponle un título a la nota.")
+            st.error("Give the note a title.")
             return
         links = []
         for fila in st.session_state[links_key]:
@@ -8544,12 +8544,12 @@ def _notas_editor() -> None:
             else:
                 guardar_nota({**data, "fijada": False})
         except Exception as e:
-            st.error(f"No se pudo guardar la nota: {e}")
+            st.error(f"Could not save the note: {e}")
             return
         st.session_state["notas_modo"] = None
         st.session_state.pop("notas_editando", None)
         st.rerun(scope="fragment")
-    if b2.button("Cancelar", use_container_width=True, key=f"nota_cancelar_{n}"):
+    if b2.button("Cancel", use_container_width=True, key=f"nota_cancelar_{n}"):
         st.session_state["notas_modo"] = None
         st.session_state.pop("notas_editando", None)
         st.rerun(scope="fragment")
@@ -8569,8 +8569,8 @@ def notas_dialog() -> None:
         notas = cargar_notas()
     except Exception as e:
         st.error(
-            "No se pudieron leer las notas. Revisa que exista la tabla `notas` en Supabase "
-            f"(SQL abajo). Detalle: {e}"
+            "Could not load the notes. Check that the `notas` table exists in Supabase "
+            f"(SQL below). Details: {e}"
         )
         st.code(NOTAS_SQL, language="sql")
         return
@@ -8599,20 +8599,20 @@ def notas_dialog() -> None:
         unsafe_allow_html=True,
     )
 
-    todas = "Todas las categorías"
+    todas = "All categories"
     t1, t2, t3, t4, t5 = st.columns([3.2, 1.9, 1.7, 1.1, 1.5], gap="small", vertical_alignment="center")
     busqueda = t1.text_input(
-        "Buscar", placeholder="Buscar por título, texto, categoría o link...",
+        "Search", placeholder="Search by title, text, category or link...",
         key="notas_busqueda", label_visibility="collapsed",
     )
     filtro_cat = t2.selectbox(
-        "Categoría", [todas] + categorias, key="notas_filtro_cat", label_visibility="collapsed",
+        "Category", [todas] + categorias, key="notas_filtro_cat", label_visibility="collapsed",
     )
     orden = t3.selectbox(
-        "Ordenar", ["Más reciente", "Título A-Z", "Categoría"], key="notas_orden", label_visibility="collapsed",
+        "Sort", ["Most recent", "Title A-Z", "Category"], key="notas_orden", label_visibility="collapsed",
     )
-    solo_fijadas = t4.toggle("Fijadas", key="notas_solo_fijadas")
-    if t5.button("➕ NUEVA NOTA", use_container_width=True, key="notas_btn_nueva"):
+    solo_fijadas = t4.toggle("Pinned", key="notas_solo_fijadas")
+    if t5.button("➕ NEW NOTE", use_container_width=True, key="notas_btn_nueva"):
         st.session_state["notas_modo"] = "nueva"
         st.session_state["notas_editando"] = None
         st.session_state["notas_nonce"] = st.session_state.get("notas_nonce", 0) + 1
@@ -8633,14 +8633,14 @@ def notas_dialog() -> None:
             if q not in bolsa:
                 continue
         visibles.append(nota)
-    if orden == "Título A-Z":
+    if orden == "Title A-Z":
         visibles.sort(key=lambda x: (x.get("titulo") or "").lower())
-    elif orden == "Categoría":
+    elif orden == "Category":
         visibles.sort(key=lambda x: ((x.get("categoria") or "").lower(), (x.get("titulo") or "").lower()))
 
-    st.markdown(f'<div class="notes-count">{len(visibles)} de {total} notas</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="notes-count">{len(visibles)} of {total} notes</div>', unsafe_allow_html=True)
     if not visibles:
-        st.info("No hay notas con este filtro. Usa ➕ NUEVA NOTA para crear una.")
+        st.info("No notes match this filter. Use ➕ NEW NOTE to create one.")
         return
 
     confirmar_id = st.session_state.get("notas_confirmar_borrar")
@@ -11540,6 +11540,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
