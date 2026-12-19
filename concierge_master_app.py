@@ -9145,6 +9145,11 @@ def pending_dialog() -> None:
             min-height:44px !important; padding:0 !important;
         }
         [class*="st-key-pending_del_"] button:hover { background:#E11D48 !important; color:#fff !important; }
+        [class*="st-key-pending_edit_"] button {
+            background:#14213d !important; border:1px solid #3b82f6 !important; color:#93c5fd !important;
+            min-height:44px !important; padding:0 !important;
+        }
+        [class*="st-key-pending_edit_"] button:hover { background:#3b82f6 !important; color:#fff !important; }
         div[data-testid="stDialog"]:has(.pend-root) > div:first-child { position:relative !important; }
         div[data-testid="stDialog"] div.element-container:has(.pend-dots) { position:static !important; }
         div[data-testid="stDialog"] .pend-dots { position:absolute; top:11px; left:14px; display:flex; gap:7px; z-index:60; pointer-events:none; }
@@ -9246,10 +9251,36 @@ def pending_dialog() -> None:
             "<div style='color:#8a8fb0;text-align:center;padding:24px 0;font-size:14px;'>Aún no hay notas guardadas.</div>",
             unsafe_allow_html=True,
         )
+    editando_n = st.session_state.get("pending_edit_n")
     for n in usados:
         acento = PENDING_ACCENTS[(n - 1) % len(PENDING_ACCENTS)]
         texto = html.escape(data[n]["contenido"])
-        col_card, col_del = st.columns([12, 1], vertical_alignment="center")
+        if editando_n == n:
+            with st.form(f"pending_edit_form_{n}", clear_on_submit=False):
+                nuevo_texto = st.text_input(
+                    f"Editar nota {n:02d}", value=data[n]["contenido"], max_chars=300,
+                    key=f"pending_edit_text_{n}", label_visibility="collapsed",
+                )
+                fe1, fe2 = st.columns(2)
+                guardar_edit = fe1.form_submit_button("💾 GUARDAR CAMBIOS", type="primary", use_container_width=True)
+                cancelar_edit = fe2.form_submit_button("Cancelar", use_container_width=True)
+            if guardar_edit:
+                if not (nuevo_texto or "").strip():
+                    st.warning("La nota no puede quedar vacía. Usa 🗑 para borrarla.")
+                else:
+                    try:
+                        guardar_pending_linea(n, nuevo_texto)
+                    except Exception as exc:
+                        st.error(f"No se pudo guardar la nota {n}: {exc}")
+                    st.session_state.pop("pending_edit_n", None)
+                    st.session_state["open_pending"] = True
+                    st.rerun()
+            if cancelar_edit:
+                st.session_state.pop("pending_edit_n", None)
+                st.session_state["open_pending"] = True
+                st.rerun()
+            continue
+        col_card, col_edit, col_del = st.columns([11, 1, 1], vertical_alignment="center")
         with col_card:
             st.markdown(
                 f"<div class='pend-card' style='border-left:4px solid {acento};'>"
@@ -9257,12 +9288,18 @@ def pending_dialog() -> None:
                 f"<span class='pend-txt'>{texto}</span></div>",
                 unsafe_allow_html=True,
             )
+        with col_edit:
+            if st.button("✏️", key=f"pending_edit_{n}", use_container_width=True, help="Editar nota"):
+                st.session_state["pending_edit_n"] = n
+                st.session_state["open_pending"] = True
+                st.rerun()
         with col_del:
             if st.button("🗑", key=f"pending_del_{n}", use_container_width=True):
                 try:
                     eliminar_pending_linea(n)
                 except Exception as exc:
                     st.error(f"No se pudo borrar la nota {n}: {exc}")
+                st.session_state.pop("pending_edit_n", None)
                 st.session_state["open_pending"] = True
                 st.rerun()
 
@@ -11430,6 +11467,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
