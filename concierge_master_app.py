@@ -5114,14 +5114,14 @@ def render_category_chart(df: pd.DataFrame) -> None:
 # Vistas secundarias
 # -----------------------------------------------------------------------------
 
-def render_back_link() -> None:
+def render_back_link(label: str = "REGRESAR A LA TABLA") -> None:
     current = {k: v for k, v in st.query_params.items()}
     current.pop("action", None)
     current.pop("sel_id", None)
     current["skip_splash"] = "1"
     back_url = "?" + urlencode(current) if current else "?"
     st.markdown(
-        f'<a class="action-link" href="{back_url}" target="_self" style="background:#2a2a2a;max-width:185px">REGRESAR A LA TABLA</a>',
+        f'<a class="action-link" href="{back_url}" target="_self" style="background:#2a2a2a;max-width:185px">{label}</a>',
         unsafe_allow_html=True,
     )
 
@@ -9535,8 +9535,8 @@ def render_letter() -> None:
 # -----------------------------------------------------------------------------
 
 def render_bonus() -> None:
-    st.subheader("Registro Mensual de Valores")
-    render_back_link()
+    st.subheader("Monthly Values Log")
+    render_back_link("BACK TO TABLE")
 
     # -------------------------------------------------------------------------
     # Autenticación de acceso a la sección BONUS
@@ -9567,26 +9567,26 @@ def render_bonus() -> None:
             }
             </style>
             <div class="bonus-login-box">
-                <h3>🔒 ACCESO RESTRINGIDO</h3>
-                <p>Esta sección requiere autorización.<br>Ingresa la clave de administrador para continuar.</p>
+                <h3>🔒 RESTRICTED ACCESS</h3>
+                <p>This section requires authorization.<br>Enter the admin key to continue.</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
         with st.form("bonus_login_form", clear_on_submit=True):
             login_pwd = st.text_input(
-                "Clave de acceso",
+                "Access key",
                 type="password",
-                placeholder="Ingresa la clave de admin",
+                placeholder="Enter admin key",
                 label_visibility="collapsed",
             )
-            submitted = st.form_submit_button("INGRESAR", type="primary", use_container_width=True)
+            submitted = st.form_submit_button("ENTER", type="primary", use_container_width=True)
             if submitted:
                 expected = st.secrets.get("DELETE_PASSWORD", "")
                 if not expected:
-                    st.error("Configura DELETE_PASSWORD en los Secrets de Streamlit.")
+                    st.error("Set DELETE_PASSWORD in the Streamlit Secrets.")
                 elif login_pwd != expected:
-                    st.error("Clave incorrecta. Acceso denegado.")
+                    st.error("Incorrect key. Access denied.")
                 else:
                     st.session_state["bonus_authenticated"] = True
                     st.rerun()
@@ -9595,13 +9595,13 @@ def render_bonus() -> None:
     # Si llegó aquí, está autenticado
     logout_col, _ = st.columns([1, 4])
     with logout_col:
-        if st.button("🔒 CERRAR SESIÓN", use_container_width=True):
+        if st.button("🔒 LOG OUT", use_container_width=True):
             st.session_state["bonus_authenticated"] = False
             st.rerun()
 
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
-    year = st.selectbox("Año", options=list(range(2024, 2030)), index=list(range(2024, 2030)).index(ahora_cr().year), key="bonus_year_select")
+    year = st.selectbox("Year", options=list(range(2024, 2030)), index=list(range(2024, 2030)).index(ahora_cr().year), key="bonus_year_select")
 
     # Cargar desde Supabase (o session_state como cache local)
     cache_key = f"bonus_loaded_{year}"
@@ -9654,20 +9654,20 @@ def render_bonus() -> None:
         user_name = st.secrets.get("USER_NAME", "CONCIERGE")
         st.markdown(f'<div style="color:#8ca4ba;font-size:11px">USERNAME: <span style="color:#fff;font-weight:700">{user_name}</span></div>', unsafe_allow_html=True)
     with c2:
-        if st.button("GUARDAR", type="primary", use_container_width=True):
+        if st.button("SAVE", type="primary", use_container_width=True):
             guardar_bonus(year, data)
             st.session_state[f"bonus_{year}"] = data
-            st.success("✅ Datos guardados en Supabase correctamente.")
+            st.success("✅ Data saved to Supabase successfully.")
     with c3:
-        if st.button("BORRAR", use_container_width=True):
+        if st.button("DELETE", use_container_width=True):
             borrar_bonus(year)
             st.session_state[f"bonus_{year}"] = {m: ["", ""] for m in range(12)}
-            st.success("🗑️ Todos los datos del año fueron eliminados de Supabase.")
+            st.success("🗑️ All data for this year was deleted from Supabase.")
             st.rerun()
     with c4:
         st.markdown(f'<div style="background:#D4AF37;color:#1C1300;padding:8px 12px;border-radius:8px;text-align:center;font-weight:800;font-size:12px">TOTAL SUM<br><span style="font-size:16px">{total_sum:,.2f}</span></div>', unsafe_allow_html=True)
     with c5:
-        st.markdown(f'<div style="background:#4ADE80;color:#0a0a0a;padding:8px 12px;border-radius:8px;text-align:center;font-weight:800;font-size:12px">AGUINALDO<br><span style="font-size:16px">{aguinaldo:,.2f}</span></div>', unsafe_allow_html=True)
+        st.markdown(f'<div style="background:#4ADE80;color:#0a0a0a;padding:8px 12px;border-radius:8px;text-align:center;font-weight:800;font-size:12px">13TH-MONTH PAY<br><span style="font-size:16px">{aguinaldo:,.2f}</span></div>', unsafe_allow_html=True)
 
 
 def _delete_form(reservation: dict, context: str = "page") -> None:
@@ -11540,6 +11540,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
