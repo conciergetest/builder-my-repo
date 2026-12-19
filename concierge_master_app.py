@@ -5363,7 +5363,8 @@ def _edit_reservation_form(reservation: dict, context: str = "page") -> None:
             _app_rerun()
 
     first = st.columns(4)
-    eta = first[0].selectbox("ETA", options=eta_options, index=eta_index, key=field_key("eta"))
+    eta = first[0].selectbox("ETA", options=eta_options, index=eta_index, key=field_key("eta"),
+                             format_func=lambda v: "-- No time --" if v == "-- Sin hora --" else v)
     name = first[1].text_input("Name *", value=str(reservation.get("name", "")), key=field_key("name"))
     qty = first[2].number_input(
         "Guests", min_value=0.0, step=0.1, format="%.1f",
@@ -11476,6 +11477,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
