@@ -5344,7 +5344,7 @@ def _edit_reservation_form(reservation: dict, context: str = "page") -> None:
             key=recognition_key,
             disabled=not recognition_available,
         )
-        st.caption("Marca esta casilla para guardar al huésped en tu lista de Recognition.")
+        st.caption("Check this box to save the guest to your Recognition list.")
         if not recognition_available:
             st.caption(
                 "Para guardar esta marca, primero agrega la columna `recognition` "
@@ -5364,13 +5364,13 @@ def _edit_reservation_form(reservation: dict, context: str = "page") -> None:
 
     first = st.columns(4)
     eta = first[0].selectbox("ETA", options=eta_options, index=eta_index, key=field_key("eta"))
-    name = first[1].text_input("Nombre *", value=str(reservation.get("name", "")), key=field_key("name"))
+    name = first[1].text_input("Name *", value=str(reservation.get("name", "")), key=field_key("name"))
     qty = first[2].number_input(
-        "Huéspedes", min_value=0.0, step=0.1, format="%.1f",
+        "Guests", min_value=0.0, step=0.1, format="%.1f",
         value=float(qty_default), key=field_key("qty"),
     )
     room = first[3].text_input(
-        "Habitación", value=str(reservation.get("room", "")), key=field_key("room")
+        "Room", value=str(reservation.get("room", "")), key=field_key("room")
     )
     second = st.columns(4)
     email = second[0].text_input("Email", value=str(reservation.get("email", "")), key=field_key("email"))
@@ -5385,7 +5385,7 @@ def _edit_reservation_form(reservation: dict, context: str = "page") -> None:
     )
     third = st.columns([1.15, 2.1, 1.3, 1.15, 1.15])
     phone = third[0].text_input(
-        "Teléfono", value=str(reservation.get("phone", "")), key=field_key("phone")
+        "Phone", value=str(reservation.get("phone", "")), key=field_key("phone")
     )
     info_text_key = field_key("information")
     info_category_key = field_key("information_category")
@@ -5396,7 +5396,7 @@ def _edit_reservation_form(reservation: dict, context: str = "page") -> None:
         height=120,
     )
     info_category = third[2].selectbox(
-        "Categoría",
+        "Category",
         options=INFORMATION_CATEGORY_OPTIONS,
         index=info_category_index,
         key=info_category_key,
@@ -5415,15 +5415,15 @@ def _edit_reservation_form(reservation: dict, context: str = "page") -> None:
         "Transportation", value=str(reservation.get("trans", "")), key=field_key("trans")
     )
     submitted = st.button(
-        "GUARDAR CAMBIOS", use_container_width=True, key=field_key("save")
+        "SAVE CHANGES", use_container_width=True, key=field_key("save")
     )
 
     if submitted:
         if not name.strip():
-            st.error("El nombre del huésped es obligatorio.")
+            st.error("Guest name is required.")
             return
         if check_out < check_in:
-            st.error("La fecha de check-out no puede ser anterior al check-in.")
+            st.error("Check-out date cannot be before check-in.")
             return
         update_data = {
             "eta": eta if eta != "-- Sin hora --" else "", "name": name.strip(), "qty": float(qty), "room": normalizar_room(room),
@@ -5436,18 +5436,18 @@ def _edit_reservation_form(reservation: dict, context: str = "page") -> None:
         if recognition_available:
             update_data[RECOGNITION_COLUMN] = bool(recognition)
         actualizar_reserva(reservation["id"], update_data)
-        st.success("Reserva actualizada correctamente.")
+        st.success("Reservation updated successfully.")
         st.session_state[version_key] = version + 1
         clear_page()
 
 
-@st.dialog("✏️ Editar Reservación", width="large")
+@st.dialog("✏️ Edit Reservation", width="large")
 def edit_reservation_dialog() -> None:
     """Popup flotante de edicion sobre el dashboard."""
     reservation = get_selected_reservation(cargar_reservaciones())
     if not reservation:
-        st.error("Selecciona una reserva de la tabla antes de editar.")
-        if st.button("Cerrar", use_container_width=True, key="close_edit_dialog_empty"):
+        st.error("Select a reservation in the table before editing.")
+        if st.button("Close", use_container_width=True, key="close_edit_dialog_empty"):
             st.rerun()
         return
 
@@ -5458,7 +5458,7 @@ def edit_reservation_dialog() -> None:
         unsafe_allow_html=True,
     )
     _edit_reservation_form(reservation, "dialog")
-    if st.button("Cerrar", use_container_width=True, key="close_edit_dialog"):
+    if st.button("Close", use_container_width=True, key="close_edit_dialog"):
         st.rerun()
 
 
@@ -5466,7 +5466,7 @@ def render_edit_reservation() -> None:
     """Vista legacy en pagina completa (se conserva por compatibilidad)."""
     reservation = get_selected_reservation(cargar_reservaciones())
     if not reservation:
-        st.error("Selecciona una reserva de la tabla antes de editar.")
+        st.error("Select a reservation in the table before editing.")
         render_back_link()
         return
     st.subheader(f"Editar reservación· {safe_text(reservation.get('name', ''))}")
@@ -11476,6 +11476,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
