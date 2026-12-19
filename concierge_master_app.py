@@ -436,11 +436,11 @@ def _login_info_toggle() -> None:
 
 
 GLOW_NAV_ITEMS = [
-    ("vip", "#ffc107", "🌟", "POSIBLES VIP"),
-    ("guests", "#ffa117", "👥", "HUÉSPEDES"),
+    ("vip", "#ffc107", "🌟", "POSSIBLE VIPS"),
+    ("guests", "#ffa117", "👥", "GUESTS"),
     ("pending", "#0fc70f", "📌", "PENDING"),
     ("tools", "#1e9bff", "🛠", "TOOLS"),
-    ("occ", "#b145e9", "📊", "REP. OCC"),
+    ("occ", "#b145e9", "📊", "OCC REPORT"),
 ]
 
 
@@ -10627,6 +10627,10 @@ def render_dashboard(df: pd.DataFrame) -> None:
             (ico_bonus_col, "💰", "BONUS", "top_ico_bonus", "action_bonus"),
             (ico_guest_col, "🛎", "Guest Services", "top_ico_guest", "open_guest_mini"),
         ]
+        _TOP_ICON_TIP_EN = {
+            "Calculadora": "Calculator", "Almanaque": "Calendar", "Contador": "Counter",
+            "Notas": "Notes", "Directorio": "Directory",
+        }
         _top_ico_css = ""
         _app_dir = os.path.dirname(os.path.abspath(__file__))
         for _col, _ico, _tip, _key, _flag in _top_icons:
@@ -10643,11 +10647,12 @@ def render_dashboard(df: pd.DataFrame) -> None:
                 _ico = " "
             with _col:
                 with st.container(key=_key):
+                    _help_txt = _TOP_ICON_TIP_EN.get(_tip, _tip)
                     if _flag is None:
-                        st.link_button(_ico, BOX_FOLDER_URL, help=_tip, key="do_" + _key)
+                        st.link_button(_ico, BOX_FOLDER_URL, help=_help_txt, key="do_" + _key)
                     elif _flag == "action_bonus":
-                        st.button(_ico, help=_tip, key="do_" + _key, on_click=_top_bonus)
-                    elif st.button(_ico, help=_tip, key="do_" + _key):
+                        st.button(_ico, help=_help_txt, key="do_" + _key, on_click=_top_bonus)
+                    elif st.button(_ico, help=_help_txt, key="do_" + _key):
                         st.session_state[_flag] = True
                         st.query_params["skip_splash"] = "1"
                         st.rerun()
@@ -11540,6 +11545,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
