@@ -557,6 +557,17 @@ def _menu_arco_css() -> str:
         'html body div[class*="st-key-arco_btn_guest"] button, html body div[class*="st-key-arco_btn_tools"] button, html body div[class*="st-key-arco_btn_qa"] button { background: linear-gradient(180deg, color-mix(in srgb, var(--arco-c) 16%, transparent) 0%, rgba(255,255,255,.04) 100%) !important; border: 1px solid rgba(255,255,255,.5) !important; backdrop-filter: blur(14px) saturate(160%) !important; -webkit-backdrop-filter: blur(14px) saturate(160%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 14px rgba(0,0,0,.2) !important; }',
         'html body div[class*="st-key-arco_btn_guest"] button:hover, html body div[class*="st-key-arco_btn_tools"] button:hover, html body div[class*="st-key-arco_btn_qa"] button:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--arco-c) 30%, transparent) 0%, rgba(255,255,255,.10) 100%) !important; }',
     ]
+    # MENU DORADO: paneles y pastillas en el mismo estilo dorado de la barra
+    css += [
+        'html body .st-key-menu_front .st-key-arco_overlay { background:linear-gradient(180deg,#15110a 0%,#0a0805 100%) !important; border:1.5px solid #d8b35c !important; border-radius:22px !important; box-shadow:0 0 14px rgba(216,179,92,.30), inset 0 0 14px rgba(216,179,92,.08) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }',
+        'html body .st-key-menu_front div[class*="st-key-arco_btn_"] button, html body .st-key-menu_front div[class*="st-key-arco_sub_"] button { background:linear-gradient(180deg,#15110a 0%,#0a0805 100%) !important; border:1.5px solid #d8b35c !important; border-radius:999px !important; box-shadow:0 0 6px rgba(216,179,92,.30), inset 0 0 10px rgba(216,179,92,.10) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }',
+        'html body .st-key-menu_front div[class*="st-key-arco_btn_"] button:hover, html body .st-key-menu_front div[class*="st-key-arco_sub_"] button:hover { background:linear-gradient(180deg,#1f180c 0%,#0d0a06 100%) !important; box-shadow:0 0 10px rgba(216,179,92,.55), inset 0 0 12px rgba(216,179,92,.18) !important; filter:brightness(1.12) !important; }',
+        'html body .st-key-menu_front div[class*="st-key-arco_btn_"] button p, html body .st-key-menu_front div[class*="st-key-arco_sub_"] button p { color:#f3d98b !important; text-shadow:0 0 4px rgba(216,179,92,.45) !important; }',
+    ]
+    _gold_svg_open = ARCO_SVG_OPEN.replace("%23ffffff", "%23e0b862")
+    for _gk, _gl, _gc, _go in ARCO_FUNC_ROWS:
+        css.append('html body .st-key-menu_front div[class*="st-key-arco_btn_' + _gk + '"] button::before { background:url("'
+                   + _gold_svg_open + ARCO_ICON_PATHS[_gk] + ARCO_SVG_CLOSE + '") center / contain no-repeat !important; }')
     css = [c.replace("__ARCO_BG__", GLASS_BG_URL) for c in css]
     return "<style>" + "\n".join(css) + "</style>"
 
@@ -11661,6 +11672,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
