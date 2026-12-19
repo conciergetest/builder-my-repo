@@ -7440,12 +7440,12 @@ def _qrcode_card_body() -> None:
         )
     else:
         st.warning(
-            "No se encontro el archivo `QRCODE.png`. Sube `QRCODE.png` a tu repositorio "
-            "junto a este archivo (tambien se aceptan `qrcode.png`, `QrCode.png` o "
-            "`qr_code.png`)."
+            "File `QRCODE.png` not found. Upload `QRCODE.png` to your repository "
+            "next to this file (`qrcode.png`, `QrCode.png` or "
+            "`qr_code.png` are also accepted)."
         )
 
-    st.button("Cerrar", use_container_width=True, key="close_qrcode_dialog",
+    st.button("Close", use_container_width=True, key="close_qrcode_dialog",
               on_click=_close_card, args=("qrcode_flipped",))
 
 
@@ -11478,6 +11478,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
