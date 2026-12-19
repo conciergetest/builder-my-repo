@@ -4472,7 +4472,7 @@ def _occ_open_edit(reservation: dict) -> None:
 
 
 OCC_COPY_GRID_HEIGHT = 440
-OCC_COPY_KEYS = ("Nombre", "Email", "Reservation #", "Teléfono", "Information", "IRD")
+OCC_COPY_KEYS = ("Name", "Email", "Reservation #", "Phone", "Information", "IRD")
 
 
 def _occ_copy_grid_html(fields: list, logo_b64: str) -> str:
@@ -4484,7 +4484,7 @@ def _occ_copy_grid_html(fields: list, logo_b64: str) -> str:
         btn = ""
         if k in OCC_COPY_KEYS and v:
             btn = (
-                f"<button class='occ-copy' type='button' title='Copiar {html.escape(k, quote=True)}' "
+                f"<button class='occ-copy' type='button' title='Copy {html.escape(k, quote=True)}' "
                 f"data-copy='{html.escape(str(v), quote=True)}' onclick='occCopy(this)'>&#10697;</button>"
             )
         cells.append(
@@ -4540,21 +4540,21 @@ def _occ_guest_body(reservation: dict, allow_edit: bool = True, interactive: boo
     recognized = is_recognition_marked(reservation.get(RECOGNITION_COLUMN, False))
     fields = [
         ("ETA", _occ_clean(reservation.get("eta"))),
-        ("Huéspedes", qty_txt),
-        ("Habitación", room),
-        ("Nombre", name),
+        ("Guests", qty_txt),
+        ("Room", room),
+        ("Name", name),
         ("Email", _occ_clean(reservation.get("email"))),
         ("Check-in", _occ_clean(reservation.get("check_in"))),
         ("Check-out", _occ_clean(reservation.get("check_out"))),
         ("Reservation #", _occ_clean(reservation.get("res_number"))),
-        ("Teléfono", _occ_clean(reservation.get("phone"))),
-        ("Categoría", "" if info_cat == INFORMATION_CATEGORY_NONE else info_cat),
+        ("Phone", _occ_clean(reservation.get("phone"))),
+        ("Category", "" if info_cat == INFORMATION_CATEGORY_NONE else info_cat),
         ("Information", info_notes),
         ("IRD", _occ_clean(reservation.get("ird"))),
         ("HSK", _occ_clean(reservation.get("hsk"))),
         ("Rate", _occ_clean(reservation.get("rate"))),
         ("Transportation", _occ_clean(reservation.get("trans"))),
-        ("Recognition", "Sí" if recognized else "No"),
+        ("Recognition", "Yes" if recognized else "No"),
     ]
     _g_logo = _waldorf_mini_logo_b64()
     if interactive:
@@ -4605,7 +4605,7 @@ def _occ_guest_body(reservation: dict, allow_edit: bool = True, interactive: boo
                 _occ_open_edit(reservation)
 
 
-@st.dialog("👤 Información de la Reservación", width="large")
+@st.dialog("👤 Reservation Information", width="large")
 def occ_guest_dialog(reservation: dict, allow_edit: bool = True) -> None:
     """Solo lectura: muestra todo lo que aparece en EDITAR, sin formulario. allow_edit agrega el botón EDIT.
     Si viene de la lista del Reporte de Ocupación, << >> recorre esa categoría (igual que VER INFO)."""
@@ -4629,7 +4629,7 @@ def occ_guest_dialog(reservation: dict, allow_edit: bool = True) -> None:
             st.button(">>", key="ver_info_next", disabled=idx >= total - 1, use_container_width=True,
                       on_click=_ver_info_go, args=(1,))
     _occ_guest_body(reservation, allow_edit=allow_edit, interactive=False)
-    if st.button("Cerrar", use_container_width=True, key="close_occ_guest_dialog"):
+    if st.button("Close", use_container_width=True, key="close_occ_guest_dialog"):
         st.rerun()
 
 
@@ -4658,7 +4658,7 @@ html body div[data-testid="stDialog"]:has(.st-key-ver_info_prev) div[class*="st-
 </style>"""
 
 
-@st.dialog("👤 Información de la Reservación", width="large")
+@st.dialog("👤 Reservation Information", width="large")
 def ver_info_dialog() -> None:
     """VER INFO: solo lectura, con << >> para recorrer las reservas visibles y copiar campos."""
     recs = st.session_state.get("ver_info_recs") or []
@@ -4682,7 +4682,7 @@ def ver_info_dialog() -> None:
         st.button(">>", key="ver_info_next", disabled=idx >= total - 1, use_container_width=True,
                   on_click=_ver_info_go, args=(1,))
     _occ_guest_body(recs[idx], allow_edit=False, interactive=True)
-    if st.button("Cerrar", use_container_width=True, key="close_ver_info_dialog"):
+    if st.button("Close", use_container_width=True, key="close_ver_info_dialog"):
         st.rerun()
 
 
@@ -11478,6 +11478,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
