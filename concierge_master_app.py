@@ -611,6 +611,7 @@ GOLD_BUTTON_ICONS = {
     "refresh": ["M20 12a8 8 0 1 1-2.3-5.7", "M20 4v5h-5"],
     "clear": ["M6 6l12 12M18 6L6 18"],
     "menu": ["M4 7h16M4 12h16M4 17h16"],
+    "check": ["M5 12.5l4.5 4.5L19 7.5"],
 }
 
 
@@ -10608,6 +10609,32 @@ def render_dashboard(df: pd.DataFrame) -> None:
                 if c2.button("UNCHECK", key="bulk_none"):
                     st.session_state.bulk_selected_ids = []
                     st.rerun()
+            st.markdown(
+                """<style>
+                html body:not(#_rb) .stApp .st-key-bulk_row .st-key-bulk_all button, html body:not(#_rb) .stApp .st-key-bulk_row .st-key-bulk_none button {
+                    background:linear-gradient(180deg,#15110a 0%,#0a0805 100%) !important; border:1.5px solid #d8b35c !important;
+                    border-radius:999px !important; color:#f3d98b !important; text-shadow:0 0 4px rgba(216,179,92,.45) !important;
+                    box-shadow:0 0 6px rgba(216,179,92,.30), inset 0 0 10px rgba(216,179,92,.10) !important;
+                    padding:0 12px 0 46px !important; position:relative !important; font-size:10px !important; letter-spacing:.5px !important;
+                }
+                html body:not(#_rb) .stApp .st-key-bulk_row .st-key-bulk_all button > *, html body:not(#_rb) .stApp .st-key-bulk_row .st-key-bulk_none button > * {
+                    color:#f3d98b !important; font-size:10px !important;
+                }
+                html body:not(#_rb) .stApp .st-key-bulk_row .st-key-bulk_all button::before, html body:not(#_rb) .stApp .st-key-bulk_row .st-key-bulk_none button::before {
+                    content:'' !important; position:absolute !important; left:14px !important; top:50% !important; transform:translateY(-50%) !important;
+                    width:16px !important; height:16px !important; border:none !important; border-radius:0 !important; box-shadow:none !important;
+                    background:url("__CHECK__") center/contain no-repeat !important; color:transparent !important; text-shadow:none !important;
+                }
+                html body:not(#_rb) .stApp .st-key-bulk_row .st-key-bulk_none button::before {
+                    background-image:url("__CLEAR__") !important;
+                }
+                html body:not(#_rb) .stApp .st-key-bulk_row button::after { display:none !important; }
+                html body:not(#_rb) .stApp .st-key-bulk_row button:hover {
+                    box-shadow:0 0 10px rgba(216,179,92,.55), inset 0 0 12px rgba(216,179,92,.18) !important; filter:brightness(1.12) !important;
+                }
+                </style>""".replace("__CHECK__", _gold_icon(GOLD_BUTTON_ICONS["check"])).replace("__CLEAR__", _gold_icon(GOLD_BUTTON_ICONS["clear"])),
+                unsafe_allow_html=True,
+            )
             count_sel = len(st.session_state.get("bulk_selected_ids", []))
             st.markdown(f'<div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><span style="color:#e8c170;font-size:13px;font-weight:700">{count_sel} of {len(all_ids_current)} selected</span>{total_inline}</div>', unsafe_allow_html=True)
         else:
@@ -11634,6 +11661,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
