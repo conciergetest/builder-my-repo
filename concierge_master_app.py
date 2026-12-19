@@ -9610,28 +9610,28 @@ def render_bonus() -> None:
 
 def _delete_form(reservation: dict, context: str = "page") -> None:
     """Confirmacion de borrado, reutilizable en pagina o en popup."""
-    st.warning(f"Se eliminará permanentemente la reserva de {reservation.get('name', 'este huésped')}.")
+    st.warning(f"This will permanently delete the reservation for {reservation.get('name', 'this guest')}.")
     with st.form(f"delete_reservation_{context}"):
-        password = st.text_input("Clave de autorización", type="password")
-        confirmed = st.form_submit_button("CONFIRMAR Y BORRAR", type="primary", use_container_width=True)
+        password = st.text_input("Authorization key", type="password")
+        confirmed = st.form_submit_button("CONFIRM AND DELETE", type="primary", use_container_width=True)
     if confirmed:
         expected_password = st.secrets.get("DELETE_PASSWORD", "")
         if not expected_password:
-            st.error("Configura `DELETE_PASSWORD` en los Secrets antes de habilitar el borrado.")
+            st.error("Set `DELETE_PASSWORD` in Secrets before enabling deletion.")
         elif password != expected_password:
-            st.error("Clave incorrecta.")
+            st.error("Incorrect key.")
         else:
             eliminar_reserva(reservation["id"])
-            st.success("Reserva eliminada correctamente.")
+            st.success("Reservation deleted successfully.")
             clear_page()
 
 
-@st.dialog("🗑️ Eliminar Reservación", width="small")
+@st.dialog("🗑️ Delete Reservation", width="small")
 def delete_reservation_dialog() -> None:
     """Popup flotante de borrado sobre el dashboard."""
     reservation = get_selected_reservation(cargar_reservaciones())
     if not reservation:
-        st.error("Selecciona una reserva antes de solicitar el borrado.")
+        st.error("Select a reservation before requesting deletion.")
     else:
         st.markdown(
             '<div style="color:#ff6b6b;font:800 12px/1.2 \'Segoe UI\',sans-serif;letter-spacing:1.4px;'
@@ -9641,7 +9641,7 @@ def delete_reservation_dialog() -> None:
         )
         _delete_form(reservation, "dialog")
 
-    if st.button("Cancelar", use_container_width=True, key="close_delete_dialog"):
+    if st.button("Cancel", use_container_width=True, key="close_delete_dialog"):
         st.rerun()
 
 
