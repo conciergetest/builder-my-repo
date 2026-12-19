@@ -9225,7 +9225,7 @@ def pending_dialog() -> None:
     st.markdown(
         f"""
         <div style="display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 8px 0;">
-          <span style="font-family:'Cinzel',Georgia,serif;color:#ece3c8;font-size:20px;letter-spacing:2px;">NOTAS PENDIENTES</span>
+          <span style="font-family:'Cinzel',Georgia,serif;color:#ece3c8;font-size:20px;letter-spacing:2px;">PENDING NOTES</span>
           <span style="color:{'#ff1744' if total else '#00e5ff'};font-weight:800;font-size:15px;">{total} / {PENDING_LINES}</span>
         </div>
         <div style="display:flex;gap:4px;margin:0 0 18px 0;">{segs}</div>
@@ -9234,24 +9234,24 @@ def pending_dialog() -> None:
     )
 
     if lleno:
-        st.info("Pending lleno: 15 de 15 guardados. Borra una nota para agregar otra.")
+        st.info("Pending is full: 15 of 15 saved. Delete a note to add another.")
     else:
         with st.form("pending_add_form", clear_on_submit=True):
             nueva = st.text_input(
-                "Nueva nota", key="pending_new_text", max_chars=300,
-                label_visibility="collapsed", placeholder="Escribe una nota y presiona AGREGAR o Enter",
+                "New note", key="pending_new_text", max_chars=300,
+                label_visibility="collapsed", placeholder="Type a note and press ADD or Enter",
             )
-            agregar = st.form_submit_button("➕ AGREGAR", type="primary", use_container_width=True)
+            agregar = st.form_submit_button("➕ ADD", type="primary", use_container_width=True)
         if agregar:
             texto = (nueva or "").strip()
             if not texto:
-                st.warning("Escribe algo antes de agregar.")
+                st.warning("Type something before adding.")
             else:
                 libres = [n for n in range(1, PENDING_LINES + 1) if n not in usados]
                 try:
                     guardar_pending_linea(libres[0], texto)
                 except Exception as exc:
-                    st.error(f"No se pudo guardar: {exc}")
+                    st.error(f"Could not save: {exc}")
                 st.session_state["open_pending"] = True
                 st.rerun()
 
@@ -9259,7 +9259,7 @@ def pending_dialog() -> None:
 
     if not usados:
         st.markdown(
-            "<div style='color:#8a8fb0;text-align:center;padding:24px 0;font-size:14px;'>Aún no hay notas guardadas.</div>",
+            "<div style='color:#8a8fb0;text-align:center;padding:24px 0;font-size:14px;'>No notes saved yet.</div>",
             unsafe_allow_html=True,
         )
     editando_n = st.session_state.get("pending_edit_n")
@@ -9269,20 +9269,20 @@ def pending_dialog() -> None:
         if editando_n == n:
             with st.form(f"pending_edit_form_{n}", clear_on_submit=False):
                 nuevo_texto = st.text_input(
-                    f"Editar nota {n:02d}", value=data[n]["contenido"], max_chars=300,
+                    f"Edit note {n:02d}", value=data[n]["contenido"], max_chars=300,
                     key=f"pending_edit_text_{n}", label_visibility="collapsed",
                 )
                 fe1, fe2 = st.columns(2)
-                guardar_edit = fe1.form_submit_button("💾 GUARDAR CAMBIOS", type="primary", use_container_width=True)
-                cancelar_edit = fe2.form_submit_button("Cancelar", use_container_width=True)
+                guardar_edit = fe1.form_submit_button("💾 SAVE CHANGES", type="primary", use_container_width=True)
+                cancelar_edit = fe2.form_submit_button("Cancel", use_container_width=True)
             if guardar_edit:
                 if not (nuevo_texto or "").strip():
-                    st.warning("La nota no puede quedar vacía. Usa 🗑 para borrarla.")
+                    st.warning("The note cannot be empty. Use 🗑 to delete it.")
                 else:
                     try:
                         guardar_pending_linea(n, nuevo_texto)
                     except Exception as exc:
-                        st.error(f"No se pudo guardar la nota {n}: {exc}")
+                        st.error(f"Could not save note {n}: {exc}")
                     st.session_state.pop("pending_edit_n", None)
                     st.session_state["open_pending"] = True
                     st.rerun()
@@ -9300,7 +9300,7 @@ def pending_dialog() -> None:
                 unsafe_allow_html=True,
             )
         with col_edit:
-            if st.button("✏️", key=f"pending_edit_{n}", use_container_width=True, help="Editar nota"):
+            if st.button("✏️", key=f"pending_edit_{n}", use_container_width=True, help="Edit note"):
                 st.session_state["pending_edit_n"] = n
                 st.session_state["open_pending"] = True
                 st.rerun()
@@ -9309,7 +9309,7 @@ def pending_dialog() -> None:
                 try:
                     eliminar_pending_linea(n)
                 except Exception as exc:
-                    st.error(f"No se pudo borrar la nota {n}: {exc}")
+                    st.error(f"Could not delete note {n}: {exc}")
                 st.session_state.pop("pending_edit_n", None)
                 st.session_state["open_pending"] = True
                 st.rerun()
@@ -9317,24 +9317,24 @@ def pending_dialog() -> None:
     st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
 
     if st.session_state.get("pending_confirm_delete_all"):
-        st.warning(f"Se borrarán permanentemente las {total} notas del Pending. Ingresa la clave de autorización para confirmar.")
+        st.warning(f"This will permanently delete all {total} notes in Pending. Enter the authorization key to confirm.")
         with st.form("pending_delete_all_form"):
-            pending_password = st.text_input("Clave de autorización", type="password", key="pending_delete_all_password")
+            pending_password = st.text_input("Authorization key", type="password", key="pending_delete_all_password")
             fc1, fc2 = st.columns(2)
-            confirmar = fc1.form_submit_button("CONFIRMAR Y BORRAR", type="primary", use_container_width=True)
-            cancelar = fc2.form_submit_button("Cancelar", use_container_width=True)
+            confirmar = fc1.form_submit_button("CONFIRM AND DELETE", type="primary", use_container_width=True)
+            cancelar = fc2.form_submit_button("Cancel", use_container_width=True)
         if confirmar:
             expected_password = st.secrets.get("DELETE_PASSWORD", "")
             if not expected_password:
-                st.error("Configura `DELETE_PASSWORD` en los Secrets antes de habilitar el borrado.")
+                st.error("Set `DELETE_PASSWORD` in Secrets before enabling deletion.")
             elif pending_password != expected_password:
-                st.error("Clave incorrecta.")
+                st.error("Incorrect key.")
             else:
                 try:
                     eliminar_pending_todo()
                     st.session_state.pop("pending_confirm_delete_all", None)
                 except Exception as exc:
-                    st.error(f"No se pudo vaciar: {exc}")
+                    st.error(f"Could not empty: {exc}")
                 st.session_state["open_pending"] = True
                 st.rerun()
         if cancelar:
@@ -9343,11 +9343,11 @@ def pending_dialog() -> None:
             st.rerun()
     else:
         c1, c2 = st.columns(2)
-        if c1.button("🗑 BORRAR TODO", use_container_width=True, key="pending_delete_all", disabled=total == 0):
+        if c1.button("🗑 DELETE ALL", use_container_width=True, key="pending_delete_all", disabled=total == 0):
             st.session_state["pending_confirm_delete_all"] = True
             st.session_state["open_pending"] = True
             st.rerun()
-        if c2.button("CERRAR", use_container_width=True, key="pending_close"):
+        if c2.button("CLOSE", use_container_width=True, key="pending_close"):
             st.rerun()
 
 
@@ -11478,6 +11478,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
