@@ -474,7 +474,7 @@ ARCO_SVG_CLOSE = "%3C/svg%3E"
 # (key, label, color, offset px). Offsets draw the arc (more to the right going down).
 ARCO_FUNC_ROWS = [
     ("guest", "GUEST SERVICES", "#22d3ee", 0),
-    ("tools", "HERRAMIENTAS", "#1e9bff", 12),
+    ("tools", "TOOLS", "#1e9bff", 12),
     ("qa", "QUICK ACCESS", "#a3e635", 24),
     ("analytics", "ANALYTICS", "#7c3aed", 36),
 ]
@@ -2858,12 +2858,12 @@ html body a.neon-pill:hover, html body a.app-link:hover {
 
 TOP_NAV_ITEMS = [
     ("Home", "home", "#d4af37", True),
-    ("OPERACIONES", "gear", "#00e5ff", False),
-    ("HERRAMIENTAS", "tool", "#b388ff", False),
+    ("OPERATIONS", "gear", "#00e5ff", False),
+    ("TOOLS", "tool", "#b388ff", False),
     ("CONCIERGE SERVICES", "bell", "#7cf7c4", False),
     ("QUICK ACCESS", "bolt", "#d4af37", False),
     ("BOX FILES", "folder", "#ffb74d", False),
-    ("DIRECTORIO", "contact", "#b388ff", False),
+    ("DIRECTORY", "contact", "#b388ff", False),
     ("ABOUT", "help", "#7cf7c4", False),
 ]
 
@@ -2921,11 +2921,11 @@ def render_top_nav() -> None:
     """Barra superior. HOME limpia filtros (igual que LIMPIAR FILTROS); OPERACIONES abre su popup."""
     links = {
         "Home": url_with(fecha_date="", checkout_filtro="", skip_splash="1"),
-        "OPERACIONES": url_with(top="operaciones", skip_splash="1"),
-        "HERRAMIENTAS": url_with(top="herramientas", skip_splash="1"),
+        "OPERATIONS": url_with(top="operaciones", skip_splash="1"),
+        "TOOLS": url_with(top="herramientas", skip_splash="1"),
         "CONCIERGE SERVICES": url_with(top="concierge", skip_splash="1"),
         "QUICK ACCESS": url_with(top="quick", skip_splash="1"),
-        "DIRECTORIO": url_with(top="directorio", skip_splash="1"),
+        "DIRECTORY": url_with(top="directorio", skip_splash="1"),
         "ABOUT": url_with(top="about", skip_splash="1"),
         "BOX FILES": BOX_FOLDER_URL,
     }
@@ -3228,7 +3228,7 @@ components.html(
   var P = window.parent;
   if (!P || !P.document) return;
   var D = P.document;
-  var RE = /[0-9]+ de [0-9]+ seleccionadas/;
+  var RE = /[0-9]+ of [0-9]+ selected/;
   function upd() {
     var h = D.documentElement.getBoundingClientRect();
     var fr = D.querySelector('iframe[title="st_aggrid.AgGrid.agGrid"]');
@@ -3270,13 +3270,13 @@ def _glass_icon_uri(path: str) -> str:
 GUESTS_ICON_SVG = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c3 .1 5.5 1.9 5.5 5.3"/></svg>'
 
 GLASS_ACTIONS = [
-    ("nueva", "NUEVA", "open_nueva", "M12 5v14M5 12h14"),
-    ("importar", "IMPORTAR", "open_importar", "M12 19V5M6 11l6-6 6 6"),
-    ("exportar", "EXPORTAR", "open_exportar", "M12 5v14M6 13l6 6 6-6"),
-    ("reporte", "REPORTE", "open_reporte", "M4 20V10M10 20V4M16 20v-8M22 20H2"),
+    ("nueva", "NEW", "open_nueva", "M12 5v14M5 12h14"),
+    ("importar", "IMPORT", "open_importar", "M12 19V5M6 11l6-6 6 6"),
+    ("exportar", "EXPORT", "open_exportar", "M12 5v14M6 13l6 6 6-6"),
+    ("reporte", "REPORT", "open_reporte", "M4 20V10M10 20V4M16 20v-8M22 20H2"),
     ("agenda", "AGENDA", "open_agenda", "M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"),
     ("pdinning", "P. DINNING", "open_pdinning", "M7 3v7a2 2 0 0 0 4 0V3M9 10v11M17 21V3c-2 1-3 3-3 6h3"),
-    ("checkin", "CHECK-IN DEL DÍA", "open_checkin_dia", "M5 12l5 5L20 7"),
+    ("checkin", "TODAY'S CHECK-IN", "open_checkin_dia", "M5 12l5 5L20 7"),
     ("recognition", "RECOGNITION", "open_recognition", "M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.5 6.7 19.1l1-5.8-4.2-4.1 5.9-.9z"),
 ]
 
@@ -3343,7 +3343,7 @@ GLASS_PANEL_BOTTOM_HTML = """
 <div class="gp-sep"></div>
 <div class="gp-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg><span>Settings</span></div>
 <div class="gp-sep"></div>
-<a class="gp-item" href="./" target="_self" title="Cerrar sesión" style="text-decoration:none;"><svg viewBox="0 0 24 24"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/></svg><span>Logout</span></a>
+<a class="gp-item" href="./" target="_self" title="Log out" style="text-decoration:none;"><svg viewBox="0 0 24 24"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/></svg><span>Logout</span></a>
 """
 
 
@@ -3413,7 +3413,7 @@ def show_header() -> None:
 </style>
 <div class="wa-brand">
   <img class="wa-logo" alt="Waldorf Astoria" src="data:image/png;base64,""" + _logo_b64 + """" />
-  <a class="wa-info" href="#" title="Foto Fred Wayne"><svg viewBox="0 0 100 100"><defs><linearGradient id="waGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5e6b0"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6f22"/></linearGradient></defs><circle cx="50" cy="50" r="44" fill="none" stroke="url(#waGold)" stroke-width="8"/><rect x="28" y="32" width="44" height="7" fill="url(#waGold)"/><rect x="28" y="46.5" width="44" height="7" fill="url(#waGold)"/><rect x="28" y="61" width="44" height="7" fill="url(#waGold)"/></svg></a>
+  <a class="wa-info" href="#" title="Fred Wayne photo"><svg viewBox="0 0 100 100"><defs><linearGradient id="waGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5e6b0"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6f22"/></linearGradient></defs><circle cx="50" cy="50" r="44" fill="none" stroke="url(#waGold)" stroke-width="8"/><rect x="28" y="32" width="44" height="7" fill="url(#waGold)"/><rect x="28" y="46.5" width="44" height="7" fill="url(#waGold)"/><rect x="28" y="61" width="44" height="7" fill="url(#waGold)"/></svg></a>
 </div>
                 """,
                 unsafe_allow_html=True,
@@ -3442,7 +3442,7 @@ def show_header() -> None:
         # Boton User Panel retirado
         if st.session_state["glass_open"]:
             with st.container(key="glass_backdrop"):
-                st.button("Cerrar panel", key="glass_close_btn", on_click=_toggle_glass)
+                st.button("Close panel", key="glass_close_btn", on_click=_toggle_glass)
             with st.container(key="glass_panel"):
                 st.markdown(GLASS_PANEL_TOP_HTML, unsafe_allow_html=True)
                 st.markdown(GLASS_PANEL_BOTTOM_HTML, unsafe_allow_html=True)
@@ -3451,7 +3451,7 @@ def show_header() -> None:
         unsafe_allow_html=True,
     )
     with st.container(key="wa_info_box"):
-        if st.button("Foto Fred Wayne", key="wa_info_btn"):
+        if st.button("Fred Wayne photo", key="wa_info_btn"):
             st.session_state["wa_info_open"] = True
     components.html(
         """
@@ -3579,7 +3579,7 @@ def show_header() -> None:
     }
     </style>
     <div class="logout-wrap">
-    <a class="logout-btn" href="./" target="_self" title="Cerrar sesión">
+    <a class="logout-btn" href="./" target="_self" title="Log out">
       <span class="lo-ico">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px #00d4ff)">
           <path d="M11 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h6"/>
@@ -3614,7 +3614,7 @@ def show_header() -> None:
 </style>
 </head>
 <body>
-  <div id="sess-row"><div id="sess-timer" title="Tiempo hasta el cierre de sesión por inactividad"><span class="sess-label">SESIÓN</span><span id="sess-val">--:--</span></div><div id="digital-box"><span id="local-clock">--:--:--</span><span id="local-ampm"></span></div></div>
+  <div id="sess-row"><div id="sess-timer" title="Time until automatic logout due to inactivity"><span class="sess-label">SESSION</span><span id="sess-val">--:--</span></div><div id="digital-box"><span id="local-clock">--:--:--</span><span id="local-ampm"></span></div></div>
   <div id="local-date">Loading date…</div>
 <script>
   const clock = document.getElementById('local-clock');
@@ -3977,8 +3977,8 @@ def _mn_link(label: str, url: str) -> str:
     return f'<a class="mn-pill" href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(label)}</a>'
 
 
-_MN_DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
-_MN_MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+_MN_DIAS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+_MN_MESES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
 @st.fragment(run_every=15)
@@ -4012,19 +4012,19 @@ def _menu_card_body() -> None:
 
     # ── Operaciones ──
     with st.container(key="card_mn_ops"):
-        _mn_sec("Operaciones", "⚙")
+        _mn_sec("Operations", "⚙")
         c1, c2, c3, c4, c5, c6 = st.columns(6)
-        if c1.button("NUEVA", use_container_width=True, key="card_mn_nueva"):
+        if c1.button("NEW", use_container_width=True, key="card_mn_nueva"):
             # Abre el popup sobre el dashboard en vez de navegar a otra pagina.
             st.query_params["skip_splash"] = "1"
             _menu_go(open_nueva=True)
-        if c2.button("IMPORTAR", use_container_width=True, key="card_mn_importar"):
+        if c2.button("IMPORT", use_container_width=True, key="card_mn_importar"):
             st.query_params["skip_splash"] = "1"
             _menu_go(open_importar=True)
-        if c3.button("EXPORTAR", use_container_width=True, key="card_mn_exportar"):
+        if c3.button("EXPORT", use_container_width=True, key="card_mn_exportar"):
             st.query_params["skip_splash"] = "1"
             _menu_go(open_exportar=True)
-        if c4.button("REPORTE", use_container_width=True, key="card_mn_reporte"):
+        if c4.button("REPORT", use_container_width=True, key="card_mn_reporte"):
             st.query_params["skip_splash"] = "1"
             _menu_go(open_reporte=True)
         if c5.button("AGENDA", use_container_width=True, key="card_mn_agenda"):
@@ -4036,7 +4036,7 @@ def _menu_card_body() -> None:
 
     # ── Herramientas ──
     with st.container(key="card_mn_tools"):
-        _mn_sec("Herramientas", "🛠")
+        _mn_sec("Tools", "🛠")
         if st.button("FRED WAYNE", use_container_width=True, key="card_mn_fred"):
             _menu_go(open_logo=True)
 
@@ -4047,7 +4047,7 @@ def _menu_card_body() -> None:
         if s1.button("P. DINNING", use_container_width=True, key="card_menu_open_pdinning"):
             st.query_params["skip_splash"] = "1"
             _menu_go(open_pdinning=True)
-        if s2.button("CHECK-IN DEL DÍA", use_container_width=True, key="card_menu_open_checkin_dia"):
+        if s2.button("TODAY'S CHECK-IN", use_container_width=True, key="card_menu_open_checkin_dia"):
             st.query_params["skip_splash"] = "1"
             _menu_go(open_checkin_dia=True)
 
@@ -4076,7 +4076,7 @@ def _menu_card_body() -> None:
         unsafe_allow_html=True,
     )
     with st.container(key="menu_hide"):
-        st.button("CERRAR", key="menu_hide_btn", on_click=_toggle_menu_flip, use_container_width=True)
+        st.button("CLOSE", key="menu_hide_btn", on_click=_toggle_menu_flip, use_container_width=True)
 
 
 def _toggle_menu_flip() -> None:
@@ -4106,7 +4106,7 @@ def _menu_card_body() -> None:
         unsafe_allow_html=True,
     )
     with st.container(key="menu_hide"):
-        st.button("CERRAR", key="menu_hide_btn", on_click=_toggle_menu_flip, use_container_width=True)
+        st.button("CLOSE", key="menu_hide_btn", on_click=_toggle_menu_flip, use_container_width=True)
 
 
 def render_menu() -> None:
@@ -4176,7 +4176,7 @@ def render_menu() -> None:
         unsafe_allow_html=True,
     )
     with st.container(key="menu_front"):
-        st.button("MENÚ »", key="main_menu_btn", on_click=_toggle_menu_arco)
+        st.button("MENU »", key="main_menu_btn", on_click=_toggle_menu_arco)
         if st.session_state.get("menu_arco_open", False):
             _menu_arco_panel()
     with st.container(key="menu_back"):
@@ -4190,19 +4190,19 @@ def operaciones_dialog() -> None:
     st.markdown(MENU_POP_CSS, unsafe_allow_html=True)
     with st.container(key="menu_pop"):
         with st.container(key="pop_mn_ops"):
-            _mn_sec("Operaciones", "⚙")
+            _mn_sec("Operations", "⚙")
             c1, c2, c3, c4, c5, c6 = st.columns(6)
-            if c1.button("NUEVA", use_container_width=True, key="pop_mn_nueva"):
+            if c1.button("NEW", use_container_width=True, key="pop_mn_nueva"):
                 # Abre el popup sobre el dashboard en vez de navegar a otra pagina.
                 st.query_params["skip_splash"] = "1"
                 _menu_go(open_nueva=True)
-            if c2.button("IMPORTAR", use_container_width=True, key="pop_mn_importar"):
+            if c2.button("IMPORT", use_container_width=True, key="pop_mn_importar"):
                 st.query_params["skip_splash"] = "1"
                 _menu_go(open_importar=True)
-            if c3.button("EXPORTAR", use_container_width=True, key="pop_mn_exportar"):
+            if c3.button("EXPORT", use_container_width=True, key="pop_mn_exportar"):
                 st.query_params["skip_splash"] = "1"
                 _menu_go(open_exportar=True)
-            if c4.button("REPORTE", use_container_width=True, key="pop_mn_reporte"):
+            if c4.button("REPORT", use_container_width=True, key="pop_mn_reporte"):
                 st.query_params["skip_splash"] = "1"
                 _menu_go(open_reporte=True)
             if c5.button("AGENDA", use_container_width=True, key="pop_mn_agenda"):
@@ -4213,14 +4213,14 @@ def operaciones_dialog() -> None:
                 _menu_go()
 
 
-@st.dialog("🛠 HERRAMIENTAS", width="large")
+@st.dialog("🛠 TOOLS", width="large")
 def herramientas_dialog() -> None:
     """Popup HERRAMIENTAS: mismos botones y funciones que el MENÚ."""
     st.markdown("<span class='main-menu-marker'></span>", unsafe_allow_html=True)
     st.markdown(MENU_POP_CSS, unsafe_allow_html=True)
     with st.container(key="menu_pop"):
         with st.container(key="pop_mn_tools"):
-            _mn_sec("Herramientas", "🛠")
+            _mn_sec("Tools", "🛠")
             if st.button("FRED WAYNE", use_container_width=True, key="pop_mn_fred"):
                 _menu_go(open_logo=True)
 
@@ -4237,7 +4237,7 @@ def concierge_services_dialog() -> None:
             if s1.button("P. DINNING", use_container_width=True, key="pop_open_pdinning"):
                 st.query_params["skip_splash"] = "1"
                 _menu_go(open_pdinning=True)
-            if s2.button("CHECK-IN DEL DÍA", use_container_width=True, key="pop_open_checkin_dia"):
+            if s2.button("TODAY'S CHECK-IN", use_container_width=True, key="pop_open_checkin_dia"):
                 st.query_params["skip_splash"] = "1"
                 _menu_go(open_checkin_dia=True)
 
@@ -4258,28 +4258,28 @@ def fx_usd_crc_rate():
         return None
 
 
-@st.dialog("💱 TIPO DE CAMBIO", width="small")
+@st.dialog("💱 EXCHANGE RATE", width="small")
 def tipo_cambio_dialog() -> None:
     """Popup: tipo de cambio actual USD/CRC y conversion en ambos sentidos."""
     fx = fx_usd_crc_rate()
     if fx is None:
-        st.warning("No pude obtener el tipo de cambio ahora. Intenta de nuevo en un momento.")
+        st.warning("Could not get the exchange rate right now. Try again in a moment.")
         return
     rate, updated = fx
     st.markdown(
         "<div style=\"font:700 22px 'Segoe UI',Arial,sans-serif;color:#ffd84a;\">1 USD = ₡" + f"{rate:,.2f}" + "</div>"
         "<div style=\"font:400 12px 'Segoe UI',Arial,sans-serif;color:#9fb3c8;margin-bottom:12px;\">"
-        "Referencia de mercado · actualizado " + html.escape(updated) + " UTC</div>",
+        "Market reference · updated " + html.escape(updated) + " UTC</div>",
         unsafe_allow_html=True,
     )
-    st.markdown("<div style=\"font:700 14px 'Segoe UI',Arial,sans-serif;color:#00e5ff;letter-spacing:1px;margin:10px 0 4px 0;\">DÓLARES → COLONES</div>", unsafe_allow_html=True)
-    usd = st.number_input("Monto en USD ($)", min_value=0.0, value=100.0, step=1.0, format="%.2f", key="fx_usd_in")
+    st.markdown("<div style=\"font:700 14px 'Segoe UI',Arial,sans-serif;color:#00e5ff;letter-spacing:1px;margin:10px 0 4px 0;\">DOLLARS → COLONES</div>", unsafe_allow_html=True)
+    usd = st.number_input("Amount in USD ($)", min_value=0.0, value=100.0, step=1.0, format="%.2f", key="fx_usd_in")
     st.markdown(
         "<div style=\"font:700 20px 'Segoe UI',Arial,sans-serif;color:#e9f3ff;margin:2px 0 14px 0;\">= ₡" + f"{usd * rate:,.2f}" + "</div>",
         unsafe_allow_html=True,
     )
-    st.markdown("<div style=\"font:700 14px 'Segoe UI',Arial,sans-serif;color:#00e5ff;letter-spacing:1px;margin:10px 0 4px 0;\">COLONES → DÓLARES</div>", unsafe_allow_html=True)
-    crc = st.number_input("Monto en colones (₡)", min_value=0.0, value=10000.0, step=500.0, format="%.2f", key="fx_crc_in")
+    st.markdown("<div style=\"font:700 14px 'Segoe UI',Arial,sans-serif;color:#00e5ff;letter-spacing:1px;margin:10px 0 4px 0;\">COLONES → DOLLARS</div>", unsafe_allow_html=True)
+    crc = st.number_input("Amount in colones (₡)", min_value=0.0, value=10000.0, step=500.0, format="%.2f", key="fx_crc_in")
     st.markdown(
         "<div style=\"font:700 20px 'Segoe UI',Arial,sans-serif;color:#e9f3ff;margin:2px 0 0 0;\">= $" + f"{crc / rate:,.2f}" + "</div>",
         unsafe_allow_html=True,
@@ -7672,7 +7672,7 @@ def _arrivals_card_body() -> None:
     _df_total = cargar_reservaciones()
     _prev_total, _filtros_total = apply_filters(_df_total)
     total_display = len(_prev_total) if _filtros_total else len(_df_total)
-    total_label = "RESERVAS FILTRADAS" if _filtros_total else "TOTAL RESERVAS"
+    total_label = "FILTERED RESERVATIONS" if _filtros_total else "TOTAL RESERVATIONS"
 
     st.markdown(
         """
@@ -7736,18 +7736,18 @@ def _arrivals_card_body() -> None:
     # La clave cambia con la vista activa para que el CSS pueda resaltarla.
     vista_cols = st.columns(2)
     if vista_cols[0].button(
-        "📋 Lista",
+        "📋 List",
         key="arrivals_view_list_sel" if vista == "lista" else "arrivals_view_list",
         use_container_width=True,
-        help="Ver las fechas como lista",
+        help="Show dates as a list",
     ):
         st.session_state["arrivals_view"] = "lista"
         st.session_state.pop("arrivals_cal_msg", None)
     if vista_cols[1].button(
-        "📅 Almanaque",
+        "📅 Calendar",
         key="arrivals_view_cal_sel" if vista == "almanaque" else "arrivals_view_calendar",
         use_container_width=True,
-        help="Ver las fechas en un calendario mensual",
+        help="Show dates in a monthly calendar",
     ):
         st.session_state["arrivals_view"] = "almanaque"
         st.session_state.pop("arrivals_cal_msg", None)
@@ -7757,9 +7757,9 @@ def _arrivals_card_body() -> None:
         _render_arrivals_calendar(dates, active)
     else:
         query = st.text_input(
-            "Buscar fecha",
+            "Search date",
             key="arrivals_date_search",
-            placeholder="Ej: March, 2026, 21…",
+            placeholder="E.g. March, 2026, 21…",
             label_visibility="collapsed",
         ).strip().lower()
 
@@ -7816,7 +7816,7 @@ def _arrivals_card_body() -> None:
 
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
     left, right = st.columns(2)
-    if left.button("🧹 Ver todas", use_container_width=True, key="clear_arrivals_filter"):
+    if left.button("🧹 Show all", use_container_width=True, key="clear_arrivals_filter"):
         if "fecha_date" in st.query_params:
             del st.query_params["fecha_date"]
         st.query_params["skip_splash"] = "1"
@@ -10411,7 +10411,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
     # Calcular métricas filtradas para mostrar en el dashboard
     filtered_preview, active_filters = apply_filters(df)
     total_display = len(filtered_preview) if active_filters else len(df)
-    total_label = "RESERVAS FILTRADAS" if active_filters else "TOTAL RESERVAS"
+    total_label = "FILTERED RESERVATIONS" if active_filters else "TOTAL RESERVATIONS"
     total_inline = (
         f'<span style="white-space:nowrap;color:#FFD700;font-size:12px;font-weight:800;letter-spacing:.6px;text-shadow:0 0 6px rgba(255,215,0,.65)">{total_label}</span> '
         f'<span style="white-space:nowrap;color:#00e5ff;font-size:15px;font-weight:800">{total_display}</span>'
@@ -10437,12 +10437,12 @@ def render_dashboard(df: pd.DataFrame) -> None:
         st.markdown('<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px">' + "".join(checkout_links) + "</div>", unsafe_allow_html=True)
 
         # Panel de seleccion masiva
-        st.markdown('<div class="panel" style="margin-top:9px"><div class="bulk-head"><svg width="26" height="20" viewBox="0 0 26 20"><g fill="#e8c170"><circle cx="7" cy="6" r="3.2"/><circle cx="19" cy="6" r="3.2"/><circle cx="13" cy="7" r="3.8"/><path d="M1 18c0-4 3-6 6-6s6 2 6 6z"/><path d="M13 18c0-4 3-6 6-6s6 2 6 6z"/><path d="M7 18c0-4 3-6 6-6s6 2 6 6z" opacity=".9"/></g></svg><span>SELECCION MASIVA</span></div>', unsafe_allow_html=True)
+        st.markdown('<div class="panel" style="margin-top:9px"><div class="bulk-head"><svg width="26" height="20" viewBox="0 0 26 20"><g fill="#e8c170"><circle cx="7" cy="6" r="3.2"/><circle cx="19" cy="6" r="3.2"/><circle cx="13" cy="7" r="3.8"/><path d="M1 18c0-4 3-6 6-6s6 2 6 6z"/><path d="M13 18c0-4 3-6 6-6s6 2 6 6z"/><path d="M7 18c0-4 3-6 6-6s6 2 6 6z" opacity=".9"/></g></svg><span>BULK SELECTION</span></div>', unsafe_allow_html=True)
         if not filtered.empty:
             all_ids_current = filtered["id"].dropna().astype(str).tolist()
             with st.container(key="bulk_row"):
                 c1, c2 = st.columns(2)
-                if c1.button("SELECC. TODO", key="bulk_all"):
+                if c1.button("SELECT ALL", key="bulk_all"):
                     st.session_state.bulk_selected_ids = all_ids_current
                     st.session_state.pop("selected_reservation", None)
                     st.session_state.pop("selected_reservation_id", None)
@@ -10451,9 +10451,9 @@ def render_dashboard(df: pd.DataFrame) -> None:
                     st.session_state.bulk_selected_ids = []
                     st.rerun()
             count_sel = len(st.session_state.get("bulk_selected_ids", []))
-            st.markdown(f'<div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><span style="color:#e8c170;font-size:13px;font-weight:700">{count_sel} de {len(all_ids_current)} seleccionadas</span>{total_inline}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><span style="color:#e8c170;font-size:13px;font-weight:700">{count_sel} of {len(all_ids_current)} selected</span>{total_inline}</div>', unsafe_allow_html=True)
         else:
-            st.markdown('<div style="color:#8ca4ba;font-size:10px;text-align:center">No hay reservas para seleccionar</div>', unsafe_allow_html=True)
+            st.markdown('<div style="color:#8ca4ba;font-size:10px;text-align:center">No reservations to select</div>', unsafe_allow_html=True)
             st.markdown(f'<div style="display:flex;justify-content:center;margin-top:4px">{total_inline}</div>', unsafe_allow_html=True)
         st.markdown("</div>", unsafe_allow_html=True)
         st.markdown("</div>", unsafe_allow_html=True)
@@ -10477,10 +10477,10 @@ def render_dashboard(df: pd.DataFrame) -> None:
 
         with f2:
             date_link = url_with(fecha_date=selected_date.strftime("%Y-%m-%d"))
-            st.markdown(f'<a class="neon-pill" href="{date_link}" target="_self" style="--c:#1e9bff;--ico:&quot;↻&quot;;height:40px;position:relative;top:25px;width:fit-content;margin-left:0;margin-right:0;padding:0 10px 0 54px">APLICAR FECHA</a>', unsafe_allow_html=True)
+            st.markdown(f'<a class="neon-pill" href="{date_link}" target="_self" style="--c:#1e9bff;--ico:&quot;↻&quot;;height:40px;position:relative;top:25px;width:fit-content;margin-left:0;margin-right:0;padding:0 10px 0 54px">APPLY DATE</a>', unsafe_allow_html=True)
 
         with f3:
-            st.markdown(f'<a class="neon-pill" href="{url_with(fecha_date="", checkout_filtro="", skip_splash="1")}" target="_self" style="--c:#1e9bff;--ico:&quot;✖&quot;;height:40px;position:relative;top:25px;width:fit-content;margin-left:0;margin-right:0;padding:0 10px 0 54px">LIMPIAR FILTROS</a>', unsafe_allow_html=True)
+            st.markdown(f'<a class="neon-pill" href="{url_with(fecha_date="", checkout_filtro="", skip_splash="1")}" target="_self" style="--c:#1e9bff;--ico:&quot;✖&quot;;height:40px;position:relative;top:25px;width:fit-content;margin-left:0;margin-right:0;padding:0 10px 0 54px">CLEAR FILTERS</a>', unsafe_allow_html=True)
 
         with f4:
             render_menu()
@@ -10807,7 +10807,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
     if selected and not bulk_ids:
         sel_id = safe_text(str(selected.get("id", "")))
         name, room = safe_text(selected.get("name", "N/A")), safe_text(selected.get("room", "—"))
-        st.markdown(f'<div class="selection-banner"><b>RESERVA SELECCIONADA</b> &nbsp; {name} &nbsp;|&nbsp; Room: {room}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="selection-banner"><b>SELECTED RESERVATION</b> &nbsp; {name} &nbsp;|&nbsp; Room: {room}</div>', unsafe_allow_html=True)
         # Botones reales (no links): abren popups flotantes sin cambiar de pagina.
         st.markdown(
             """
@@ -10894,32 +10894,32 @@ def render_dashboard(df: pd.DataFrame) -> None:
                         st.rerun()
             with act2:
                 with st.container(key="btn_sel_carta"):
-                    if st.button("CARTA", use_container_width=True, key="do_sel_carta"):
+                    if st.button("LETTER", use_container_width=True, key="do_sel_carta"):
                         st.session_state["open_carta"] = True
                         st.rerun()
             with act3:
                 with st.container(key="btn_sel_borrar"):
-                    if st.button("BORRAR", use_container_width=True, key="do_sel_borrar"):
+                    if st.button("DELETE", use_container_width=True, key="do_sel_borrar"):
                         st.session_state["open_borrar"] = True
                         st.rerun()
             with act4:
                 with st.container(key="btn_sel_deselect"):
-                    if st.button("DESELECCIONAR", use_container_width=True, key="do_sel_deselect"):
+                    if st.button("DESELECT", use_container_width=True, key="do_sel_deselect"):
                         clear_page()
     elif bulk_ids:
         st.markdown(
             f'<div class="selection-banner" style="border-color:#E11D48;background:#1a0000">'
-            f'<b>RESERVAS SELECCIONADAS: {len(bulk_ids)}</b> &nbsp; | &nbsp;'
-            f'<span style="color:#ff6b6b">Listas para eliminar</span></div>',
+            f'<b>SELECTED RESERVATIONS: {len(bulk_ids)}</b> &nbsp; | &nbsp;'
+            f'<span style="color:#ff6b6b">Ready to delete</span></div>',
             unsafe_allow_html=True,
         )
         with st.form("bulk_delete_form", clear_on_submit=True):
             pwd_col, btn_col = st.columns([2, 3])
             with pwd_col:
-                bulk_password = st.text_input("Clave de autorizacion", type="password", label_visibility="collapsed", placeholder="Contrasena de borrado")
+                bulk_password = st.text_input("Authorization key", type="password", label_visibility="collapsed", placeholder="Delete password")
             with btn_col:
                 st.markdown("<div style='height:28px'></div>", unsafe_allow_html=True)
-                submitted_bulk = st.form_submit_button("BORRAR SELECCIONADAS", type="primary", use_container_width=True)
+                submitted_bulk = st.form_submit_button("DELETE SELECTED", type="primary", use_container_width=True)
             if submitted_bulk:
                 expected = st.secrets.get("DELETE_PASSWORD", "")
                 if not expected:
@@ -10935,7 +10935,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
                     clear_page()
         st.markdown(
             '<div class="action-links" style="grid-template-columns:repeat(2,minmax(110px,1fr));max-width:400px">'
-            f'<a class="action-link" href="{url_with(skip_splash="1")}" target="_self" style="background:#3a3a3a">CANCELAR SELECCION</a>'
+            f'<a class="action-link" href="{url_with(skip_splash="1")}" target="_self" style="background:#3a3a3a">CANCEL SELECTION</a>'
             '</div>',
             unsafe_allow_html=True,
         )
@@ -11467,6 +11467,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
