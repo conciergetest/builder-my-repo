@@ -4398,7 +4398,16 @@ def _occ_pick_guest(record: dict, recs: list | None = None, idx: int = 0) -> Non
     _app_rerun()
 
 
-@st.dialog("📊 Reporte de Ocupación", width="large")
+OCC_LABELS_EN = {
+    "En casa": "In house",
+    "Salen hoy": "Departures today",
+    "Salen mañana": "Departures tomorrow",
+    "Llegan hoy": "Arrivals today",
+    "Llegan mañana": "Arrivals tomorrow",
+}
+
+
+@st.dialog("📊 Occupancy Report", width="large")
 def occ_detail_dialog(label: str, frame: pd.DataFrame) -> None:
     """Popup con habitación, huésped, entrada y salida. Cada fila abre la información completa."""
     st.markdown(
@@ -4408,11 +4417,11 @@ def occ_detail_dialog(label: str, frame: pd.DataFrame) -> None:
         "div[data-testid='stDialog'] .st-key-occ_detail_list { margin-top:8px; }"
         "div[data-testid='stDialog'] [data-testid='stAlert'] { margin-top:14px !important; }"
         "</style>"
-        f"<div class='occ-detail-title'>{safe_text(label)} · {len(frame)}</div>",
+        f"<div class='occ-detail-title'>{safe_text(OCC_LABELS_EN.get(label, label))} · {len(frame)}</div>",
         unsafe_allow_html=True,
     )
     if frame.empty:
-        st.info("No hay huéspedes en esta categoría.")
+        st.info("No guests in this category.")
         return
     st.markdown(
         "<style>"
@@ -4433,16 +4442,16 @@ def occ_detail_dialog(label: str, frame: pd.DataFrame) -> None:
     )
     heads = st.columns([1.2, 2.5, 1.6, 1.6])
     head_labels = [
-        "<span class='occ-h-full'>Habitación</span><span class='occ-h-short'>Hab.</span>",
-        "Huésped", "Entrada", "Salida",
+        "<span class='occ-h-full'>Room</span><span class='occ-h-short'>Rm.</span>",
+        "Guest", "Check-in", "Check-out",
     ]
     for col, title in zip(heads, head_labels):
         col.markdown(f"<div class='occ-detail-head'>{title}</div>", unsafe_allow_html=True)
     with st.container(key="occ_detail_list"):
         for i, (_, g) in enumerate(frame.iterrows()):
             values = [
-                _occ_clean(g.get("room")) or "SIN ROOM",
-                _occ_clean(g.get("name")) or "SIN NOMBRE",
+                _occ_clean(g.get("room")) or "NO ROOM",
+                _occ_clean(g.get("name")) or "NO NAME",
                 _occ_clean(g.get("check_in")),
                 _occ_clean(g.get("check_out")),
             ]
@@ -4781,19 +4790,19 @@ def render_occupancy_panel(df: pd.DataFrame) -> None:
         return ", ".join(safe_text(r) for r in rooms)
 
     back_rows = "".join(
-        f"<div class='occ-row occ-row-rooms'><span>{label} <b>{len(frames[label])}</b></span>"
+        f"<div class='occ-row occ-row-rooms'><span>{OCC_LABELS_EN.get(label, label)} <b>{len(frames[label])}</b></span>"
         f"<span class='occ-rooms'>{_occ_room_list(frames[label])}</span></div>"
         for label in ["En casa", "Llegan hoy", "Llegan mañana", "Salen hoy", "Salen mañana"]
     )
-    back_rows += f"<div class='occ-row'><span>Total reservas</span><b>{len(df)}</b></div>"
+    back_rows += f"<div class='occ-row'><span>Total bookings</span><b>{len(df)}</b></div>"
 
     with st.container(key="occ_outer"):
         with st.container(key="occ_wrap"):
-            st.button("Reporte de Ocupación", key="occ_flip_btn", on_click=_toggle_occ_flip, use_container_width=True)
+            st.button("Occupancy Report", key="occ_flip_btn", on_click=_toggle_occ_flip, use_container_width=True)
             for i, (label, frame) in enumerate(frames.items()):
                 c_btn, c_val = st.columns([3, 1], gap="small")
                 with c_btn:
-                    if st.button(label, key=f"occ_btn_{i}", use_container_width=True):
+                    if st.button(OCC_LABELS_EN.get(label, label), key=f"occ_btn_{i}", use_container_width=True):
                         st.session_state["occ_detail_pick"] = (label, frame)
                         _app_rerun()
                 with c_val:
@@ -4803,7 +4812,7 @@ def render_occupancy_panel(df: pd.DataFrame) -> None:
             st.markdown(back_rows + "<div class='occ-hint'>TOCA EL TÍTULO PARA VOLVER</div>", unsafe_allow_html=True)
 
 
-@st.dialog("📊 Reporte de Ocupación", width="small")
+@st.dialog("📊 Occupancy Report", width="small")
 def occ_summary_dialog(df: pd.DataFrame) -> None:
     """Popup del Reporte de Ocupación, abierto desde el botón REP. OCC."""
     st.markdown(
@@ -6889,7 +6898,7 @@ def _report_body(df: pd.DataFrame, context: str = "page") -> None:
     }
     metrics = st.columns(5)
     for column, (label, frame) in zip(metrics, report_data.items()):
-        column.metric(label, len(frame))
+        column.metric(OCC_LABELS_EN.get(label, label), len(frame))
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
     report_rows = []
     for label, frame in report_data.items():
@@ -6899,8 +6908,8 @@ def _report_body(df: pd.DataFrame, context: str = "page") -> None:
             name_value = guest.get("name", "")
             room = "" if room_value is None or pd.isna(room_value) else str(room_value).strip()
             name = "" if name_value is None or pd.isna(name_value) else str(name_value).strip()
-            room_label = safe_text(room or "SIN ROOM")
-            name_label = safe_text(name or "SIN NOMBRE")
+            room_label = safe_text(room or "NO ROOM")
+            name_label = safe_text(name or "NO NAME")
             guest_chips.append(
                 f"<div class='report-guest-chip'>"
                 f"<span class='report-room-label'>ROOM {room_label}</span>"
@@ -6908,11 +6917,11 @@ def _report_body(df: pd.DataFrame, context: str = "page") -> None:
                 f"</div>"
             )
         guests_html = "".join(guest_chips) or (
-            "<span class='report-empty'>No hay huéspedes en esta categoría</span>"
+            "<span class='report-empty'>No guests in this category</span>"
         )
         report_rows.append(
             f"<div class='report-data-row'>"
-            f"<div class='report-category'>{safe_text(label)}</div>"
+            f"<div class='report-category'>{safe_text(OCC_LABELS_EN.get(label, label))}</div>"
             f"<div class='report-count'>{len(frame)}</div>"
             f"<div class='report-guest-list'>{guests_html}</div>"
             f"</div>"
@@ -6961,7 +6970,7 @@ def _report_body(df: pd.DataFrame, context: str = "page") -> None:
         </style>
         <div class="occupancy-report-table">
             <div class="report-header-row">
-                <div>Categoría</div><div>Reservas</div><div>Guests / Habitaciones</div>
+                <div>Category</div><div>Bookings</div><div>Guests / Rooms</div>
             </div>
         """
         + "".join(report_rows)
@@ -6969,7 +6978,7 @@ def _report_body(df: pd.DataFrame, context: str = "page") -> None:
         unsafe_allow_html=True,
     )
     st.download_button(
-        "DESCARGAR REPORTE EXCEL",
+        "DOWNLOAD EXCEL REPORT",
         data=exportar_reporte_excel(report_data, today),
         file_name=f"Reporte_Ocupacion_{today:%Y%m%d_%H%M}.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -6978,11 +6987,11 @@ def _report_body(df: pd.DataFrame, context: str = "page") -> None:
     )
 
 
-@st.dialog("📊 Reporte de Ocupación", width="large")
+@st.dialog("📊 Occupancy Report", width="large")
 def report_dialog() -> None:
     """Popup flotante con el reporte de ocupacion diario."""
     _report_body(cargar_reservaciones(), "dialog")
-    if st.button("Cerrar", use_container_width=True, key="close_report_dialog"):
+    if st.button("Close", use_container_width=True, key="close_report_dialog"):
         st.rerun()
 
 
@@ -11467,6 +11476,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
