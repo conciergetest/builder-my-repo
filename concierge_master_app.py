@@ -10888,12 +10888,12 @@ def render_dashboard(df: pd.DataFrame) -> None:
             act1, act_info, act2, act3, act4 = st.columns(5)
             with act1:
                 with st.container(key="btn_sel_editar"):
-                    if st.button("EDITAR", use_container_width=True, key="do_sel_editar"):
+                    if st.button("EDIT", use_container_width=True, key="do_sel_editar"):
                         st.session_state["open_editar"] = True
                         st.rerun()
             with act_info:
                 with st.container(key="btn_sel_info"):
-                    if st.button("VER INFO", use_container_width=True, key="do_sel_info"):
+                    if st.button("VIEW INFO", use_container_width=True, key="do_sel_info"):
                         _vi_recs = filtered.to_dict("records")
                         _vi_ids = [str(r.get("id")) for r in _vi_recs]
                         _vi_sel = str(selected.get("id")) if selected else ""
@@ -11476,6 +11476,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
