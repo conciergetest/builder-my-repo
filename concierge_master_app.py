@@ -2197,7 +2197,7 @@ DIRECTORIO_TABLE = "directorio_personal"
 # departamento, puesto, correo, extension, telefono). PUESTO y CORREO llevan
 # mas ancho porque son los que se cortaban con el popup estrecho.
 DIRECTORIO_ROW_RATIOS = [1.5, 1.3, 2.0, 2.1, 0.9, 1.1]
-DIRECTORIO_HEADERS = ["COLABORADOR", "DEPARTAMENTO", "PUESTO", "CORREO", "EXT.", "TELÉFONO"]
+DIRECTORIO_HEADERS = ["COLLABORATOR", "DEPARTMENT", "POSITION", "EMAIL", "EXT.", "PHONE"]
 DIRECTORIO_COLUMNS = [
     "colaborador", "departamento", "nombre_puesto",
     "correo_electronico", "extension", "telefono_contacto",
@@ -8121,34 +8121,34 @@ def _directorio_inline_edit_row(row: dict) -> None:
     row_id = row.get("id")
     c1, c2 = st.columns(2)
     colaborador = c1.text_input(
-        "Colaborador", value=str(row.get("colaborador", "") or ""),
+        "Collaborator", value=str(row.get("colaborador", "") or ""),
         key=f"dir_inline_colaborador_{row_id}",
     )
     departamento = c2.text_input(
-        "Departamento *", value=str(row.get("departamento", "") or ""),
+        "Department *", value=str(row.get("departamento", "") or ""),
         key=f"dir_inline_departamento_{row_id}",
     )
     nombre_puesto = st.text_input(
-        "Nombre / Puesto *", value=str(row.get("nombre_puesto", "") or ""),
+        "Name / Position *", value=str(row.get("nombre_puesto", "") or ""),
         key=f"dir_inline_puesto_{row_id}",
     )
     c3, c4, c5 = st.columns(3)
     correo = c3.text_input(
-        "Correo Electrónico", value=str(row.get("correo_electronico", "") or ""),
+        "Email", value=str(row.get("correo_electronico", "") or ""),
         key=f"dir_inline_correo_{row_id}",
     )
     extension = c4.text_input(
-        "Extensión", value=str(row.get("extension", "") or ""),
+        "Extension", value=str(row.get("extension", "") or ""),
         key=f"dir_inline_ext_{row_id}",
     )
     telefono = c5.text_input(
-        "Teléfono de Contacto", value=str(row.get("telefono_contacto", "") or ""),
+        "Contact Phone", value=str(row.get("telefono_contacto", "") or ""),
         key=f"dir_inline_tel_{row_id}",
     )
     s1, s2, s3 = st.columns(3)
-    if s1.button("💾 Guardar", key=f"dir_inline_save_{row_id}", use_container_width=True):
+    if s1.button("💾 Save", key=f"dir_inline_save_{row_id}", use_container_width=True):
         if not departamento.strip() or not nombre_puesto.strip():
-            st.error("Departamento y Nombre / Puesto son obligatorios.")
+            st.error("Department and Name / Position are required.")
         else:
             actualizar_colaborador(row_id, {
                 "colaborador": colaborador.strip(),
@@ -8161,12 +8161,12 @@ def _directorio_inline_edit_row(row: dict) -> None:
             st.session_state.pop("directorio_inline_edit_id", None)
             st.session_state["open_directorio"] = True
             st.rerun()
-    if s2.button("🗑️ Borrar", key=f"dir_inline_delete_{row_id}", use_container_width=True):
+    if s2.button("🗑️ Delete", key=f"dir_inline_delete_{row_id}", use_container_width=True):
         eliminar_colaborador(row_id)
         st.session_state.pop("directorio_inline_edit_id", None)
         st.session_state["open_directorio"] = True
         st.rerun()
-    if s3.button("Cancelar", key=f"dir_inline_cancel_{row_id}", use_container_width=True):
+    if s3.button("Cancel", key=f"dir_inline_cancel_{row_id}", use_container_width=True):
         st.session_state.pop("directorio_inline_edit_id", None)
         st.session_state["open_directorio"] = True
         st.rerun()
@@ -8731,12 +8731,12 @@ div[data-testid="stDialog"]:has(.dir-root) div[role="dialog"] {
 """
 
 DIRECTORIO_HEAD_ICONS = {
-    "COLABORADOR": "👥", "DEPARTAMENTO": "🏢", "PUESTO": "💼",
-    "CORREO": "✉️", "EXT.": "📞", "TELÉFONO": "📞",
+    "COLLABORATOR": "👥", "DEPARTMENT": "🏢", "POSITION": "💼",
+    "EMAIL": "✉️", "EXT.": "📞", "PHONE": "📞",
 }
 
 
-@st.dialog("📇 Directorio Telefónico", width="large")
+@st.dialog("📇 Phone Directory", width="large")
 def directorio_dialog() -> None:
     """Popup con el directorio de personal: ver, buscar, editar y agregar."""
     df = cargar_directorio()
@@ -8754,23 +8754,23 @@ def directorio_dialog() -> None:
         "<div class='dir-header'>"
         "<div class='dir-brand'>" + brand_html + "</div>"
         "<div class='dir-title'><span class='dir-bell'>🛎️</span>"
-        "<div><div class='dir-t1'>Concierge Master</div><div class='dir-t2'>Directorio Telefónico</div></div></div>"
+        "<div><div class='dir-t1'>Concierge Master</div><div class='dir-t2'>Phone Directory</div></div></div>"
         "<div class='dir-tag'>EXCEPTIONAL SERVICE. ALWAYS.</div>"
         "</div>",
         unsafe_allow_html=True,
     )
     st.markdown(
-        "<div class='dir-sub'>Directorio telefónico y de contactos del personal · clic en un nombre para editarlo</div>",
+        "<div class='dir-sub'>Staff phone and contact directory · click a name to edit it</div>",
         unsafe_allow_html=True,
     )
 
     # Fila 1: conteo, NUEVO, IMPORTAR
     row1 = st.columns([2.4, 1, 1], vertical_alignment="center")
     count_slot = row1[0].empty()
-    if row1[1].button("➕ NUEVO", use_container_width=True, key="open_directorio_new_btn"):
+    if row1[1].button("➕ NEW", use_container_width=True, key="open_directorio_new_btn"):
         st.session_state["open_directorio_new"] = True
         st.rerun()
-    if row1[2].button("⬆ IMPORTAR", use_container_width=True, key="open_directorio_import_btn"):
+    if row1[2].button("⬆ IMPORT", use_container_width=True, key="open_directorio_import_btn"):
         st.session_state["open_directorio_import"] = True
         st.rerun()
 
@@ -8778,7 +8778,7 @@ def directorio_dialog() -> None:
     row2 = st.columns([2.4, 1, 1], vertical_alignment="center")
     search = row2[0].text_input(
         "Buscar", key="directorio_search", label_visibility="collapsed",
-        placeholder="🔍 Buscar por nombre, departamento, puesto, correo, extensión o teléfono...",
+        placeholder="🔍 Search by name, department, position, email, extension or phone...",
     )
 
     view = df
@@ -8790,7 +8790,7 @@ def directorio_dialog() -> None:
 
     count_slot.markdown(
         "<div class='dir-count'><span class='dir-phone'>📞</span>"
-        "<span><b>" + str(len(view)) + "</b> de " + str(len(df)) + " registros</span></div>",
+        "<span><b>" + str(len(view)) + "</b> of " + str(len(df)) + " records</span></div>",
         unsafe_allow_html=True,
     )
 
@@ -8798,21 +8798,21 @@ def directorio_dialog() -> None:
     export_headers = {v: k for k, v in DIRECTORIO_EXCEL_HEADERS.items()}
     export_view = view[[c for c in DIRECTORIO_COLUMNS if c in view.columns]] if not view.empty else view
     row2[1].download_button(
-        "⬇ EXCEL", data=exportar_excel_bytes(export_view, headers=export_headers, sheet_name="Directorio"),
+        "⬇ EXCEL", data=exportar_excel_bytes(export_view, headers=export_headers, sheet_name="Directory"),
         file_name="directorio_telefonico.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         use_container_width=True, disabled=view.empty, key="directorio_export_xlsx",
     )
     row2[2].download_button(
-        "⬇ PDF", data=exportar_pdf_bytes(export_view, headers=export_headers, title="Directorio Telefónico - Waldorf Astoria"),
+        "⬇ PDF", data=exportar_pdf_bytes(export_view, headers=export_headers, title="Phone Directory - Waldorf Astoria"),
         file_name="directorio_telefonico.pdf", mime="application/pdf",
         use_container_width=True, disabled=view.empty, key="directorio_export_pdf",
     )
 
     if df.empty:
-        st.info("No hay colaboradores registrados todavía. Usa ➕ NUEVO o ⬆ IMPORTAR para cargar el directorio.")
+        st.info("No staff members registered yet. Use ➕ NEW or ⬆ IMPORT to load the directory.")
     elif view.empty:
-        st.warning("Ningún colaborador coincide con la búsqueda.")
+        st.warning("No staff member matches the search.")
     else:
         head_cols = st.columns(DIRECTORIO_ROW_RATIOS)
         for head_col, titulo in zip(head_cols, DIRECTORIO_HEADERS):
@@ -8845,29 +8845,29 @@ def directorio_dialog() -> None:
 
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
     foot_l, foot_c, foot_r = st.columns([1, 1, 1], vertical_alignment="center")
-    if foot_c.button("✕ CERRAR", use_container_width=True, key="close_directorio_dialog"):
+    if foot_c.button("✕ CLOSE", use_container_width=True, key="close_directorio_dialog"):
         st.session_state.pop("directorio_inline_edit_id", None)
         st.rerun()
     foot_r.markdown("<div class='dir-foot-r'>WALDORF ASTORIA<br>COSTA RICA</div>", unsafe_allow_html=True)
 
 
-@st.dialog("➕ Nuevo Colaborador", width="large")
+@st.dialog("➕ New Collaborator", width="large")
 def directorio_new_dialog() -> None:
     """Popup para agregar un colaborador nuevo al directorio."""
     with st.form("directorio_new_form"):
         c1, c2 = st.columns(2)
-        colaborador = c1.text_input("Colaborador", placeholder="Nombre del colaborador")
-        departamento = c2.text_input("Departamento *", placeholder="Ej: Human Resources")
-        nombre_puesto = st.text_input("Nombre / Puesto *", placeholder="Ej: HR Coordinator")
+        colaborador = c1.text_input("Collaborator", placeholder="Collaborator name")
+        departamento = c2.text_input("Department *", placeholder="E.g.: Human Resources")
+        nombre_puesto = st.text_input("Name / Position *", placeholder="E.g.: HR Coordinator")
         c3, c4, c5 = st.columns(3)
-        correo = c3.text_input("Correo Electrónico", placeholder="nombre.apellido@waldorfastoria.com")
-        extension = c4.text_input("Extensión", placeholder="7210")
-        telefono = c5.text_input("Teléfono de Contacto", placeholder="506 8888-8888")
-        submitted = st.form_submit_button("💾 GUARDAR", use_container_width=True, type="primary")
+        correo = c3.text_input("Email", placeholder="first.last@waldorfastoria.com")
+        extension = c4.text_input("Extension", placeholder="7210")
+        telefono = c5.text_input("Contact Phone", placeholder="506 8888-8888")
+        submitted = st.form_submit_button("💾 SAVE", use_container_width=True, type="primary")
 
     if submitted:
         if not departamento.strip() or not nombre_puesto.strip():
-            st.error("Departamento y Nombre / Puesto son obligatorios.")
+            st.error("Department and Name / Position are required.")
         else:
             insertar_colaborador({
                 "colaborador": colaborador.strip(),
@@ -8877,34 +8877,34 @@ def directorio_new_dialog() -> None:
                 "extension": extension.strip(),
                 "telefono_contacto": telefono.strip(),
             })
-            st.success("Colaborador agregado correctamente.")
+            st.success("Collaborator added successfully.")
             st.session_state["open_directorio"] = True
             st.rerun()
 
-    if st.button("Cerrar sin guardar", use_container_width=True, key="close_directorio_new_dialog"):
+    if st.button("Close without saving", use_container_width=True, key="close_directorio_new_dialog"):
         st.session_state["open_directorio"] = True
         st.rerun()
 
 
-@st.dialog("⬆ Importar Directorio desde Excel", width="large")
+@st.dialog("⬆ Import Directory from Excel", width="large")
 def directorio_import_dialog() -> None:
     """Popup para cargar el archivo `Directorio Telefonico.xlsx` (u otro con las
     mismas columnas) directamente a Supabase. Cada importación AGREGA filas
     nuevas; no reemplaza ni actualiza registros existentes."""
     st.markdown(
         "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>"
-        "Sube un archivo .xlsx con las columnas: Colaborador, Departamento, "
+        "Upload an .xlsx file with these columns: Colaborador, Departamento, "
         "Nombre / Puesto, Correo Electrónico, Extensión, Teléfono de Contacto "
-        "(o sus equivalentes en snake_case). Cada fila se agrega como un registro nuevo.</div>",
+        "(or their snake_case equivalents). Each row is added as a new record.</div>",
         unsafe_allow_html=True,
     )
-    uploaded = st.file_uploader("Archivo Excel", type=["xlsx", "xls"], key="directorio_import_file")
+    uploaded = st.file_uploader("Excel file", type=["xlsx", "xls"], key="directorio_import_file")
 
     if uploaded is not None:
         try:
             raw = pd.read_excel(uploaded)
         except Exception as exc:
-            st.error(f"No se pudo leer el archivo: {exc}")
+            st.error(f"Could not read the file: {exc}")
             return
 
         # Normaliza encabezados: acepta tanto los del Excel original
@@ -8922,7 +8922,7 @@ def directorio_import_dialog() -> None:
 
         missing = [c for c in ("departamento", "nombre_puesto") if c not in raw.columns]
         if missing:
-            st.error(f"Al archivo le faltan columnas obligatorias: {', '.join(missing)}.")
+            st.error(f"The file is missing required columns: {', '.join(missing)}.")
             return
 
         for column in DIRECTORIO_COLUMNS:
@@ -8935,17 +8935,17 @@ def directorio_import_dialog() -> None:
             preview[column] = preview[column].apply(lambda v: "" if pd.isna(v) else str(v).strip())
         preview = preview[(preview["departamento"] != "") | (preview["nombre_puesto"] != "")]
 
-        st.markdown(f"<div style='color:#00e5ff;font-size:11px;margin:6px 0;'>{len(preview)} filas listas para importar:</div>", unsafe_allow_html=True)
+        st.markdown(f"<div style='color:#00e5ff;font-size:11px;margin:6px 0;'>{len(preview)} rows ready to import:</div>", unsafe_allow_html=True)
         st.dataframe(preview, use_container_width=True, height=280)
 
-        if st.button(f"⬆ IMPORTAR {len(preview)} REGISTROS", use_container_width=True, type="primary", key="confirm_directorio_import"):
+        if st.button(f"⬆ IMPORT {len(preview)} RECORDS", use_container_width=True, type="primary", key="confirm_directorio_import"):
             records = preview.to_dict("records")
             insertar_colaboradores_lote(records)
-            st.success(f"{len(records)} colaboradores importados correctamente.")
+            st.success(f"{len(records)} staff members imported successfully.")
             st.session_state["open_directorio"] = True
             st.rerun()
 
-    if st.button("Cerrar", use_container_width=True, key="close_directorio_import_dialog"):
+    if st.button("Close", use_container_width=True, key="close_directorio_import_dialog"):
         st.session_state["open_directorio"] = True
         st.rerun()
 
@@ -11540,6 +11540,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
