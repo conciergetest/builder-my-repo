@@ -568,6 +568,15 @@ def _menu_arco_css() -> str:
     for _gk, _gl, _gc, _go in ARCO_FUNC_ROWS:
         css.append('html body .st-key-menu_front div[class*="st-key-arco_btn_' + _gk + '"] button::before { background:url("'
                    + _gold_svg_open + ARCO_ICON_PATHS[_gk] + ARCO_SVG_CLOSE + '") center / contain no-repeat !important; }')
+    _hover_svg_open = _gold_svg_open.replace("%23e0b862", "%231a1405")
+    _BTN = 'html body .st-key-menu_front div[class*="st-key-arco_btn_"]:not([class*="st-key-arco_btn_close"]) button:hover, html body .st-key-menu_front div[class*="st-key-arco_sub_"] button:hover'
+    css += [
+        _BTN + ' { background:linear-gradient(180deg,#f3d98b 0%,#b8892e 100%) !important; border-color:#fff3b0 !important; box-shadow:0 0 14px rgba(243,217,139,.75), inset 0 0 12px rgba(255,243,176,.35) !important; filter:none !important; }',
+        _BTN.replace(":hover", ":hover p") + ' { color:#1a1405 !important; text-shadow:none !important; }',
+    ]
+    for _hk, _hl, _hc, _ho in ARCO_FUNC_ROWS:
+        css.append('html body .st-key-menu_front div[class*="st-key-arco_btn_' + _hk + '"] button:hover::before { background:url("'
+                   + _hover_svg_open + ARCO_ICON_PATHS[_hk] + ARCO_SVG_CLOSE + '") center / contain no-repeat !important; }')
     css = [c.replace("__ARCO_BG__", GLASS_BG_URL) for c in css]
     return "<style>" + "\n".join(css) + "</style>"
 
@@ -11672,6 +11681,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
