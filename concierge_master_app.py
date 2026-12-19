@@ -1393,8 +1393,8 @@ st.markdown(
     .category-card-fill { height:100%; border-radius:3px; background:var(--category-color); }
     .st-key-category_chart_panel { background:transparent !important; border:0 !important; padding:0 !important; }
     .st-key-category_chart_panel [data-testid="stVerticalBlock"] { gap:.22rem !important; }
-    .st-key-category_chart_panel [data-testid="stHorizontalBlock"]:not(:has([data-testid="stHorizontalBlock"])):not(:is(.st-key-bulk_row *)) { display:grid !important; grid-template-columns:repeat(4, minmax(0, 220px)) !important; justify-content:start !important; gap:8px !important; }
-    .st-key-category_chart_panel [data-testid="stHorizontalBlock"]:not(:has([data-testid="stHorizontalBlock"])) > [data-testid="stColumn"] { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }
+    .st-key-category_chart_panel [data-testid="stHorizontalBlock"] { display:grid !important; grid-template-columns:repeat(4, minmax(0, 220px)) !important; justify-content:start !important; gap:8px !important; }
+    .st-key-category_chart_panel [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }
     [data-testid="stLayoutWrapper"]:has(> .st-key-category_chart_panel), [data-testid="stLayoutWrapper"]:has(> [data-testid="stVerticalBlock"] > .st-key-category_chart_panel) { margin-top:-18px !important; }
     .category-chart-title { display:flex; align-items:center; gap:12px; color:#d4af37; font-family:Georgia,'Times New Roman',serif; font-size:20px; font-weight:400; letter-spacing:.3px; margin:0 0 8px 2px; }
     .category-chart-title::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,#d4af37,rgba(212,175,55,0)); }
@@ -2823,7 +2823,7 @@ html body .st-key-btn_occ_summary button { --c:#1e9bff; --ico:'📊'; }
 html body .st-key-btn_tools_pop button { --c:#1e9bff; --ico:'🛠'; }
 html body .st-key-bulk_all button { --c:#3b82f6; --ico:'✔'; }
 html body .st-key-bulk_none button { --c:#3b82f6; --ico:'✖'; }
-html body .st-key-bulk_row [data-testid="stHorizontalBlock"] { display:flex !important; grid-template-columns:none !important; flex-wrap:nowrap !important; gap:8px !important; align-items:center !important; }
+html body .st-key-bulk_row [data-testid="stHorizontalBlock"] { flex-wrap:nowrap !important; gap:8px !important; align-items:center !important; }
 html body .st-key-bulk_row [data-testid="stColumn"] { width:auto !important; flex:0 0 auto !important; min-width:0 !important; }
 html body .st-key-bulk_row button { padding:0 10px 0 54px !important; font-size:9px !important; letter-spacing:.5px !important; }
 html body .st-key-btn_header_arrivals button > div, html body .st-key-btn_header_arrivals button p,
@@ -5065,31 +5065,7 @@ def render_relaxury_card(count: int, max_count: int) -> None:
     )
 
 
-def _render_bulk_panel(filtered: pd.DataFrame, total_inline: str) -> None:
-    """Panel BULK SELECTION. Se muestra junto a las categorias (al lado de BABYMOON / RELAXURY)."""
-    # Panel de seleccion masiva
-    st.markdown('<div class="panel" style="margin-top:9px"><div class="bulk-head"><svg width="26" height="20" viewBox="0 0 26 20"><g fill="#e8c170"><circle cx="7" cy="6" r="3.2"/><circle cx="19" cy="6" r="3.2"/><circle cx="13" cy="7" r="3.8"/><path d="M1 18c0-4 3-6 6-6s6 2 6 6z"/><path d="M13 18c0-4 3-6 6-6s6 2 6 6z"/><path d="M7 18c0-4 3-6 6-6s6 2 6 6z" opacity=".9"/></g></svg><span>BULK SELECTION</span></div>', unsafe_allow_html=True)
-    if not filtered.empty:
-        all_ids_current = filtered["id"].dropna().astype(str).tolist()
-        with st.container(key="bulk_row"):
-            c1, c2 = st.columns(2)
-            if c1.button("SELECT ALL", key="bulk_all"):
-                st.session_state.bulk_selected_ids = all_ids_current
-                st.session_state.pop("selected_reservation", None)
-                st.session_state.pop("selected_reservation_id", None)
-                st.rerun()
-            if c2.button("UNCHECK", key="bulk_none"):
-                st.session_state.bulk_selected_ids = []
-                st.rerun()
-        count_sel = len(st.session_state.get("bulk_selected_ids", []))
-        st.markdown(f'<div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><span style="color:#e8c170;font-size:13px;font-weight:700">{count_sel} of {len(all_ids_current)} selected</span>{total_inline}</div>', unsafe_allow_html=True)
-    else:
-        st.markdown('<div style="color:#8ca4ba;font-size:10px;text-align:center">No reservations to select</div>', unsafe_allow_html=True)
-        st.markdown(f'<div style="display:flex;justify-content:center;margin-top:4px">{total_inline}</div>', unsafe_allow_html=True)
-    st.markdown("</div>", unsafe_allow_html=True)
-    st.markdown("</div>", unsafe_allow_html=True)
-
-def render_category_chart(df: pd.DataFrame, side=None) -> None:
+def render_category_chart(df: pd.DataFrame) -> None:
     # Todas las categorías del grid (8 tarjetas iguales, 2 filas de 4).
     chart_categories = dict(CATEGORY_CHART_COLORS)
 
@@ -5102,18 +5078,10 @@ def render_category_chart(df: pd.DataFrame, side=None) -> None:
         max_count = max(counts.values()) if counts and max(counts.values()) > 0 else 1
 
         items = list(chart_categories.items())
-        # Dos filas de cuatro columnas iguales (cuadricula a la izquierda, panel "side" a la derecha).
-        if side is not None:
-            grid_area, side_area = st.columns([3.2, 1], gap="small")
-        else:
-            grid_area, side_area = st.container(), None
-        with grid_area:
-            row1 = st.columns(4, gap="small")
-            row2 = st.columns(4, gap="small")
+        # Dos filas de cuatro columnas iguales.
+        row1 = st.columns(4, gap="small")
+        row2 = st.columns(4, gap="small")
         slots = list(row1) + list(row2)
-        if side_area is not None:
-            with side_area:
-                side()
 
         style_rules = []
         for (category, color), col in zip(items, slots):
@@ -10555,8 +10523,31 @@ def render_dashboard(df: pd.DataFrame) -> None:
         st.markdown('<div style="color:#e8c170;font:800 12px \'Segoe UI\',sans-serif;letter-spacing:.6px;line-height:1.5;margin:0 0 12px 2px">Checking-Out Rooms</div>', unsafe_allow_html=True)
         st.markdown('<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px">' + "".join(checkout_links) + "</div>", unsafe_allow_html=True)
 
+        # Panel de seleccion masiva
+        st.markdown('<div class="panel" style="margin-top:9px"><div class="bulk-head"><svg width="26" height="20" viewBox="0 0 26 20"><g fill="#e8c170"><circle cx="7" cy="6" r="3.2"/><circle cx="19" cy="6" r="3.2"/><circle cx="13" cy="7" r="3.8"/><path d="M1 18c0-4 3-6 6-6s6 2 6 6z"/><path d="M13 18c0-4 3-6 6-6s6 2 6 6z"/><path d="M7 18c0-4 3-6 6-6s6 2 6 6z" opacity=".9"/></g></svg><span>BULK SELECTION</span></div>', unsafe_allow_html=True)
+        if not filtered.empty:
+            all_ids_current = filtered["id"].dropna().astype(str).tolist()
+            with st.container(key="bulk_row"):
+                c1, c2 = st.columns(2)
+                if c1.button("SELECT ALL", key="bulk_all"):
+                    st.session_state.bulk_selected_ids = all_ids_current
+                    st.session_state.pop("selected_reservation", None)
+                    st.session_state.pop("selected_reservation_id", None)
+                    st.rerun()
+                if c2.button("UNCHECK", key="bulk_none"):
+                    st.session_state.bulk_selected_ids = []
+                    st.rerun()
+            count_sel = len(st.session_state.get("bulk_selected_ids", []))
+            st.markdown(f'<div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><span style="color:#e8c170;font-size:13px;font-weight:700">{count_sel} of {len(all_ids_current)} selected</span>{total_inline}</div>', unsafe_allow_html=True)
+        else:
+            st.markdown('<div style="color:#8ca4ba;font-size:10px;text-align:center">No reservations to select</div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="display:flex;justify-content:center;margin-top:4px">{total_inline}</div>', unsafe_allow_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
+
+
     with right:
-        render_category_chart(filtered, side=lambda: _render_bulk_panel(filtered, total_inline))
+        render_category_chart(filtered)
 
         # Fila horizontal: filtros + menú
         st.markdown("<div style='height:0px'></div>", unsafe_allow_html=True)
@@ -11568,6 +11559,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
