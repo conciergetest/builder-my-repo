@@ -1393,7 +1393,7 @@ st.markdown(
     .category-card-fill { height:100%; border-radius:3px; background:var(--category-color); }
     .st-key-category_chart_panel { background:transparent !important; border:0 !important; padding:0 !important; }
     .st-key-category_chart_panel [data-testid="stVerticalBlock"] { gap:.22rem !important; }
-    .st-key-category_chart_panel [data-testid="stHorizontalBlock"] { justify-content:flex-start !important; gap:8px !important; }
+    .st-key-category_chart_panel [data-testid="stHorizontalBlock"] { display:grid !important; grid-template-columns:repeat(4, minmax(0, 220px)) !important; justify-content:start !important; gap:8px !important; }
     .st-key-category_chart_panel [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }
     [data-testid="stLayoutWrapper"]:has(> .st-key-category_chart_panel), [data-testid="stLayoutWrapper"]:has(> [data-testid="stVerticalBlock"] > .st-key-category_chart_panel) { margin-top:-18px !important; }
     .category-chart-title { display:flex; align-items:center; gap:12px; color:#d4af37; font-family:Georgia,'Times New Roman',serif; font-size:20px; font-weight:400; letter-spacing:.3px; margin:0 0 8px 2px; }
@@ -11559,6 +11559,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
