@@ -8888,7 +8888,7 @@ def directorio_import_dialog() -> None:
         st.rerun()
 
 
-@st.dialog("👥 Huéspedes", width="large")
+@st.dialog("👥 Guests", width="large")
 def guests_dialog() -> None:
     """Popup: lista los nombres de huéspedes que aparecen actualmente en la
     tabla principal (respeta los filtros de fecha/checkout/búsqueda que
@@ -8905,16 +8905,16 @@ def guests_dialog() -> None:
         if "arrival" in filters:
             captions.append("Check-in: " + safe_text(filters["arrival"]))
         if "search" in filters:
-            captions.append("Búsqueda: " + safe_text(filters["search"]))
+            captions.append("Search: " + safe_text(filters["search"]))
         st.markdown(
-            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>Mostrando huéspedes de las reservas "
-            "filtradas — " + " | ".join(captions) + "</div>",
+            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>Showing guests from the filtered reservations "
+            "— " + " | ".join(captions) + "</div>",
             unsafe_allow_html=True,
         )
     else:
         st.markdown(
-            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>Mostrando TODOS los huéspedes "
-            "(no hay filtro de fecha/checkout/búsqueda activo).</div>",
+            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>Showing ALL guests "
+            "(no date, checkout or search filter active).</div>",
             unsafe_allow_html=True,
         )
 
@@ -8942,7 +8942,7 @@ def guests_dialog() -> None:
 
     search = st.text_input(
         "Buscar", key="guests_list_search", label_visibility="collapsed",
-        placeholder="🔍 Buscar por nombre...",
+        placeholder="🔍 Search by name...",
     )
     has_name_search = bool(search and search.strip())
     if has_name_search:
@@ -8952,19 +8952,19 @@ def guests_dialog() -> None:
     if has_name_search:
         reservations_for_names = sum(reservation_count_by_name.get(name, 0) for name in names)
         count_label = (
-            f"Búsqueda: {reservations_for_names} reservaciones · "
-            f"{len(names)} huésped(es) único(s)"
+            f"Search: {reservations_for_names} reservations · "
+            f"{len(names)} unique guest(s)"
         )
     else:
         count_label = (
-            f"{total_reservations} reservaciones · "
-            f"{len(status_by_name)} huésped(es) con nombre único"
+            f"{total_reservations} reservations · "
+            f"{len(status_by_name)} guest(s) with a unique name"
         )
         if repeated_name_reservations:
-            count_label += f" · {repeated_name_reservations} reservaciones adicionales de nombres repetidos"
+            count_label += f" · {repeated_name_reservations} additional reservations with repeated names"
         if unnamed_reservations:
-            count_label += f" · {unnamed_reservations} sin nombre"
-        count_label += " · Cada huésped aparece una sola vez en la lista."
+            count_label += f" · {unnamed_reservations} without name"
+        count_label += " · Each guest appears only once in the list."
     st.markdown(
         f"<div style='color:#00e5ff;font-size:12px;font-weight:800;margin:6px 0 10px;'>{safe_text(count_label)}</div>",
         unsafe_allow_html=True,
@@ -9017,7 +9017,7 @@ def guests_dialog() -> None:
     )
 
     if not names:
-        st.info("No hay huéspedes para mostrar con el filtro actual.")
+        st.info("No guests to show with the current filter.")
     else:
         with st.container(height=430, key="guests_list_container"):
             for idx, name in enumerate(names):
@@ -9038,7 +9038,7 @@ def guests_dialog() -> None:
                         "ℹ️",
                         key=f"guest_info_btn_{idx}",
                         use_container_width=True,
-                        help="Ver información de las reservas de este huésped",
+                        help="View information for this guest's reservations",
                     ):
                         if name in info_abiertos:
                             info_abiertos.discard(name)
@@ -9056,10 +9056,10 @@ def guests_dialog() -> None:
                             unsafe_allow_html=True,
                         )
                     else:
-                        st.caption("Este huésped no tiene información adicional en las reservas.")
+                        st.caption("This guest has no additional information in the reservations.")
 
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
-    if st.button("Cerrar", use_container_width=True, key="close_guests_dialog"):
+    if st.button("Close", use_container_width=True, key="close_guests_dialog"):
         st.session_state["guests_info_open"] = set()
         st.rerun()
 
@@ -11478,6 +11478,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
