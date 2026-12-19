@@ -6440,71 +6440,71 @@ def pdinning_dialog() -> None:
         "text-transform:uppercase;margin-bottom:4px;'>P. DINNING &nbsp;·&nbsp; "
         "WALDORF ASTORIA COSTA RICA · PUNTA CACIQUE</div>"
         "<div style='color:#8ca4ba;font-size:11px;margin-bottom:12px;'>"
-        "Llena el formulario y genera el Word. No se guarda nada en la base de datos.</div>",
+        "Fill in the form and generate the Word file. Nothing is saved to the database.</div>",
         unsafe_allow_html=True,
     )
 
     if not vip_alert_docx_available():
         st.error(
-            "Falta la dependencia `python-docx` para generar el Word. "
-            "Ejecuta `pip install python-docx` y agrégalo a tu requirements."
+            "The `python-docx` dependency is missing to generate the Word file. "
+            "Run `pip install python-docx` and add it to your requirements."
         )
 
     with st.form("pdinning_form"):
         fila1 = st.columns(3)
         familia = fila1[0].text_input(
-            "FAMILIA", value="", key="pdin_familia", placeholder="Ej: Familia Schwartz"
+            "FAMILIA", value="", key="pdin_familia", placeholder="E.g.: Schwartz Family"
         )
-        room = fila1[1].text_input("ROOM", value="", key="pdin_room", placeholder="Ej: 811")
-        fecha = fila1[2].date_input("FECHA", value=ahora_cr().date(), key="pdin_fecha")
+        room = fila1[1].text_input("ROOM", value="", key="pdin_room", placeholder="E.g.: 811")
+        fecha = fila1[2].date_input("DATE", value=ahora_cr().date(), key="pdin_fecha")
 
         fila2 = st.columns(3)
-        pax = fila2[0].text_input("NO. PAX", value="", key="pdin_pax", placeholder="Ej: 4")
-        hora = fila2[1].text_input("HORA", value="", key="pdin_hora", placeholder="Ej: 7:00 PM")
+        pax = fila2[0].text_input("NO. PAX", value="", key="pdin_pax", placeholder="E.g.: 4")
+        hora = fila2[1].text_input("TIME", value="", key="pdin_hora", placeholder="E.g.: 7:00 PM")
         ubicacion = fila2[2].text_input(
-            "UBICACIÓN", value="", key="pdin_ubicacion", placeholder="Ej: Villa 3"
+            "LOCATION", value="", key="pdin_ubicacion", placeholder="E.g.: Villa 3"
         )
 
         fila3 = st.columns(2)
         tipo_menu = fila3[0].text_input(
-            "TIPO DE MENÚ", value="", key="pdin_tipo_menu", placeholder="Ej: Cena privada 4 tiempos"
+            "MENU TYPE", value="", key="pdin_tipo_menu", placeholder="E.g.: Private 4-course dinner"
         )
         alergias = fila3[1].text_input(
-            "ALERGIAS O RESTRICCIONES", value="", key="pdin_alergias", placeholder="Ej: Sin gluten"
+            "ALLERGIES OR RESTRICTIONS", value="", key="pdin_alergias", placeholder="E.g.: Gluten-free"
         )
 
         preferencias = st.text_input(
-            "PREFERENCIAS", value="", key="pdin_preferencias", placeholder="Ej: Mesa en la terraza"
+            "PREFERENCES", value="", key="pdin_preferencias", placeholder="E.g.: Terrace table"
         )
 
         fila4 = st.columns(2)
         setup = fila4[0].text_input(
-            "SET UP SOLICITADO", value="", key="pdin_setup", placeholder="Ej: Mesa redonda para 4"
+            "REQUESTED SET UP", value="", key="pdin_setup", placeholder="E.g.: Round table for 4"
         )
         flores = fila4[1].text_input(
-            "TIPO DE FLORES", value="", key="pdin_flores", placeholder="Ej: Orquídeas blancas"
+            "FLOWER TYPE", value="", key="pdin_flores", placeholder="E.g.: White orchids"
         )
 
         fila5 = st.columns(2)
         ocasion = fila5[0].text_input(
-            "OCASIÓN ESPECIAL", value="", key="pdin_ocasion", placeholder="Ej: Aniversario"
+            "SPECIAL OCCASION", value="", key="pdin_ocasion", placeholder="E.g.: Anniversary"
         )
         bebidas = fila5[1].text_input(
-            "BEBIDAS SOLICITADAS", value="", key="pdin_bebidas", placeholder="Ej: Vino blanco"
+            "REQUESTED BEVERAGES", value="", key="pdin_bebidas", placeholder="E.g.: White wine"
         )
 
         adicionales = st.text_area(
-            "ADICIONALES", value="", height=90, key="pdin_adicionales",
-            placeholder="Cualquier detalle extra que deba quedar por escrito.",
+            "ADDITIONAL NOTES", value="", height=90, key="pdin_adicionales",
+            placeholder="Any extra detail that should be on record.",
         )
 
         generado = st.form_submit_button(
-            "📄 GENERAR DOCUMENTO WORD", type="primary", use_container_width=True
+            "📄 GENERATE WORD DOCUMENT", type="primary", use_container_width=True
         )
 
     if generado:
         if not str(familia).strip():
-            st.error("El campo FAMILIA es obligatorio: es el nombre que va en el formulario.")
+            st.error("The FAMILIA field is required: it is the name that goes on the form.")
         else:
             payload = {
                 "familia": str(familia).strip(),
@@ -6528,17 +6528,17 @@ def pdinning_dialog() -> None:
             except ImportError:
                 st.session_state.pop("pdinning_doc", None)
                 st.error(
-                    "No se pudo generar el Word: falta `python-docx`. "
-                    "Ejecuta `pip install python-docx` en el entorno de la app."
+                    "Could not generate the Word file: `python-docx` is missing. "
+                    "Run `pip install python-docx` in the app environment."
                 )
             except Exception as exc:  # noqa: BLE001 - se muestra al usuario
                 st.session_state.pop("pdinning_doc", None)
-                st.error(f"No se pudo generar el documento: {exc}")
+                st.error(f"Could not generate the document: {exc}")
 
     if st.session_state.get("pdinning_doc"):
-        st.success("Documento listo. Ábrelo o guárdalo con el botón de abajo.")
+        st.success("Document ready. Open or save it with the button below.")
         st.download_button(
-            "⬇️ DESCARGAR WORD",
+            "⬇️ DOWNLOAD WORD",
             data=st.session_state["pdinning_doc"],
             file_name=st.session_state.get("pdinning_doc_name", "P DINNING.docx"),
             mime=(
@@ -6551,11 +6551,11 @@ def pdinning_dialog() -> None:
         )
 
     cerrar_col, limpiar_col = st.columns(2)
-    if cerrar_col.button("Cerrar", use_container_width=True, key="pdinning_close"):
+    if cerrar_col.button("Close", use_container_width=True, key="pdinning_close"):
         st.session_state.pop("pdinning_doc", None)
         _app_rerun()
     if limpiar_col.button(
-        "🧹 Limpiar formulario", use_container_width=True, key="pdinning_reset"
+        "🧹 Clear form", use_container_width=True, key="pdinning_reset"
     ):
         st.session_state.pop("pdinning_doc", None)
         for clave in (
@@ -11545,6 +11545,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
