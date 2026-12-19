@@ -1387,7 +1387,7 @@ st.markdown(
     .total-badge .summary-label { font-size:10px; }
     .total-badge .summary-value { margin-top:0; font-size:18px; }
     .category-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
-    .category-card { min-height:60px; border-radius:12px; padding:11px 12px; box-shadow:0 0 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04); }
+    .category-card { min-height:40px; border-radius:9px; padding:5px 8px; box-shadow:0 0 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04); }
     .category-card-head { display:flex; justify-content:space-between; gap:5px; color:var(--category-color); font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.4px; }
     .category-card-track { height:4px; margin-top:7px; border-radius:3px; background:rgba(0,0,0,.25); overflow:hidden; }
     .category-card-fill { height:100%; border-radius:3px; background:var(--category-color); }
@@ -1396,14 +1396,14 @@ st.markdown(
     [data-testid="stLayoutWrapper"]:has(> .st-key-category_chart_panel), [data-testid="stLayoutWrapper"]:has(> [data-testid="stVerticalBlock"] > .st-key-category_chart_panel) { margin-top:-18px !important; }
     .category-chart-title { display:flex; align-items:center; gap:12px; color:#d4af37; font-family:Georgia,'Times New Roman',serif; font-size:20px; font-weight:400; letter-spacing:.3px; margin:0 0 8px 2px; }
     .category-chart-title::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,#d4af37,rgba(212,175,55,0)); }
-    .cc-row { display:flex; align-items:center; gap:11px; }
-    .cc-icon { flex:0 0 38px; width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; line-height:1; }
-    .cc-main { flex:1; min-width:0; padding-right:34px; }
-    .cc-label { color:#f1f1f1; font-size:11px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .cc-track { height:4px; margin-top:8px; border-radius:3px; background:rgba(255,255,255,.08); overflow:hidden; }
+    .cc-row { display:flex; align-items:center; gap:7px; }
+    .cc-icon { flex:0 0 26px; width:26px; height:26px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:13px; line-height:1; }
+    .cc-main { flex:1; min-width:0; padding-right:14px; }
+    .cc-label { color:#f1f1f1; font-size:10px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cc-track { height:3px; margin-top:4px; border-radius:3px; background:rgba(255,255,255,.08); overflow:hidden; }
     .cc-fill { height:100%; border-radius:3px; }
-    .cc-count { flex:0 0 auto; display:flex; align-items:center; gap:6px; color:#f5f5f5; font-size:24px; font-weight:500; font-family:Georgia,'Times New Roman',serif; line-height:1; padding-right:30px; }
-    .cc-person { width:14px; height:14px; flex:0 0 14px; }
+    .cc-count { flex:0 0 auto; display:flex; align-items:center; gap:6px; color:#f5f5f5; font-size:17px; font-weight:500; font-family:Georgia,'Times New Roman',serif; line-height:1; padding-right:10px; }
+    .cc-person { width:11px; height:11px; flex:0 0 11px; }
     .category-row { display:flex; align-items:center; gap:8px; margin:6px 0; }
     .category-label { color:#b9cad8; font-size:10px; width:92px; text-align:right; white-space:nowrap; }
     .category-track { flex:1; height:13px; background:#111111; border-radius:5px; overflow:hidden; }
@@ -11557,6 +11557,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
