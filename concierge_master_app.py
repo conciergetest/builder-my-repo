@@ -1387,7 +1387,7 @@ st.markdown(
     .total-badge .summary-label { font-size:10px; }
     .total-badge .summary-value { margin-top:0; font-size:18px; }
     .category-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
-    .category-card { width:fit-content; max-width:100%; min-height:40px; border-radius:9px; padding:5px 8px; box-shadow:0 0 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04); }
+    .category-card { width:100%; box-sizing:border-box; min-height:40px; border-radius:9px; padding:5px 8px; box-shadow:0 0 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04); }
     .category-card-head { display:flex; justify-content:space-between; gap:5px; color:var(--category-color); font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.4px; }
     .category-card-track { height:4px; margin-top:7px; border-radius:3px; background:rgba(0,0,0,.25); overflow:hidden; }
     .category-card-fill { height:100%; border-radius:3px; background:var(--category-color); }
@@ -11559,6 +11559,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
