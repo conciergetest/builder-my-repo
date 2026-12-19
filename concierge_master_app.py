@@ -4808,8 +4808,8 @@ def render_occupancy_panel(df: pd.DataFrame) -> None:
                 with c_val:
                     st.markdown(f"<div class='occ-value'>{len(frame)}</div>", unsafe_allow_html=True)
         with st.container(key="occ_back"):
-            st.button("Resumen", key="occ_flip_back_btn", on_click=_toggle_occ_flip, use_container_width=True)
-            st.markdown(back_rows + "<div class='occ-hint'>TOCA EL TÍTULO PARA VOLVER</div>", unsafe_allow_html=True)
+            st.button("Summary", key="occ_flip_back_btn", on_click=_toggle_occ_flip, use_container_width=True)
+            st.markdown(back_rows + "<div class='occ-hint'>TAP THE TITLE TO GO BACK</div>", unsafe_allow_html=True)
 
 
 @st.dialog("📊 Occupancy Report", width="small")
@@ -11476,6 +11476,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
