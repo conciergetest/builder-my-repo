@@ -589,6 +589,77 @@ def _menu_arco_panel() -> None:
         st.button("✕", key="arco_btn_close", on_click=_toggle_menu_arco)
 
 
+GOLD_ICON_COLOR = "#e0b862"
+GOLD_GLOW_ICONS = {
+    "vip": ["M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"],
+    "guests": ["M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5", "M16 5.5a2.5 2.5 0 0 1 0 5", "M17.5 14.7c2.2.5 3.5 2.3 3.5 5.3"],
+    "pending": ["M8 3h8l-1.2 6.2L17.5 12h-11l2.7-2.8z", "M12 12v9"],
+    "tools": ["M14.5 4.5a4.5 4.5 0 0 0-4.6 6.1L3.5 17a2.1 2.1 0 0 0 3 3l6.4-6.4a4.5 4.5 0 0 0 6.1-4.6l-2.6 2.6-2.6-.6-.6-2.6z"],
+    "occ": ["M4 20h16", "M7 16v-5", "M12 16V6", "M17 16v-8"],
+}
+GOLD_TOP_ICONS = {
+    "top_ico_calc": ["M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z", "M7 7h10v4H7z", "M8 15h2M14 15h2M8 18h2M14 18h2"],
+    "top_ico_almanaque": ["M3 5h18v16H3z", "M3 10h18", "M8 3v4M16 3v4", "M8 14h2M14 14h2M8 17h2"],
+    "top_ico_contador": ["M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z", "M12 9v4l3 2", "M9 2h6"],
+    "top_ico_notas": ["M6 3h12a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z", "M9 8h6M9 12h6"],
+    "top_ico_directorio": ["M3 5h18v14H3z", "M9 11a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z", "M5.5 17c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8", "M15 10h4M15 14h4"],
+    "top_ico_box": ["M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"],
+    "top_ico_bonus": ["M9 6h6l2 3c1.5 2 2 4 2 6a6 6 0 0 1-12 0c0-2 .5-4 2-6z", "M9 6l1-3h4l1 3", "M12 11v5", "M10.5 13h2.5a1.2 1.2 0 0 1 0 2.4H10.5"],
+    "top_ico_guest": ["M4 16a8 8 0 0 1 16 0z", "M3 19h18", "M12 8V6", "M10.5 6h3"],
+}
+GOLD_BUTTON_ICONS = {
+    "refresh": ["M20 12a8 8 0 1 1-2.3-5.7", "M20 4v5h-5"],
+    "clear": ["M6 6l12 12M18 6L6 18"],
+    "menu": ["M4 7h16M4 12h16M4 17h16"],
+}
+
+
+def _gold_icon(paths, color=GOLD_ICON_COLOR) -> str:
+    body = "".join("<path d='" + d + "'/>" for d in paths)
+    color = color.replace("#", "%23")
+    return ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' "
+            "stroke='" + color + "' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E"
+            + body.replace("<", "%3C").replace(">", "%3E").replace(" ", "%20").replace("'", "%27")
+            + "%3C/svg%3E")
+
+
+_GOLD_TOOLBAR_CSS = """
+<style>
+html body:not(#_rb) .stApp div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap):not(:has(.chip-day)) a.neon-pill {
+    --c:#d8b35c !important; background:linear-gradient(180deg,#15110a 0%,#0a0805 100%) !important;
+    border:1.5px solid #d8b35c !important; color:#f3d98b !important; border-radius:999px !important;
+    box-shadow:0 0 6px rgba(216,179,92,.30), inset 0 0 10px rgba(216,179,92,.10) !important;
+    text-shadow:0 0 4px rgba(216,179,92,.45) !important;
+}
+html body:not(#_rb) .stApp div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap):not(:has(.chip-day)) a.neon-pill::before {
+    content:'' !important; background:url("__REFRESH__") center/contain no-repeat !important; border:none !important;
+    box-shadow:none !important; width:20px !important; height:20px !important; top:50% !important; left:16px !important;
+    transform:translateY(-50%) !important; border-radius:0 !important; color:transparent !important; text-shadow:none !important;
+}
+html body:not(#_rb) .stApp div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap):not(:has(.chip-day)) a.neon-pill[style*="✖"]::before {
+    background-image:url("__CLEAR__") !important;
+}
+html body:not(#_rb) .stApp div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap):not(:has(.chip-day)) a.neon-pill::after { display:none !important; }
+html body:not(#_rb) .stApp div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap):not(:has(.chip-day)) a.neon-pill:hover {
+    box-shadow:0 0 10px rgba(216,179,92,.55), inset 0 0 12px rgba(216,179,92,.18) !important; filter:brightness(1.12) !important;
+}
+html body:not(#_rb) .stApp div[class*="st-key-main_menu_btn"] button {
+    border:1.5px solid #d8b35c !important; background:linear-gradient(180deg,#15110a 0%,#0a0805 100%) !important;
+    color:#f3d98b !important; border-radius:999px !important; box-shadow:0 0 6px rgba(216,179,92,.30) !important;
+}
+html body:not(#_rb) .stApp .st-key-glow_nav {
+    background:linear-gradient(180deg,#15110a 0%,#0a0805 100%) !important; border:1.5px solid rgba(216,179,92,.70) !important;
+    border-radius:12px !important; box-shadow:0 0 8px rgba(216,179,92,.22), inset 0 0 12px rgba(216,179,92,.08) !important;
+}
+html body:not(#_rb) .stApp [class*="st-key-top_ico_bar"] {
+    background:linear-gradient(180deg,#15110a 0%,#0a0805 100%) !important; border:1.5px solid rgba(216,179,92,.70) !important;
+    border-radius:12px !important; box-shadow:0 0 8px rgba(216,179,92,.22), inset 0 0 12px rgba(216,179,92,.08) !important;
+    padding:4px 8px !important;
+}
+</style>
+"""
+
+
 def _glow_nav_bar() -> None:
     """Barra brillante de 5 iconos, en línea dentro de la fila de filtros."""
     activo = int(st.session_state.get("glow_nav_active", 0))
@@ -616,11 +687,11 @@ def _glow_nav_bar() -> None:
     for idx, (key, clr, path, _lbl) in enumerate(GLOW_NAV_ITEMS):
         sel = ".st-key-glow_nav .st-key-glow_nav_" + key + " button"
         emo = path.replace("'", "")
-        css.append(sel + "::after { content:'" + emo + "'; background-image:none; font-size:22px; line-height:24px;"
-                   " text-align:center; color:#ffffff; width:24px; height:24px; margin:-12px 0 0 -12px; }")
+        css.append(sel + "::after { content:''; background-image:url(\"" + _gold_icon(GOLD_GLOW_ICONS[key]) + "\"); background-size:contain; background-repeat:no-repeat; font-size:0; line-height:0;"
+                   " text-align:center; color:transparent; width:24px; height:24px; margin:-12px 0 0 -12px; }")
         if idx == activo:
-            css.append(sel + "::before { background:" + clr + ";"
-                       " box-shadow:0 0 5px " + clr + ", 0 0 16px " + clr + ", 0 0 28px " + clr + "66; }")
+            css.append(sel + "::before { background:rgba(216,179,92,.22);"
+                       " box-shadow:0 0 5px #d8b35c, 0 0 14px rgba(216,179,92,.55); }")
         else:
             css.append(sel + ":hover::before { background:rgba(255,200,60,.22);"
                        " box-shadow:0 0 6px #ffd54a, 0 0 16px #f5b82e, 0 0 28px #d4a01766; }")
@@ -10650,12 +10721,15 @@ def render_dashboard(df: pd.DataFrame) -> None:
         for _col, _ico, _tip, _key, _flag in _top_icons:
             _png_name = _tip.split(" ")[0] + ".png"
             _png_path = os.path.join(_app_dir, _png_name)
-            if os.path.exists(_png_path):
-                with open(_png_path, "rb") as _fh:
-                    _png_b64 = base64.b64encode(_fh.read()).decode("utf-8")
+            if _key in GOLD_TOP_ICONS or os.path.exists(_png_path):
+                if _key in GOLD_TOP_ICONS:
+                    _png_uri = _gold_icon(GOLD_TOP_ICONS[_key])
+                else:
+                    with open(_png_path, "rb") as _fh:
+                        _png_uri = "data:image/png;base64," + base64.b64encode(_fh.read()).decode("utf-8")
                 _top_ico_css += (
-                    'html body [class*="st-key-' + _key + '"] button[class] { background-image:url("data:image/png;base64,'
-                    + _png_b64 + '") !important; background-size:34px 34px !important; background-repeat:no-repeat !important; background-position:center !important; }'
+                    'html body [class*="st-key-' + _key + '"] button[class] { background-image:url("' + _png_uri
+                    + '") !important; background-size:30px 30px !important; background-repeat:no-repeat !important; background-position:center !important; }'
                     'html body [class*="st-key-' + _key + '"] button[class] p { font-size:0 !important; }'
                 )
                 _ico = " "
@@ -10672,6 +10746,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
                         st.rerun()
         if _top_ico_css:
             st.markdown("<style>" + _top_ico_css + "</style>", unsafe_allow_html=True)
+        st.markdown(_GOLD_TOOLBAR_CSS.replace("__REFRESH__", _gold_icon(GOLD_BUTTON_ICONS["refresh"])).replace("__CLEAR__", _gold_icon(GOLD_BUTTON_ICONS["clear"])).replace("__MENU__", _gold_icon(GOLD_BUTTON_ICONS["menu"])), unsafe_allow_html=True)
         st.markdown(
             """<style>
             div[data-testid="stColumn"]:has(div[data-testid="stHorizontalBlock"] [class*="st-key-top_ico_"]) { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }
@@ -11559,6 +11634,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
