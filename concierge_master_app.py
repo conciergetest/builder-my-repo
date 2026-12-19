@@ -9064,7 +9064,7 @@ def guests_dialog() -> None:
         st.rerun()
 
 
-@st.dialog("📇 Ficha de Huésped", width="large")
+@st.dialog("📇 Guest Card", width="large")
 def guests_detail_dialog() -> None:
     """Popup con los datos extra (teléfono + detalles) de un huésped puntual,
     guardados en la tabla `guests` de Supabase, ligados por nombre a la fila
@@ -9079,41 +9079,41 @@ def guests_detail_dialog() -> None:
     )
 
     telefono = st.text_input(
-        "Teléfono",
+        "Phone",
         value=str(existing.get("telefono", "") or "") if existing else "",
-        placeholder="Ej: 506 8888-8888",
+        placeholder="E.g. 506 8888-8888",
         key="guest_detail_telefono",
     )
     detalles = st.text_area(
-        "Detalles",
+        "Details",
         value=str(existing.get("detalles", "") or "") if existing else "",
-        placeholder="Preferencias, notas, alergias, ocasiones especiales, etc.",
+        placeholder="Preferences, notes, allergies, special occasions, etc.",
         height=180,
         key="guest_detail_detalles",
     )
 
     c1, c2, c3 = st.columns(3)
-    if c1.button("🗑 ELIMINAR", use_container_width=True, disabled=existing is None, key="guest_detail_delete"):
+    if c1.button("🗑 DELETE", use_container_width=True, disabled=existing is None, key="guest_detail_delete"):
         eliminar_guest(existing["id"])
-        st.success("Registro eliminado.")
+        st.success("Record deleted.")
         st.session_state["open_guests"] = True
         st.rerun()
 
-    if c2.button("💾 GUARDAR", use_container_width=True, type="primary", key="guest_detail_save"):
+    if c2.button("💾 SAVE", use_container_width=True, type="primary", key="guest_detail_save"):
         data = {"nombre": name.strip(), "telefono": telefono.strip(), "detalles": detalles.strip()}
         if existing is not None:
             actualizar_guest(existing["id"], data)
         else:
             insertar_guest(data)
-        st.success("Guardado correctamente.")
+        st.success("Saved successfully.")
         st.session_state["open_guests_detail"] = True
         st.rerun()
 
-    if c3.button("CERRAR", use_container_width=True, key="guest_detail_close"):
+    if c3.button("CLOSE", use_container_width=True, key="guest_detail_close"):
         st.rerun()
 
     st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
-    if st.button("« Volver a la lista de huéspedes", use_container_width=True, key="guest_detail_back_to_list"):
+    if st.button("« Back to guest list", use_container_width=True, key="guest_detail_back_to_list"):
         st.session_state["open_guests"] = True
         st.rerun()
 
@@ -11478,6 +11478,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
