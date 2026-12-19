@@ -10296,7 +10296,7 @@ def vip_candidates_dialog() -> None:
         st.rerun()
 
 
-@st.dialog("Categoría", width="large")
+@st.dialog("Category", width="large")
 def category_detail_dialog() -> None:
     """Popup: muestra las reservas de la tabla actualmente filtrada que
     pertenecen a la categoría en la que se hizo click (VIP, BIRTHDAY,
@@ -10335,16 +10335,16 @@ def category_detail_dialog() -> None:
         if "arrival" in filters:
             captions.append("Check-in: " + safe_text(filters["arrival"]))
         if "search" in filters:
-            captions.append("Búsqueda: " + safe_text(filters["search"]))
+            captions.append("Search: " + safe_text(filters["search"]))
         st.markdown(
-            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>Reservas filtradas — "
+            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>Filtered bookings — "
             + " | ".join(captions) + "</div>",
             unsafe_allow_html=True,
         )
     else:
         st.markdown(
-            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>Todas las reservas "
-            "(no hay filtro de fecha/checkout/búsqueda activo).</div>",
+            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>All bookings "
+            "(no date/checkout/search filter active).</div>",
             unsafe_allow_html=True,
         )
 
@@ -10352,11 +10352,11 @@ def category_detail_dialog() -> None:
     rows = filtered[mask] if len(mask) else filtered.iloc[0:0]
 
     if rows.empty:
-        st.info(f"No hay reservas de {category} en la tabla actual.")
+        st.info(f"No bookings for {category} in the current table.")
     else:
         st.markdown(
             f"<div style='color:{color};font-size:12px;font-weight:800;margin:6px 0 10px;'>"
-            f"{len(rows)} reserva(s) de {safe_text(category)}</div>",
+            f"{len(rows)} booking(s) for {safe_text(category)}</div>",
             unsafe_allow_html=True,
         )
         st.markdown(
@@ -10377,7 +10377,7 @@ def category_detail_dialog() -> None:
             unsafe_allow_html=True,
         )
         st.markdown(
-            f"<div class='cat-det-row head' style='--cat-color:{color}'><div>ETA</div><div>NOMBRE</div>"
+            f"<div class='cat-det-row head' style='--cat-color:{color}'><div>ETA</div><div>NAME</div>"
             "<div>ROOM</div><div>CHECK-IN</div><div>CHECK-OUT</div><div>PHONE</div><div>INFORMATION</div></div>",
             unsafe_allow_html=True,
         )
@@ -10397,7 +10397,7 @@ def category_detail_dialog() -> None:
                 )
 
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
-    if st.button("Cerrar", use_container_width=True, key="close_category_detail_dialog"):
+    if st.button("Close", use_container_width=True, key="close_category_detail_dialog"):
         st.rerun()
 
 
@@ -11476,6 +11476,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
