@@ -7867,12 +7867,12 @@ def _reminders_card_body() -> None:
     st.markdown(
         "<div style='color:#8ca4ba;font-size:11px;font-weight:700;letter-spacing:1px;"
         "text-transform:uppercase;text-align:center;margin-bottom:10px;'>"
-        "Avisos y restricciones vigentes · clic en la actividad para editarla</div>",
+        "Active notices and restrictions · click an activity to edit it</div>",
         unsafe_allow_html=True,
     )
 
     if df.empty:
-        st.info("No hay reminders registrados todavia. Usa EDITAR para agregar el primero.")
+        st.info("No reminders registered yet. Use EDIT to add the first one.")
     else:
         st.markdown(
             """
@@ -7951,7 +7951,7 @@ def _reminders_card_body() -> None:
         st.session_state["reminders_flipped"] = False
         st.session_state["open_reminders_edit"] = True
         st.rerun()
-    if right.button("Cerrar", use_container_width=True, key="close_reminders_dialog"):
+    if right.button("Close", use_container_width=True, key="close_reminders_dialog"):
         st.session_state.pop("reminder_inline_edit_id", None)
         st.session_state["reminders_flipped"] = False
         st.rerun()
@@ -7974,7 +7974,7 @@ def _reminder_inline_edit_row(row: dict) -> None:
         key=f"reminder_inline_due_{row_id}", label_visibility="collapsed",
     )
     s1, s2, s3 = st.columns(3)
-    if s1.button("💾 Guardar", key=f"reminder_inline_save_{row_id}", use_container_width=True):
+    if s1.button("💾 Save", key=f"reminder_inline_save_{row_id}", use_container_width=True):
         activity = (activity or "").strip()
         if activity:
             actualizar_reminder(row_id, activity, active_date, due_date)
@@ -7983,19 +7983,19 @@ def _reminder_inline_edit_row(row: dict) -> None:
         st.session_state.pop("reminder_inline_edit_id", None)
         st.session_state["reminders_flipped"] = True
         st.rerun()
-    if s2.button("🗑️ Borrar", key=f"reminder_inline_delete_{row_id}", use_container_width=True):
+    if s2.button("🗑️ Delete", key=f"reminder_inline_delete_{row_id}", use_container_width=True):
         eliminar_reminder(row_id)
         st.session_state.pop("reminder_inline_edit_id", None)
         st.session_state["reminders_flipped"] = True
         st.rerun()
-    if s3.button("Cancelar", key=f"reminder_inline_cancel_{row_id}", use_container_width=True):
+    if s3.button("Cancel", key=f"reminder_inline_cancel_{row_id}", use_container_width=True):
         st.session_state.pop("reminder_inline_edit_id", None)
         st.session_state["reminders_flipped"] = True
         st.rerun()
     st.markdown("<hr style='border-color:#2a2205;margin:8px 0;'>", unsafe_allow_html=True)
 
 
-@st.dialog("✏️ Editar Reminders", width="large")
+@st.dialog("✏️ Edit Reminders", width="large")
 def reminder_edit_dialog() -> None:
     """Formulario con hasta 10 filas para crear/editar/borrar reminders."""
     df = cargar_reminders()
@@ -8004,7 +8004,7 @@ def reminder_edit_dialog() -> None:
     st.markdown(
         "<div style='color:#8ca4ba;font-size:11px;font-weight:700;letter-spacing:1px;"
         "text-transform:uppercase;text-align:center;margin-bottom:10px;'>"
-        "Completa la actividad para guardar la fila · borra el texto para eliminarla</div>",
+        "Fill in the activity to save the row · clear the text to delete it</div>",
         unsafe_allow_html=True,
     )
 
@@ -8013,12 +8013,12 @@ def reminder_edit_dialog() -> None:
         for i in range(REMINDER_SLOTS):
             row = existing[i] if i < len(existing) else {}
             row_id = row.get("id")
-            st.markdown(f"**Fila {i + 1}**")
+            st.markdown(f"**Row {i + 1}**")
             c1, c2, c3 = st.columns([2, 1, 1])
             activity = c1.text_input(
                 "Activity", value=str(row.get("activity", "") or ""),
                 key=f"rem_activity_{i}", label_visibility="collapsed",
-                placeholder="Ej: La Finca restaurant cerrado",
+                placeholder="E.g.: La Finca restaurant closed",
             )
             active_date = c2.date_input(
                 "Active Date", value=_reminder_input_date(row.get("active_date")),
@@ -8030,7 +8030,7 @@ def reminder_edit_dialog() -> None:
             )
             slots.append((row_id, activity, active_date, due_date))
 
-        submitted = st.form_submit_button("💾 Guardar", use_container_width=True)
+        submitted = st.form_submit_button("💾 Save", use_container_width=True)
 
     if submitted:
         for row_id, activity, active_date, due_date in slots:
@@ -8045,7 +8045,7 @@ def reminder_edit_dialog() -> None:
         st.session_state["reminders_flipped"] = True
         st.rerun()
 
-    if st.button("Cerrar sin guardar", use_container_width=True, key="close_reminder_edit_dialog"):
+    if st.button("Close without saving", use_container_width=True, key="close_reminder_edit_dialog"):
         st.session_state["reminders_flipped"] = True
         st.rerun()
 
@@ -10142,18 +10142,18 @@ _VIP_KEYWORDS: list[tuple[int, str, tuple[str, ...]]] = [
     (1, "Centurion", ("CENTURION",)),
     (2, "Diamond Reserve", ("DIAMOND RESERVE",)),
     (3, "Lifetime Diamond", ("LIFETIME DIAMOND",)),
-    (3, "Amigo de dueño", ("OWNER'S FRIEND", "OWNERS FRIEND", "FRIEND OF OWNER", "AMIGO DEL DUEÑO", "AMIGO DE DUENO")),
+    (3, "Owner's friend", ("OWNER'S FRIEND", "OWNERS FRIEND", "FRIEND OF OWNER", "AMIGO DEL DUEÑO", "AMIGO DE DUENO")),
     (3, "Welcome back", ("WELCOME BACK",)),
-    (3, "Influencer / celebridad", ("INFLUENCER", "CELEBRITY", "SOCIAL MEDIA")),
+    (3, "Influencer / celebrity", ("INFLUENCER", "CELEBRITY", "SOCIAL MEDIA")),
     (4, "Diamond", ("DIAMOND",)),
-    (4, "Solicitud de agencia de viajes", ("TRAVEL AGENT", "AGENCIA DE VIAJES", "TRAVEL AGENCY")),
+    (4, "Travel agency request", ("TRAVEL AGENT", "AGENCIA DE VIAJES", "TRAVEL AGENCY")),
     (5, "Gold client", ("GOLD",)),
     (5, "Forbes / Auditor / Amex", ("FORBES", "AUDITOR", "AMERICAN EXPRESS", "AMEX")),
     # Marca manual genérica: si alguien escribió "VIP" a mano en INFORMATION
     # sin que calce con ninguno de los criterios formales de arriba, igual
     # se debe listar como candidato (nivel 5 = el más bajo, ya que no hay
     # forma de saber a cuál nivel formal correspondía cuando se escribió a mano).
-    (5, "Mención manual \"VIP\" en Information", ("VIP",)),
+    (5, "Manual \"VIP\" mention in Information", ("VIP",)),
 ]
 
 # Rangos de tarifa (USD por noche) por nivel: (mínimo inclusive, máximo inclusive o None = sin tope).
@@ -10177,7 +10177,7 @@ def evaluar_vip(info_value: object, rate_value: object) -> tuple[int | None, lis
 
     for level, label, keywords in _VIP_KEYWORDS:
         if any(keyword in text for keyword in keywords):
-            reasons.append(f"{label} (Nivel {level})")
+            reasons.append(f"{label} (Level {level})")
             if best_level is None or level < best_level:
                 best_level = level
 
@@ -10185,7 +10185,7 @@ def evaluar_vip(info_value: object, rate_value: object) -> tuple[int | None, lis
     if rate_number is not None:
         for level, low, high in _VIP_RATE_RANGES:
             if rate_number >= low and (high is None or rate_number <= high):
-                reasons.append(f"Tarifa ${rate_number:,.0f}/noche (Nivel {level})")
+                reasons.append(f"Rate ${rate_number:,.0f}/night (Level {level})")
                 if best_level is None or level < best_level:
                     best_level = level
                 break
@@ -10210,7 +10210,7 @@ def calcular_posibles_vip(df: pd.DataFrame) -> pd.DataFrame:
     return result.sort_values(by=["vip_nivel", "name"], na_position="last")
 
 
-@st.dialog("🌟 Posibles VIP", width="large")
+@st.dialog("🌟 Possible VIPs", width="large")
 def vip_candidates_dialog() -> None:
     """Popup: analiza las reservas actualmente filtradas y sugiere cuáles
     califican como VIP según tarifa y palabras clave en INFORMATION."""
@@ -10224,16 +10224,16 @@ def vip_candidates_dialog() -> None:
         if "arrival" in filters:
             captions.append("Check-in: " + safe_text(filters["arrival"]))
         if "search" in filters:
-            captions.append("Búsqueda: " + safe_text(filters["search"]))
+            captions.append("Search: " + safe_text(filters["search"]))
         st.markdown(
-            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>Analizando reservas filtradas — "
+            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>Analyzing filtered reservations — "
             + " | ".join(captions) + "</div>",
             unsafe_allow_html=True,
         )
     else:
         st.markdown(
-            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>Analizando TODAS las reservas "
-            "(no hay filtro de fecha/checkout/búsqueda activo).</div>",
+            "<div style='color:#8ca4ba;font-size:11px;margin-bottom:8px;'>Analyzing ALL reservations "
+            "(no date, checkout or search filter active).</div>",
             unsafe_allow_html=True,
         )
 
@@ -10241,18 +10241,18 @@ def vip_candidates_dialog() -> None:
 
     st.markdown(
         "<div style='color:#8ca4ba;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;"
-        "margin-bottom:6px;'>Criterios: Owners / Diamond Reserve / Lifetime Diamond / Amigos de dueño / "
-        "Welcome back / Influencers / Gold / Forbes-Auditor-Amex, y tarifa por noche "
+        "margin-bottom:6px;'>Criteria: Owners / Diamond Reserve / Lifetime Diamond / Owner's friends / "
+        "Welcome back / Influencers / Gold / Forbes-Auditor-Amex, and rate per night "
         "(&gt;$3000 → VIP1 · $1800–3000 → VIP2 · $1000–1700 → VIP3 · $700–900 → VIP4)</div>",
         unsafe_allow_html=True,
     )
 
     if candidatos.empty:
-        st.info("Ninguna reserva del filtro actual cumple los criterios de VIP.")
+        st.info("No reservation in the current filter meets the VIP criteria.")
     else:
         st.markdown(
             f"<div style='color:#00e5ff;font-size:12px;font-weight:800;margin:6px 0 10px;'>"
-            f"{len(candidatos)} posible(s) VIP detectado(s)</div>",
+            f"{len(candidatos)} possible VIP(s) detected</div>",
             unsafe_allow_html=True,
         )
         st.markdown(
@@ -10273,8 +10273,8 @@ def vip_candidates_dialog() -> None:
             unsafe_allow_html=True,
         )
         st.markdown(
-            "<div class='vip-cand-row head'><div>NIVEL</div><div>NOMBRE</div><div>ROOM</div>"
-            "<div>CHECK-IN</div><div>RATE</div><div>RAZONES DETECTADAS</div></div>",
+            "<div class='vip-cand-row head'><div>LEVEL</div><div>NAME</div><div>ROOM</div>"
+            "<div>CHECK-IN</div><div>RATE</div><div>DETECTED REASONS</div></div>",
             unsafe_allow_html=True,
         )
         with st.container(height=420):
@@ -10294,7 +10294,7 @@ def vip_candidates_dialog() -> None:
                 )
 
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
-    if st.button("Cerrar", use_container_width=True, key="close_vip_candidates_dialog"):
+    if st.button("Close", use_container_width=True, key="close_vip_candidates_dialog"):
         st.rerun()
 
 
@@ -11478,6 +11478,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
