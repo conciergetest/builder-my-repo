@@ -5401,6 +5401,7 @@ def _edit_reservation_form(reservation: dict, context: str = "page") -> None:
         options=INFORMATION_CATEGORY_OPTIONS,
         index=info_category_index,
         key=info_category_key,
+        format_func=lambda v: "— No category —" if v == INFORMATION_CATEGORY_NONE else v,
         on_change=_apply_information_category,
         args=(info_text_key, info_category_key),
     )
@@ -11477,6 +11478,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
