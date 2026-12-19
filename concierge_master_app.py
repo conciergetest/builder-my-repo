@@ -3475,7 +3475,7 @@ def show_header() -> None:
     )
     with header_center:
         st.markdown(
-            "<div style='display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;white-space:nowrap;margin:0 0 4px 0;font-family:\"Segoe UI\",Arial,sans-serif'>"
+            "<div style='display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:nowrap;white-space:nowrap;margin:0 0 4px 0;font-family:\"Segoe UI\",Arial,sans-serif'>"
             "<span style='color:#00e5ff;font-size:13px;font-weight:800;letter-spacing:1px'>Made by FREDDY DIAZ | CONCIERGE "
             "<span style='color:#d4af37;font-size:15px;font-weight:800;letter-spacing:.5px;margin-left:6px'>v6.0</span></span>"
             "<span style='color:#f1f5f9;font-size:15px;letter-spacing:.3px'>Connection Status</span>"
@@ -10702,7 +10702,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
     _busq_visible = bool(st.session_state.get("busq_open", False)) or bool(str(st.session_state.get("global_search", "") or "").strip())
     st.markdown(
         "<style>"
-        ".st-key-busq_toggle { position:fixed !important; top:378px !important; left:1670px !important; width:auto !important; z-index:31 !important; }"
+        ".st-key-busq_toggle { position:fixed !important; top:321px !important; left:1690px !important; width:auto !important; z-index:31 !important; }"
         ".st-key-busq_toggle button { min-height:0 !important; height:30px !important; width:30px !important; padding:0 !important; font-size:14px !important; background:transparent !important; border:1px solid #00e5ff !important; border-radius:6px !important; box-shadow:0 0 6px rgba(0,229,255,.45) !important; }"
         + ("" if _busq_visible else "div[data-testid='stTextInput']:has(input[placeholder*='teléfono, reserva']) { display:none !important; }")
         + "</style>",
