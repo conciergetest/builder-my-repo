@@ -2060,7 +2060,7 @@ def _shared_counter_reset() -> None:
             adjust_shared_counter(-1)
     except Exception:
         st.session_state["shared_counter_error"] = (
-            "No se pudo reiniciar el contador. Verifica la conexión con Supabase."
+            "Could not reset the counter. Check the Supabase connection."
         )
     else:
         st.session_state.pop("shared_counter_error", None)
@@ -2072,8 +2072,8 @@ def _shared_counter_step(delta: int) -> None:
         adjust_shared_counter(delta)
     except Exception:
         st.session_state["shared_counter_error"] = (
-            "No se pudo actualizar el contador. Verifica que la migración de "
-            "Supabase esté aplicada y que la conexión funcione."
+            "Could not update the counter. Check that the Supabase migration "
+            "is applied and the connection works."
         )
     else:
         st.session_state.pop("shared_counter_error", None)
@@ -5476,19 +5476,19 @@ def render_edit_reservation() -> None:
     _edit_reservation_form(reservation, "page")
 
 
-@st.dialog("🔢 Contador", width="small")
+@st.dialog("🔢 Counter", width="small")
 def shared_counter_dialog() -> None:
     """Contador global con un único valor entero persistido en Supabase."""
-    st.caption("Un número compartido por el equipo · mínimo 0 · máximo 100")
+    st.caption("One number shared by the team · min 0 · max 100")
     try:
         value = load_shared_counter()
     except Exception:
-        st.error("No se pudo cargar el contador compartido.")
+        st.error("Could not load the shared counter.")
         st.caption(
-            "Aplica esta migración en el SQL Editor de Supabase y vuelve a intentarlo:"
+            "Apply this migration in the Supabase SQL Editor and try again:"
         )
         st.code("supabase/migrations/20261020_add_shared_counter.sql")
-        st.button("🔄 REINTENTAR", use_container_width=True, key="retry_shared_counter")
+        st.button("🔄 RETRY", use_container_width=True, key="retry_shared_counter")
         return
 
     error_message = st.session_state.get("shared_counter_error")
@@ -5497,7 +5497,7 @@ def shared_counter_dialog() -> None:
 
     st.markdown(
         "<div style='text-align:center;font-size:0.85rem;opacity:0.75;"
-        "letter-spacing:0.08em;margin-top:4px'>CONTADOR</div>"
+        "letter-spacing:0.08em;margin-top:4px'>COUNTER</div>"
         f"<div style='text-align:center;font-size:3.6rem;font-weight:800;"
         f"line-height:1.1;margin:2px 0 10px;color:#00E5FF;"
         f"text-shadow:0 0 14px rgba(0,229,255,.6)'>{value}</div>",
@@ -5505,7 +5505,7 @@ def shared_counter_dialog() -> None:
     )
     down_col, up_col = st.columns(2)
     down_col.button(
-        "⬇️ Bajar",
+        "⬇️ Down",
         use_container_width=True,
         disabled=value <= 0,
         on_click=_shared_counter_step,
@@ -5513,7 +5513,7 @@ def shared_counter_dialog() -> None:
         key="shared_counter_down",
     )
     up_col.button(
-        "⬆️ Subir",
+        "⬆️ Up",
         use_container_width=True,
         disabled=value >= 100,
         on_click=_shared_counter_step,
@@ -5523,7 +5523,7 @@ def shared_counter_dialog() -> None:
     _, reset_col, _ = st.columns([1, 1, 1])
     reset_col.button(
         "🔄",
-        help="Poner en 0 (para todo el equipo)",
+        help="Reset to 0 (for the whole team)",
         use_container_width=True,
         disabled=value <= 0,
         on_click=_shared_counter_reset,
@@ -11540,6 +11540,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
