@@ -577,6 +577,11 @@ def _menu_arco_css() -> str:
     for _hk, _hl, _hc, _ho in ARCO_FUNC_ROWS:
         css.append('html body .st-key-menu_front div[class*="st-key-arco_btn_' + _hk + '"] button:hover::before { background:url("'
                    + _hover_svg_open + ARCO_ICON_PATHS[_hk] + ARCO_SVG_CLOSE + '") center / contain no-repeat !important; }')
+    _XB = 'html body .st-key-menu_front div[class*="st-key-arco_btn_close"] button:hover'
+    css += [
+        _XB + ' { background:linear-gradient(180deg,#f3d98b 0%,#b8892e 100%) !important; border-color:#fff3b0 !important; box-shadow:0 0 14px rgba(243,217,139,.75), inset 0 0 12px rgba(255,243,176,.35) !important; }',
+        _XB + ' p { color:#1a1405 !important; text-shadow:none !important; }',
+    ]
     css = [c.replace("__ARCO_BG__", GLASS_BG_URL) for c in css]
     return "<style>" + "\n".join(css) + "</style>"
 
@@ -11681,6 +11686,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
