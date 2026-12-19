@@ -11331,7 +11331,7 @@ html, body { margin:0; background:transparent; }
     <div class="tile"><div class="box" id="wa-mm">0</div><div class="lbl">Months</div></div>
     <div class="tile"><div class="box" id="wa-dd">0</div><div class="lbl">Days</div></div>
   </div>
-  <div class="since">Online desde <b>Mar 1, 2026</b><span class="gold">And Counting...</span></div>
+  <div class="since">Online since <b>Mar 1, 2026</b><span class="gold">And Counting...</span></div>
 </div>
 <script>
 (function () {
@@ -11376,7 +11376,7 @@ def wayne_photo_dialog() -> None:
         encoded = base64.b64encode(open(photo_path, "rb").read()).decode("utf-8")
         st.components.v1.html(WAYNE_ACTIVE_HTML.replace("__WAYNE_IMG__", encoded), height=690, scrolling=False)
     else:
-        st.warning("No se encontro la foto. Sube `Wayne Foto.png` a tu repositorio junto a este archivo.")
+        st.warning("Photo not found. Upload `Wayne Foto.png` to your repository next to this file.")
 
 
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -11540,6 +11540,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
