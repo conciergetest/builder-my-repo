@@ -7080,7 +7080,7 @@ button:active{transform:scale(.95)}
 <button onclick="toggleSign()">&#177;</button>
 <button class="equal" onclick="calculate()">=</button>
 </div>
-<div class="hint">Teclado activo &mdash; usa n&uacute;meros, + &minus; &times; &divide;, Enter y Esc</div>
+<div class="hint">Keyboard active &mdash; use numbers, + &minus; &times; &divide;, Enter and Esc</div>
 </div>
 <script>
 let value='';
@@ -7241,7 +7241,7 @@ html body div[data-testid="stDialog"]:has(.st-key-calc_box) > div:first-child:no
 """
 st.markdown(ARRIVALS_BORDER_CSS, unsafe_allow_html=True)
 
-@st.dialog("🧮 Calculadora", width="small")
+@st.dialog("🧮 Calculator", width="small")
 def calculator_dialog() -> None:
     """Calculadora dentro del marco HUD (fondo del popup = marco)."""
     st.markdown(CALC_FRAME_CSS.replace("__FRAME__", _calc_frame_uri()), unsafe_allow_html=True)
@@ -9353,7 +9353,7 @@ def pending_dialog() -> None:
 
 def render_calculator() -> None:
     """Vista legacy de calculadora (redirige al dialog)."""
-    st.subheader("Calculadora")
+    st.subheader("Calculator")
     render_back_link()
     calculator_dialog()
 
@@ -11478,6 +11478,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
