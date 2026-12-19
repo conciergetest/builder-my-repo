@@ -9134,7 +9134,7 @@ def pending_dialog() -> None:
         <div class="pend-dots"><i class="pd-r"></i><i class="pd-y"></i><i class="pd-g"></i></div>
         <style>
         .pend-card {
-            display:flex; align-items:center; gap:14px; margin:0 0 10px 0; padding:12px 18px;
+            display:flex; align-items:center; gap:14px; margin:0 0 22px 0; padding:12px 18px;
             background:linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.01)), #0d1024;
             border:1px solid #232a55; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,.45);
         }
