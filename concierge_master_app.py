@@ -7591,16 +7591,16 @@ def _render_arrivals_calendar(dates: list, active: datetime | None) -> None:
         f"{month_start.strftime('%B %Y')}</div>",
         unsafe_allow_html=True,
     )
-    if nav_prev.button("◀", key="arrivals_cal_prev", use_container_width=True, help="Mes anterior"):
+    if nav_prev.button("◀", key="arrivals_cal_prev", use_container_width=True, help="Previous month"):
         anterior = (month_start - timedelta(days=1)).replace(day=1)
         st.session_state["arrivals_cal_month"] = anterior.strftime("%Y-%m")
         st.session_state.pop("arrivals_cal_msg", None)
         _fragment_rerun()
-    if nav_today.button("●", key="arrivals_cal_go_today", use_container_width=True, help="Mes actual"):
+    if nav_today.button("●", key="arrivals_cal_go_today", use_container_width=True, help="Current month"):
         st.session_state["arrivals_cal_month"] = today_key.strftime("%Y-%m")
         st.session_state.pop("arrivals_cal_msg", None)
         _fragment_rerun()
-    if nav_next.button("▶", key="arrivals_cal_next", use_container_width=True, help="Mes siguiente"):
+    if nav_next.button("▶", key="arrivals_cal_next", use_container_width=True, help="Next month"):
         siguiente = (month_start + timedelta(days=32)).replace(day=1)
         st.session_state["arrivals_cal_month"] = siguiente.strftime("%Y-%m")
         st.session_state.pop("arrivals_cal_msg", None)
@@ -7608,7 +7608,7 @@ def _render_arrivals_calendar(dates: list, active: datetime | None) -> None:
 
     # ── Cuadrícula ──
     for columna, etiqueta in zip(
-        st.columns(7), ("Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb")
+        st.columns(7), ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
     ):
         columna.markdown(
             f"<div class='arrivals-cal-head'>{etiqueta}</div>", unsafe_allow_html=True
@@ -7636,19 +7636,19 @@ def _render_arrivals_calendar(dates: list, active: datetime | None) -> None:
 
                 if es_activo:
                     prefijo = "arrival_cal_sel_"
-                    ayuda = f"{llegadas} llegada(s) · este día ya está filtrado en la tabla"
+                    ayuda = f"{llegadas} arrival(s) · this day is already filtered in the table"
                 elif llegadas:
                     prefijo = "arrival_cal_hit_"
                     ayuda = (
                         f"{llegadas} llegada{'s' if llegadas != 1 else ''}"
-                        " · clic para ver la tabla"
+                        " · click to see the table"
                     )
                 elif es_hoy:
                     prefijo = "arrival_cal_today_"
-                    ayuda = "Hoy · sin coincidencias"
+                    ayuda = "Today · no matches"
                 else:
                     prefijo = "arrival_cal_miss_"
-                    ayuda = "Sin coincidencias"
+                    ayuda = "No matches"
 
                 if st.button(
                     etiqueta_dia,
@@ -7661,11 +7661,11 @@ def _render_arrivals_calendar(dates: list, active: datetime | None) -> None:
                         _apply_arrival_date(dia)
                     else:
                         st.session_state["arrivals_cal_msg"] = (
-                            f"No hay reservas para {dia.strftime('%B %d, %Y')}."
+                            f"No bookings for {dia.strftime('%B %d, %Y')}."
                         )
 
     if not any(clave.startswith(month_start.strftime("%Y-%m")) for clave in counts):
-        st.caption("Este mes no tiene llegadas registradas. Usa ◀ ▶ para moverte a otro mes.")
+        st.caption("No arrivals recorded this month. Use ◀ ▶ to move to another month.")
 
     mensaje = st.session_state.pop("arrivals_cal_msg", "")
     if mensaje:
@@ -7723,8 +7723,8 @@ def _arrivals_card_body() -> None:
     dates = _arrival_dates_summary()
 
     if not dates:
-        st.info("No hay fechas de check-in registradas todavia.")
-        st.button("Cerrar", use_container_width=True, key="close_arrivals_empty",
+        st.info("No check-in dates recorded yet.")
+        st.button("Close", use_container_width=True, key="close_arrivals_empty",
                   on_click=_close_card, args=("arrivals_flipped",))
         return
 
@@ -7734,7 +7734,7 @@ def _arrivals_card_body() -> None:
     st.markdown(
         "<div style='color:#8ca4ba;font-size:11px;font-weight:700;letter-spacing:1px;"
         "text-transform:uppercase;text-align:center;margin-bottom:10px;'>"
-        f"{len(dates)} fechas de llegada · haz clic para ver las reservas de ese dia</div>",
+        f"{len(dates)} arrival dates · click a date to see that day's bookings</div>",
         unsafe_allow_html=True,
     )
 
@@ -7775,7 +7775,7 @@ def _arrivals_card_body() -> None:
         if query:
             dates = [item for item in dates if query in item[1].lower()]
             if not dates:
-                st.warning("Ninguna fecha coincide con la busqueda.")
+                st.warning("No date matches the search.")
 
         st.markdown(
             """
@@ -7816,7 +7816,7 @@ def _arrivals_card_body() -> None:
                 is_active = active_key is not None and day == active_key
                 prefix = "▸ " if is_active else ""
                 if st.button(
-                    f"{prefix}{label}   ·   {count} reserva{'s' if count != 1 else ''}",
+                    f"{prefix}{label}   ·   {count} booking{'s' if count != 1 else ''}",
                     key=f"arrival_date_{day.strftime('%Y%m%d')}",
                     use_container_width=True,
                     type="primary" if is_active else "secondary",
@@ -7832,7 +7832,7 @@ def _arrivals_card_body() -> None:
         st.session_state.pop("arrivals_cal_msg", None)
         st.session_state["arrivals_flipped"] = False
         st.rerun()
-    right.button("Cerrar", use_container_width=True, key="close_arrivals_dialog",
+    right.button("Close", use_container_width=True, key="close_arrivals_dialog",
                  on_click=_close_card, args=("arrivals_flipped",))
 
 
