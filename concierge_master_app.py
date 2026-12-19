@@ -10807,7 +10807,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
         ".st-key-grid_hide_toggle { position:fixed !important; top:322px !important; left:1725px !important; width:auto !important; z-index:30 !important; }"
         "div[data-testid='stTextInput']:has(input[placeholder*='phone, reservation']) { position:fixed !important; top:374px !important; left:1330px !important; width:330px !important; max-width:330px !important; z-index:30 !important; }"
         ".total-badge .summary-label { color:#FFD700 !important; text-shadow:0 0 6px rgba(255,215,0,.65); }"
-        "input[placeholder*='Buscar por nombre'], input[placeholder*='Buscar por nombre']::placeholder { color:#FFD700 !important; opacity:1 !important; text-shadow:0 0 6px rgba(255,215,0,.55); }"
+        "input[placeholder*='Search by name'], input[placeholder*='Search by name']::placeholder { color:#FFD700 !important; opacity:1 !important; text-shadow:0 0 6px rgba(255,215,0,.55); }"
         ".st-key-main_filter_caption, .st-key-main_filter_caption * { color:#FFD700 !important; text-shadow:0 0 6px rgba(255,215,0,.55); }"
         "</style>",
         unsafe_allow_html=True,
@@ -11545,6 +11545,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
