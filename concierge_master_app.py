@@ -742,7 +742,10 @@ OTP_LOGIN_HTML = r"""
 <head>
 <style>
   body { margin:0; background:transparent; }
-  .otp { display:flex; justify-content:center; gap:7px; padding:6px 0; }
+  .otp { position:relative; display:flex; justify-content:center; gap:7px; padding:26px 0 6px; }
+  .otp svg#trail { position:absolute; left:0; top:0; width:100%; height:26px; overflow:visible; pointer-events:none; }
+  .otp svg#trail .tl { stroke:#ffd84a; stroke-width:1.5; stroke-linecap:round; filter:drop-shadow(0 0 3px rgba(255,216,74,.95)); }
+  .otp svg#trail .td { fill:#00e5ff; filter:drop-shadow(0 0 4px #00e5ff) drop-shadow(0 0 2px #ffffff); }
   .otp input { width:40px; height:50px; box-sizing:border-box; text-align:center; font-size:22px; font-weight:700; color:#ffd84a; -webkit-text-fill-color:#ffd84a; text-shadow:0 0 8px rgba(255,216,74,.9); background:#0b0d1a; border:2px solid #2a2f55; border-radius:12px; outline:none; transition:all .3s ease; caret-color:transparent; }
   .otp input:focus { background:#171d3d; border-color:#a5a6ff; box-shadow:0 0 18px #6366f1, 0 0 6px #a5a6ff; transform:scale(1.07); }
   .otp input.filled { border-color:#4f46e5; }
@@ -758,9 +761,29 @@ OTP_LOGIN_HTML = r"""
   <input type="password" maxlength="1" autocomplete="off">
   <input type="password" maxlength="1" autocomplete="off">
   <input type="password" maxlength="1" autocomplete="off">
+  <svg id="trail"></svg>
 </div>
 <script>
   const boxes = Array.from(document.querySelectorAll('.otp input'));
+  const trail = document.getElementById('trail');
+  const NS = 'http://www.w3.org/2000/svg';
+  function renderTrail() {
+    while (trail.firstChild) trail.removeChild(trail.firstChild);
+    const xs = [];
+    boxes.forEach(b => { if (b.value) xs.push(b.offsetLeft + b.offsetWidth / 2); });
+    if (!xs.length) return;
+    if (xs.length > 1) {
+      const ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', xs[0]); ln.setAttribute('x2', xs[xs.length - 1]);
+      ln.setAttribute('y1', 10); ln.setAttribute('y2', 10); ln.setAttribute('class', 'tl');
+      trail.appendChild(ln);
+    }
+    xs.forEach(x => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x); c.setAttribute('cy', 10); c.setAttribute('r', 3.5); c.setAttribute('class', 'td');
+      trail.appendChild(c);
+    });
+  }
   function parentPwd() {
     try { return window.parent.document.querySelector('.st-key-login_pwd input'); } catch (e) { return null; }
   }
@@ -768,6 +791,7 @@ OTP_LOGIN_HTML = r"""
     const v = boxes.map(b => b.value).join('');
     const p = parentPwd();
     boxes.forEach(b => b.classList.toggle('filled', !!b.value));
+    renderTrail();
     if (!p) return;
     const setter = Object.getOwnPropertyDescriptor(window.parent.HTMLInputElement.prototype, 'value').set;
     setter.call(p, v);
@@ -780,6 +804,8 @@ OTP_LOGIN_HTML = r"""
       if (btn) btn.click();
     } catch (e) {}
   }
+  window.addEventListener('resize', renderTrail);
+  renderTrail();
   boxes.forEach((b, i) => {
     b.addEventListener('keydown', e => {
       if (e.key === 'Backspace' && !b.value && i > 0) {
@@ -1033,7 +1059,7 @@ def check_password() -> bool:
         with st.form("login_form_inner", clear_on_submit=False, border=False):
             st.markdown("<style>.st-key-login_pwd { display:none !important; }</style>", unsafe_allow_html=True)
             import streamlit.components.v1 as _otp_components
-            _otp_components.html(OTP_LOGIN_HTML, height=76)
+            _otp_components.html(OTP_LOGIN_HTML, height=86)
             pwd = st.text_input("Password", type="password", key="login_pwd")
             submitted = st.form_submit_button("SIGN IN", use_container_width=True)
         _login_msg_slot = st.empty()
@@ -11852,6 +11878,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
