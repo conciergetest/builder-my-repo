@@ -10708,7 +10708,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
                 unsafe_allow_html=True,
             )
             count_sel = len(st.session_state.get("bulk_selected_ids", []))
-            st.markdown(f'<div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><span style="color:#e8c170;font-size:13px;font-weight:700">{count_sel} of {len(all_ids_current)} selected</span></div>', unsafe_allow_html=True)
+            st.session_state["_bulk_count_html"] = f'<span style="color:#e8c170;font-size:13px;font-weight:700">{count_sel} of {len(all_ids_current)} selected</span>'
         else:
             st.markdown('<div style="color:#8ca4ba;font-size:10px;text-align:center">No reservations to select</div>', unsafe_allow_html=True)
             pass
@@ -10723,9 +10723,17 @@ def render_dashboard(df: pd.DataFrame) -> None:
         st.markdown("<div style='height:0px'></div>", unsafe_allow_html=True)
         st.markdown(NEON_PILL_CSS, unsafe_allow_html=True)
         st.markdown('<style>div[data-testid="stHorizontalBlock"]:has(a.neon-pill) > div[data-testid="stColumn"]:has(a.neon-pill):not(:has(.st-key-category_chart_panel)) { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }</style>', unsafe_allow_html=True)
-        st.markdown('<style>html body div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap):not(:has(.chip-day)) { margin-left:230px !important; }</style>', unsafe_allow_html=True)
+        st.markdown('<style>html body div[data-testid="stHorizontalBlock"]:has(.st-key-bulk_count_wrap) > div[data-testid="stColumn"]:first-child { flex:0 0 220px !important; width:220px !important; min-width:220px !important; }</style>', unsafe_allow_html=True)
         st.markdown('<style>div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap):not(:has(.chip-day)) { justify-content:flex-start !important; gap:8px !important; } div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap):not(:has(.chip-day)) > div[data-testid="stColumn"] { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }</style>', unsafe_allow_html=True)
-        f1, f2, f3, f4, nav_col, ico_host = st.columns([0.8, 0.9, 0.9, 2.2, 5, 2.2])
+        f0, f1, f2, f3, f4, nav_col, ico_host = st.columns([1.0, 0.8, 0.9, 0.9, 2.2, 5, 2.2])
+
+        with f0:
+            with st.container(key="bulk_count_wrap"):
+                st.markdown(
+                    '<div style="height:40px;display:flex;align-items:center;justify-content:center;white-space:nowrap;position:relative;top:-8px">'
+                    + st.session_state.get("_bulk_count_html", "") + "</div>",
+                    unsafe_allow_html=True,
+                )
 
         with f1:
             filter_default = date_from_filter(str(st.query_params.get("fecha_date", "")))
@@ -11732,6 +11740,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
