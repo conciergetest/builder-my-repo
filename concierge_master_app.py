@@ -10944,9 +10944,9 @@ def render_dashboard(df: pd.DataFrame) -> None:
                     with open(_png_path, "rb") as _fh:
                         _png_uri = "data:image/png;base64," + base64.b64encode(_fh.read()).decode("utf-8")
                 _top_ico_css += (
-                    'html body [class*="st-key-' + _key + '"] button[class] { background-image:url("' + _png_uri
+                    'html body [class*="st-key-' + _key + '"] button[class], html body [class*="st-key-' + _key + '"] a[class] { background-image:url("' + _png_uri
                     + '") !important; background-size:30px 30px !important; background-repeat:no-repeat !important; background-position:center !important; }'
-                    'html body [class*="st-key-' + _key + '"] button[class] p { font-size:0 !important; }'
+                    'html body [class*="st-key-' + _key + '"] button[class] p, html body [class*="st-key-' + _key + '"] a[class] p { font-size:0 !important; }'
                 )
                 _ico = " "
             with _col:
@@ -11852,6 +11852,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
