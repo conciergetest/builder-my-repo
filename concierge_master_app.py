@@ -3753,7 +3753,7 @@ html body:not(#_rb) .stApp .st-key-header_arrivals_btn button:hover:not(:disable
     border-color:#f3e3a1 !important; color:#fff7d6 !important;
     box-shadow: 0 0 4px #f3e3a1, 0 0 14px rgba(212,175,55,.4), inset 0 0 10px rgba(212,175,55,.25) !important;
 }
-html body:not(#_rb) .stApp .st-key-header_arrivals_btn button, html body:not(#_rb) .stApp .st-key-header_reminders_btn button, html body:not(#_rb) .stApp .st-key-header_qrcode_btn button { top:-16px !important; }
+html body:not(#_rb) .stApp .st-key-header_arrivals_btn button, html body:not(#_rb) .stApp .st-key-header_reminders_btn button, html body:not(#_rb) .stApp .st-key-header_qrcode_btn button { top:-30px !important; }
 </style>''', unsafe_allow_html=True)
         with st.container(key="header_center_btns"):
             btn_col1, btn_col2, btn_col3 = st.columns(3)
@@ -11879,6 +11879,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
