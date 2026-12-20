@@ -4710,7 +4710,7 @@ def occ_detail_dialog(label: str, frame: pd.DataFrame) -> None:
             cols = st.columns([1.2, 2.5, 1.6, 1.6])
             for c, (col, value) in enumerate(zip(cols, values)):
                 with col:
-                    if st.button(value, key=f"occ_pick_{i}_{c}", use_container_width=True, help="Ver información completa"):
+                    if st.button(value, key=f"occ_pick_{i}_{c}", use_container_width=True, help="View full information"):
                         _occ_pick_guest(g.to_dict(), frame.to_dict("records"), i)
 
 
@@ -5976,16 +5976,16 @@ def _render_checkin_calendar(counts: dict, seleccionada: date, hoy: date) -> Non
                 llegadas = counts.get(dia, 0)
                 if dia == seleccionada:
                     prefijo = "checkin_cal_sel_"
-                    ayuda = f"{llegadas} check-in(s) · día seleccionado"
+                    ayuda = f"{llegadas} check-in(s) · selected day"
                 elif llegadas:
                     prefijo = "checkin_cal_hit_"
-                    ayuda = f"{llegadas} reserva{'s' if llegadas != 1 else ''} · clic para ver"
+                    ayuda = f"{llegadas} booking{'s' if llegadas != 1 else ''} · click to see"
                 elif dia == hoy:
                     prefijo = "checkin_cal_today_"
-                    ayuda = "Hoy · sin reservas"
+                    ayuda = "Today · no bookings"
                 else:
                     prefijo = "checkin_cal_miss_"
-                    ayuda = "Sin reservas"
+                    ayuda = "No bookings"
                 st.button(
                     f"{numero}·{llegadas}" if llegadas else str(numero),
                     key=f"{prefijo}{dia:%Y%m%d}",
@@ -7998,7 +7998,7 @@ def _render_arrivals_calendar(dates: list, active: datetime | None) -> None:
                 elif llegadas:
                     prefijo = "arrival_cal_hit_"
                     ayuda = (
-                        f"{llegadas} llegada{'s' if llegadas != 1 else ''}"
+                        f"{llegadas} arrival{'s' if llegadas != 1 else ''}"
                         " · click to see the table"
                     )
                 elif es_hoy:
@@ -11879,6 +11879,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
