@@ -2867,8 +2867,6 @@ html body:not(#_rb) .stApp .st-key-glow_nav [data-testid='stButton'] button:hove
 }
 /* Fila de iconos top (8): UNA sola imagen FredWayneButton detras de toda la fila */
 html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_nav { position:fixed !important; left:1272px !important; top:258px !important; width:410px !important; max-width:410px !important; margin:0 !important; z-index:30 !important; }
-html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu { position:fixed !important; left:1272px !important; top:200px !important; width:410px !important; max-width:410px !important; margin:0 !important; z-index:31 !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; }
-html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu > div, html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu [data-testid="stElementContainer"] { width:auto !important; max-width:100% !important; display:flex !important; justify-content:center !important; }
 html body:not(#_rb) .stApp .st-key-top_ico_bar {
     background: url("__BG__") center / 100% 100% no-repeat !important;
     position: fixed !important; top: 310px !important; left: 1272px !important; z-index: 30 !important;
@@ -5169,8 +5167,18 @@ def render_relaxury_card(count: int, max_count: int) -> None:
 def _render_menu_and_nav() -> None:
     m_col, n_col = st.columns([0.9, 2.2], vertical_alignment="center")
     with m_col:
-        with st.container(key="hdr_menu"):
-            render_menu()
+        with st.container(key="hdr_menu_row"):
+            mc, tc = st.columns([1.0, 1.6], vertical_alignment="center")
+            with mc:
+                with st.container(key="hdr_menu"):
+                    render_menu()
+            with tc:
+                with st.container(key="hdr_total"):
+                    st.markdown(
+                        '<div style="display:flex;align-items:center;gap:10px;white-space:nowrap">'
+                        + st.session_state.get("_hdr_total_html", "") + "</div>",
+                        unsafe_allow_html=True,
+                    )
     with n_col:
         with st.container(key="hdr_nav"):
             _glow_nav_bar()
@@ -10637,6 +10645,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
         f'<span style="white-space:nowrap;color:#00e5ff;font-size:15px;font-weight:800">{total_display}</span>'
     )
 
+    st.session_state["_hdr_total_html"] = total_inline
     left, right = st.columns([1.35, 5.65], gap="small")
     filtered, filters = apply_filters(df)
 
@@ -10697,10 +10706,10 @@ def render_dashboard(df: pd.DataFrame) -> None:
                 unsafe_allow_html=True,
             )
             count_sel = len(st.session_state.get("bulk_selected_ids", []))
-            st.markdown(f'<div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><span style="color:#e8c170;font-size:13px;font-weight:700">{count_sel} of {len(all_ids_current)} selected</span>{total_inline}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><span style="color:#e8c170;font-size:13px;font-weight:700">{count_sel} of {len(all_ids_current)} selected</span></div>', unsafe_allow_html=True)
         else:
             st.markdown('<div style="color:#8ca4ba;font-size:10px;text-align:center">No reservations to select</div>', unsafe_allow_html=True)
-            st.markdown(f'<div style="display:flex;justify-content:center;margin-top:4px">{total_inline}</div>', unsafe_allow_html=True)
+            pass
         st.markdown("</div>", unsafe_allow_html=True)
         st.markdown("</div>", unsafe_allow_html=True)
 
@@ -11720,6 +11729,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
