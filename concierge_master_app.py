@@ -3716,6 +3716,14 @@ html body:not(#_rb) .stApp .st-key-header_qrcode_btn button:hover {
     box-shadow: 0 0 4px #f3e3a1, 0 0 14px rgba(212,175,55,.4), inset 0 0 10px rgba(212,175,55,.25) !important;
 }
 </style>''', unsafe_allow_html=True)
+        st.markdown('''<style>
+html body:not(#_rb) .stApp .st-key-header_arrivals_btn button:hover:not(:disabled), html body:not(#_rb) .stApp .st-key-header_reminders_btn button:hover:not(:disabled), html body:not(#_rb) .stApp .st-key-header_qrcode_btn button:hover:not(:disabled), html body:not(#_rb) .stApp [class*="st-key-main_menu_btn"] button:hover:not(:disabled) {
+    background: linear-gradient(90deg, #0d0a02 0%, #1f1705 55%, #0d0a02 100%) !important;
+    background-color: #0d0a02 !important; background-image: linear-gradient(90deg, #0d0a02 0%, #1f1705 55%, #0d0a02 100%) !important;
+    border-color:#f3e3a1 !important; color:#fff7d6 !important;
+    box-shadow: 0 0 4px #f3e3a1, 0 0 14px rgba(212,175,55,.4), inset 0 0 10px rgba(212,175,55,.25) !important;
+}
+</style>''', unsafe_allow_html=True)
         with st.container(key="header_center_btns"):
             btn_col1, btn_col2, btn_col3 = st.columns(3)
             with btn_col1:
@@ -11838,6 +11846,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
