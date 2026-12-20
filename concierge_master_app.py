@@ -5162,12 +5162,44 @@ def render_relaxury_card(count: int, max_count: int) -> None:
     )
 
 
-def render_category_chart(df: pd.DataFrame) -> None:
+def _render_menu_and_nav() -> None:
+    m_col, n_col = st.columns([0.9, 2.2], vertical_alignment="center")
+    with m_col:
+        with st.container(key="hdr_menu"):
+            render_menu()
+    with n_col:
+        with st.container(key="hdr_nav"):
+            _glow_nav_bar()
+
+
+_CAT_HEADER_CSS = """<style>
+html body .st-key-cat_header_row div[data-testid="stHorizontalBlock"] { display:flex !important; grid-template-columns:none !important; align-items:center !important; gap:10px !important; width:100% !important; justify-content:flex-start !important; flex-wrap:nowrap !important; }
+html body .st-key-cat_header_row div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }
+html body .st-key-cat_header_row div[data-testid="stHorizontalBlock"]:has(.st-key-hdr_title) > div[data-testid="stColumn"]:first-child { flex:0 0 250px !important; width:250px !important; }
+html body .st-key-cat_header_row div[data-testid="stHorizontalBlock"]:has(.st-key-hdr_title) > div[data-testid="stColumn"]:last-child { flex:1 1 auto !important; }
+html body .st-key-cat_header_row div[data-testid="stHorizontalBlock"]:has(.st-key-hdr_menu) > div[data-testid="stColumn"]:last-child { flex:1 1 auto !important; }
+html body .st-key-cat_header_row div[data-testid="stColumn"]:has(.st-key-hdr_nav):has(.st-key-glow_nav):last-child { flex:1 1 auto !important; width:auto !important; max-width:none !important; min-width:0 !important; }
+html body .st-key-cat_header_row .st-key-glow_nav [data-testid="stHorizontalBlock"] { display:grid !important; grid-template-columns:repeat(5, minmax(0,1fr)) !important; gap:0 !important; width:100% !important; }
+html body .st-key-cat_header_row .st-key-glow_nav [data-testid="stColumn"] { flex:none !important; width:auto !important; min-width:0 !important; }
+</style>"""
+
+
+def render_category_chart(df: pd.DataFrame, header_extra=None) -> None:
     # Todas las categorías del grid (8 tarjetas iguales, 2 filas de 4).
     chart_categories = dict(CATEGORY_CHART_COLORS)
 
     with st.container(key="category_chart_panel"):
-        st.markdown('<div class="category-chart-title">Guest Categories</div>', unsafe_allow_html=True)
+        if header_extra is None:
+            st.markdown('<div class="category-chart-title">Guest Categories</div>', unsafe_allow_html=True)
+        else:
+            st.markdown(_CAT_HEADER_CSS, unsafe_allow_html=True)
+            with st.container(key="cat_header_row"):
+                hd_title, hd_extra = st.columns([1.0, 3.1], vertical_alignment="center")
+                with hd_title:
+                    with st.container(key="hdr_title"):
+                        st.markdown('<div class="category-chart-title">Guest Categories</div>', unsafe_allow_html=True)
+                with hd_extra:
+                    header_extra()
 
         counts: dict[str, int] = {}
         for category in chart_categories:
@@ -10670,7 +10702,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
 
 
     with right:
-        render_category_chart(filtered)
+        render_category_chart(filtered, header_extra=_render_menu_and_nav)
 
         # Fila horizontal: filtros + menú
         st.markdown("<div style='height:0px'></div>", unsafe_allow_html=True)
@@ -10692,8 +10724,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
         with f3:
             st.markdown(f'<a class="neon-pill" href="{url_with(fecha_date="", checkout_filtro="", skip_splash="1")}" target="_self" style="--c:#1e9bff;--ico:&quot;✖&quot;;height:40px;position:relative;top:25px;width:fit-content;margin-left:0;margin-right:0;padding:0 10px 0 54px">CLEAR FILTERS</a>', unsafe_allow_html=True)
 
-        with f4:
-            render_menu()
+        # MENU movido a la linea de Guest Categories
 
         st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
         st.markdown(NEON_PILL_CSS, unsafe_allow_html=True)
@@ -10749,8 +10780,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
                 """,
                 unsafe_allow_html=True,
             )
-        with nav_col:
-            _glow_nav_bar()
+        # Barra de 5 iconos movida a la linea de Guest Categories
         with ico_host:
             with st.container(key="top_ico_bar"):
                 ico_calc_col, ico_cal_col, ico_cnt_col, ico_notas_col, ico_dir_col, ico_box_col, ico_bonus_col, ico_guest_col = st.columns(8, gap="small")
@@ -11686,6 +11716,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
