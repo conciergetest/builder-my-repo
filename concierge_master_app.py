@@ -11115,7 +11115,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
         "input[placeholder*='Search by name'], input[placeholder*='Search by name']::placeholder { color:#FFD700 !important; opacity:1 !important; text-shadow:0 0 6px rgba(255,215,0,.55); }"
         ".st-key-main_filter_caption, .st-key-main_filter_caption * { color:#FFD700 !important; text-shadow:0 0 6px rgba(255,215,0,.55); }"
         "[data-testid='stLayoutWrapper']:has(.st-key-main_filter_caption), [data-testid='stElementContainer']:has(.st-key-main_filter_caption) { position:absolute !important; height:0 !important; min-height:0 !important; margin:0 !important; padding:0 !important; }"
-        ".st-key-main_filter_caption { position:fixed !important; left:640px !important; top:336px !important; width:max-content !important; max-width:420px !important; margin:0 !important; z-index:30 !important; }"
+        ".st-key-main_filter_caption { position:fixed !important; left:610px !important; top:346px !important; width:max-content !important; max-width:420px !important; margin:0 !important; z-index:30 !important; }"
         "</style>",
         unsafe_allow_html=True,
     )
@@ -11852,6 +11852,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
