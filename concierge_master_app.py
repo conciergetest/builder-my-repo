@@ -3618,6 +3618,104 @@ def show_header() -> None:
         )
         if reminders_tiene_contenido():
             st.markdown(_reminders_red_css(), unsafe_allow_html=True)
+        st.markdown('''<style>
+html body:not(#_rb) .stApp .st-key-header_arrivals_btn button {
+    position:relative !important; overflow:visible !important;
+    width:fit-content !important; min-width:210px !important; display:flex !important;
+    height:46px !important; min-height:46px !important; padding:0 22px 0 68px !important;
+    background: linear-gradient(90deg, #0d0a02 0%, #1f1705 55%, #0d0a02 100%) !important;
+    border: 2px solid #d4af37 !important; border-radius: 999px !important;
+    color: #f3e3a1 !important; font-family: 'Orbitron','Segoe UI',sans-serif !important;
+    font-weight: 700 !important; font-size: 13px !important; letter-spacing: 1.6px !important;
+    text-transform: uppercase !important; text-shadow: 0 0 4px rgba(212,175,55,.7) !important;
+    box-shadow: 0 0 3px #d4af37, 0 0 9px rgba(212,175,55,.3), inset 0 0 8px rgba(212,175,55,.18) !important;
+    transition: box-shadow .2s ease !important;
+}
+html body:not(#_rb) .stApp .st-key-header_arrivals_btn button::before {
+    content:"▦" !important; position:absolute !important; left:4px !important; top:50% !important; transform:translateY(-50%) !important;
+    width:36px !important; height:36px !important; box-sizing:border-box !important; border-radius:50% !important;
+    border:2px solid #d4af37 !important; display:flex !important; align-items:center !important; justify-content:center !important;
+    background: radial-gradient(circle, #2a2008 0%, #0d0a02 85%) !important;
+    box-shadow: 0 0 6px #d4af37, inset 0 0 8px rgba(212,175,55,.45) !important;
+    color:#fff7d6 !important; font-size:16px !important; line-height:1 !important; text-shadow:0 0 6px #d4af37 !important;
+}
+html body:not(#_rb) .stApp .st-key-header_arrivals_btn button::after {
+    content:"" !important; position:absolute !important; left:50px !important; top:50% !important; transform:translateY(-50%) !important;
+    width:2px !important; height:28px !important; background:linear-gradient(#f3e3a1,#d4af37) !important; box-shadow:0 0 6px #d4af37 !important;
+}
+html body:not(#_rb) .stApp .st-key-header_arrivals_btn button p {
+    color:inherit !important; font-family:inherit !important; font-weight:inherit !important;
+    letter-spacing:inherit !important; margin:0 !important;
+}
+html body:not(#_rb) .stApp .st-key-header_arrivals_btn button:hover {
+    border-color:#f3e3a1 !important; color:#fff7d6 !important;
+    box-shadow: 0 0 4px #f3e3a1, 0 0 14px rgba(212,175,55,.4), inset 0 0 10px rgba(212,175,55,.25) !important;
+}
+html body:not(#_rb) .stApp .st-key-header_reminders_btn button {
+    position:relative !important; overflow:visible !important;
+    width:fit-content !important; min-width:210px !important; display:flex !important;
+    height:46px !important; min-height:46px !important; padding:0 22px 0 68px !important;
+    background: linear-gradient(90deg, #0d0a02 0%, #1f1705 55%, #0d0a02 100%) !important;
+    border: 2px solid #d4af37 !important; border-radius: 999px !important;
+    color: #f3e3a1 !important; font-family: 'Orbitron','Segoe UI',sans-serif !important;
+    font-weight: 700 !important; font-size: 13px !important; letter-spacing: 1.6px !important;
+    text-transform: uppercase !important; text-shadow: 0 0 4px rgba(212,175,55,.7) !important;
+    box-shadow: 0 0 3px #d4af37, 0 0 9px rgba(212,175,55,.3), inset 0 0 8px rgba(212,175,55,.18) !important;
+    transition: box-shadow .2s ease !important;
+}
+html body:not(#_rb) .stApp .st-key-header_reminders_btn button::before {
+    content:"◉" !important; position:absolute !important; left:4px !important; top:50% !important; transform:translateY(-50%) !important;
+    width:36px !important; height:36px !important; box-sizing:border-box !important; border-radius:50% !important;
+    border:2px solid #d4af37 !important; display:flex !important; align-items:center !important; justify-content:center !important;
+    background: radial-gradient(circle, #2a2008 0%, #0d0a02 85%) !important;
+    box-shadow: 0 0 6px #d4af37, inset 0 0 8px rgba(212,175,55,.45) !important;
+    color:#fff7d6 !important; font-size:16px !important; line-height:1 !important; text-shadow:0 0 6px #d4af37 !important;
+}
+html body:not(#_rb) .stApp .st-key-header_reminders_btn button::after {
+    content:"" !important; position:absolute !important; left:50px !important; top:50% !important; transform:translateY(-50%) !important;
+    width:2px !important; height:28px !important; background:linear-gradient(#f3e3a1,#d4af37) !important; box-shadow:0 0 6px #d4af37 !important;
+}
+html body:not(#_rb) .stApp .st-key-header_reminders_btn button p {
+    color:inherit !important; font-family:inherit !important; font-weight:inherit !important;
+    letter-spacing:inherit !important; margin:0 !important;
+}
+html body:not(#_rb) .stApp .st-key-header_reminders_btn button:hover {
+    border-color:#f3e3a1 !important; color:#fff7d6 !important;
+    box-shadow: 0 0 4px #f3e3a1, 0 0 14px rgba(212,175,55,.4), inset 0 0 10px rgba(212,175,55,.25) !important;
+}
+html body:not(#_rb) .stApp .st-key-header_qrcode_btn button {
+    position:relative !important; overflow:visible !important;
+    width:fit-content !important; min-width:210px !important; display:flex !important;
+    height:46px !important; min-height:46px !important; padding:0 22px 0 68px !important;
+    background: linear-gradient(90deg, #0d0a02 0%, #1f1705 55%, #0d0a02 100%) !important;
+    border: 2px solid #d4af37 !important; border-radius: 999px !important;
+    color: #f3e3a1 !important; font-family: 'Orbitron','Segoe UI',sans-serif !important;
+    font-weight: 700 !important; font-size: 13px !important; letter-spacing: 1.6px !important;
+    text-transform: uppercase !important; text-shadow: 0 0 4px rgba(212,175,55,.7) !important;
+    box-shadow: 0 0 3px #d4af37, 0 0 9px rgba(212,175,55,.3), inset 0 0 8px rgba(212,175,55,.18) !important;
+    transition: box-shadow .2s ease !important;
+}
+html body:not(#_rb) .stApp .st-key-header_qrcode_btn button::before {
+    content:"▣" !important; position:absolute !important; left:4px !important; top:50% !important; transform:translateY(-50%) !important;
+    width:36px !important; height:36px !important; box-sizing:border-box !important; border-radius:50% !important;
+    border:2px solid #d4af37 !important; display:flex !important; align-items:center !important; justify-content:center !important;
+    background: radial-gradient(circle, #2a2008 0%, #0d0a02 85%) !important;
+    box-shadow: 0 0 6px #d4af37, inset 0 0 8px rgba(212,175,55,.45) !important;
+    color:#fff7d6 !important; font-size:16px !important; line-height:1 !important; text-shadow:0 0 6px #d4af37 !important;
+}
+html body:not(#_rb) .stApp .st-key-header_qrcode_btn button::after {
+    content:"" !important; position:absolute !important; left:50px !important; top:50% !important; transform:translateY(-50%) !important;
+    width:2px !important; height:28px !important; background:linear-gradient(#f3e3a1,#d4af37) !important; box-shadow:0 0 6px #d4af37 !important;
+}
+html body:not(#_rb) .stApp .st-key-header_qrcode_btn button p {
+    color:inherit !important; font-family:inherit !important; font-weight:inherit !important;
+    letter-spacing:inherit !important; margin:0 !important;
+}
+html body:not(#_rb) .stApp .st-key-header_qrcode_btn button:hover {
+    border-color:#f3e3a1 !important; color:#fff7d6 !important;
+    box-shadow: 0 0 4px #f3e3a1, 0 0 14px rgba(212,175,55,.4), inset 0 0 10px rgba(212,175,55,.25) !important;
+}
+</style>''', unsafe_allow_html=True)
         with st.container(key="header_center_btns"):
             btn_col1, btn_col2, btn_col3 = st.columns(3)
             with btn_col1:
