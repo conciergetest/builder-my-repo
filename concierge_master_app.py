@@ -2867,7 +2867,8 @@ html body:not(#_rb) .stApp .st-key-glow_nav [data-testid='stButton'] button:hove
 }
 /* Fila de iconos top (8): UNA sola imagen FredWayneButton detras de toda la fila */
 html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_nav { position:fixed !important; left:1272px !important; top:258px !important; width:410px !important; max-width:410px !important; margin:0 !important; z-index:30 !important; }
-html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu { position:fixed !important; left:1272px !important; top:200px !important; width:410px !important; max-width:410px !important; margin:0 !important; z-index:31 !important; }
+html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu { position:fixed !important; left:1272px !important; top:200px !important; width:410px !important; max-width:410px !important; margin:0 !important; z-index:31 !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; }
+html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu > div, html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu [data-testid="stElementContainer"] { width:auto !important; max-width:100% !important; display:flex !important; justify-content:center !important; }
 html body:not(#_rb) .stApp .st-key-top_ico_bar {
     background: url("__BG__") center / 100% 100% no-repeat !important;
     position: fixed !important; top: 310px !important; left: 1272px !important; z-index: 30 !important;
@@ -11719,6 +11720,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
