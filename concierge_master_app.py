@@ -10723,6 +10723,7 @@ def render_dashboard(df: pd.DataFrame) -> None:
         st.markdown("<div style='height:0px'></div>", unsafe_allow_html=True)
         st.markdown(NEON_PILL_CSS, unsafe_allow_html=True)
         st.markdown('<style>div[data-testid="stHorizontalBlock"]:has(a.neon-pill) > div[data-testid="stColumn"]:has(a.neon-pill):not(:has(.st-key-category_chart_panel)) { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }</style>', unsafe_allow_html=True)
+        st.markdown('<style>html body div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap):not(:has(.chip-day)) { margin-left:230px !important; }</style>', unsafe_allow_html=True)
         st.markdown('<style>div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap):not(:has(.chip-day)) { justify-content:flex-start !important; gap:8px !important; } div[data-testid="stHorizontalBlock"]:has(.st-key-checkin_date_wrap):not(:has(.chip-day)) > div[data-testid="stColumn"] { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }</style>', unsafe_allow_html=True)
         f1, f2, f3, f4, nav_col, ico_host = st.columns([0.8, 0.9, 0.9, 2.2, 5, 2.2])
 
@@ -11731,6 +11732,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
