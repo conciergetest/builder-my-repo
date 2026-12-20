@@ -2892,14 +2892,14 @@ html body:not(#_rb) .stApp .st-key-glow_nav [data-testid='stButton'] button:hove
     filter: none !important;
 }
 /* Fila de iconos top (8): UNA sola imagen FredWayneButton detras de toda la fila */
-html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_nav { position:fixed !important; left:1272px !important; top:258px !important; width:410px !important; max-width:410px !important; margin:0 !important; z-index:30 !important; }
+html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_nav { position:fixed !important; left:1272px !important; top:233px !important; width:410px !important; max-width:410px !important; margin:0 !important; z-index:30 !important; }
 html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu_row { position:fixed !important; left:1272px !important; top:168px !important; width:410px !important; max-width:410px !important; margin:0 !important; z-index:31 !important; }
 html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu_row div[data-testid="stHorizontalBlock"] { justify-content:center !important; width:100% !important; }
 /* TOTAL RESERVATIONS: a la izquierda de la barra de 8 iconos (alineado con su centro vertical) */
 html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu_row .st-key-hdr_total { position:fixed !important; left:1262px !important; top:290px !important; transform:translateX(-100%) !important; width:max-content !important; max-width:none !important; margin:0 !important; z-index:31 !important; }
 html body:not(#_rb) .stApp .st-key-top_ico_bar {
     background: url("__BG__") center / 100% 100% no-repeat !important;
-    position: fixed !important; top: 310px !important; left: 1272px !important; z-index: 30 !important;
+    position: fixed !important; top: 285px !important; left: 1272px !important; z-index: 30 !important;
     border: none !important;
     border-radius: 0 !important;
     box-shadow: none !important;
@@ -11879,6 +11879,7 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
 
 
 
