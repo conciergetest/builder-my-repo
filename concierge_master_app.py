@@ -4361,6 +4361,136 @@ def _menu_card_body() -> None:
         st.button("CLOSE", key="menu_hide_btn", on_click=_toggle_menu_flip, use_container_width=True)
 
 
+def _es_movil() -> bool:
+    """True solo si el navegador es de celular (User-Agent). Escritorio no cambia."""
+    import re as _mre
+    try:
+        hd = {str(k).lower(): str(v) for k, v in dict(st.context.headers).items()}
+    except Exception:
+        return False
+    return bool(_mre.search(r"Mobi|Android|iPhone|iPod", hd.get("user-agent", "")))
+
+
+_MOB_NAV_LABELS = {"vip": "VIP", "guests": "GUESTS", "pending": "PENDING", "tools": "TOOLS", "occ": "OCC"}
+
+_MOB_ICON_BAR = [
+    ("🧮", "Calculator", "open_calculator"),
+    ("📆", "Calendar", "open_calendar"),
+    ("⏱", "Counter", "open_shared_counter"),
+    ("📝", "Notes", "open_notas"),
+    ("📇", "Directory", "open_directorio"),
+    ("📁", "Box", None),
+    ("💰", "Bonus", "action_bonus"),
+    ("🔔", "Reminders", "reminders_flipped"),
+]
+
+MOB_MENU_CSS = """
+<style>
+html body:not(#_rb) .stApp .st-key-mob_menu_panel.st-key-mob_menu_panel { position:fixed !important; inset:0 !important; z-index:100000 !important; background:#05080f !important;
+    overflow-y:auto !important; padding:56px 12px 40px 12px !important; box-sizing:border-box !important; width:100vw !important; height:100vh !important; }
+html body:not(#_rb) .stApp .st-key-mob_menu_panel.st-key-mob_menu_panel [data-testid="stVerticalBlock"] { gap:.5rem !important; display:flex !important; flex-direction:column !important; }
+html body:not(#_rb) .stApp .st-key-mob_menu_panel.st-key-mob_menu_panel [data-testid="stElementContainer"] { height:auto !important; min-height:0 !important; margin:0 !important; width:100% !important; }
+html body:not(#_rb) .stApp .st-key-mob_menu_panel.st-key-mob_menu_panel [data-testid="stHorizontalBlock"] { display:flex !important; flex-direction:row !important; gap:6px !important; flex-wrap:nowrap !important; width:100% !important; align-items:stretch !important; }
+html body:not(#_rb) .stApp .st-key-mob_menu_panel.st-key-mob_menu_panel [data-testid="stColumn"] { min-width:0 !important; width:auto !important; max-width:none !important; flex:1 1 0 !important; }
+html body:not(#_rb) .stApp .st-key-mob_menu_panel.st-key-mob_menu_panel [data-testid="stColumn"] > div { width:100% !important; }
+html body:not(#_rb) .stApp .st-key-mob_menu_panel.st-key-mob_menu_panel [data-testid="stColumn"] button, html body:not(#_rb) .stApp .st-key-mob_menu_panel.st-key-mob_menu_panel [data-testid="stColumn"] a { width:100% !important; }
+html body:not(#_rb) .stApp .st-key-mob_menu_panel.st-key-mob_menu_panel { --mob-x: 0; }
+html body:not(#_rb) .stApp .st-key-mob_menu_panel.st-key-mob_menu_panel button { font-family:'Orbitron','Segoe UI',sans-serif !important; font-weight:700 !important;
+    font-size:10px !important; letter-spacing:1px !important; color:#eafaff !important; background:#0b1220 !important;
+    border:1px solid #00e5ff99 !important; border-radius:10px !important; min-height:40px !important; padding:4px 2px !important; }
+html body:not(#_rb) .stApp .st-key-mob_icons button { font-size:20px !important; min-height:44px !important; border:1px solid #d4af3799 !important; color:#f3e3a1 !important; }
+html body:not(#_rb) .stApp .st-key-mob_icons button p { font-size:20px !important; margin:0 !important; }
+html body:not(#_rb) .stApp .st-key-mob_icons a { background:#0b1220 !important; color:#f3e3a1 !important; font-size:20px !important; min-height:44px !important; border:1px solid #d4af3799 !important; border-radius:10px !important; }
+html body:not(#_rb) .stApp .st-key-mob_close button { border-color:#d4af37 !important; color:#f3e3a1 !important; }
+html body:not(#_rb) .stApp .st-key-mob_menu_panel [data-testid="stMarkdownContainer"] { height:auto !important; min-height:22px !important; overflow:visible !important; }
+
+html body:not(#_rb) .stApp .st-key-mob_menu_panel [data-testid="stElementContainer"]:has(.mob-mn-title), html body:not(#_rb) .stApp .st-key-mob_menu_panel [data-testid="stElementContainer"]:has(.mob-mn-sec) { overflow:visible !important; height:auto !important; min-height:26px !important; }
+
+.mob-mn-title { line-height:1.4; padding:4px 0; font-family:'Orbitron','Segoe UI',sans-serif; color:#f3e3a1; text-align:center; font-size:16px; letter-spacing:2px; font-weight:700; }
+.mob-mn-sec { line-height:1.4; padding:4px 0 2px 0; font-family:'Orbitron','Segoe UI',sans-serif; color:#00e5ff; font-size:11px; letter-spacing:2px; margin:6px 0 0 0; }
+.mob-mn-res { color:#eafaff; font-size:13px; border-bottom:1px solid #1e2a3a; padding:6px 0; }
+.mob-logout { display:block; text-align:center; border:1px solid #ff3b4a; color:#ff7a85 !important; border-radius:10px;
+    padding:12px; text-decoration:none !important; font-family:'Orbitron','Segoe UI',sans-serif; font-weight:700; letter-spacing:2px; }
+</style>
+"""
+
+
+def _mob_toggle() -> None:
+    st.session_state["mob_menu_open"] = not st.session_state.get("mob_menu_open", False)
+
+
+def _mob_close() -> None:
+    st.session_state["mob_menu_open"] = False
+
+
+def _mob_nav(i: int) -> None:
+    st.session_state["mob_menu_open"] = False
+    _glow_nav_select(i)
+
+
+def _mob_flag(flag: str) -> None:
+    st.session_state["mob_menu_open"] = False
+    if flag == "reminders_flipped":
+        _toggle_card_flip(flag)
+    else:
+        st.session_state[flag] = True
+
+
+def _mob_search_rows(q: str) -> list:
+    df = st.session_state.get("mob_df")
+    q = (q or "").strip().lower()
+    if not q or df is None or not hasattr(df, "columns"):
+        return []
+    cols = [c for c in ("name", "room", "email") if c in df.columns]
+    if not cols:
+        return []
+    mask = df[cols].fillna("").astype(str).apply(lambda s: s.str.lower().str.contains(q, regex=False)).any(axis=1)
+    return df[mask].head(8).to_dict("records")
+
+
+def _mob_menu_panel() -> None:
+    import html as _h
+    st.markdown(MOB_MENU_CSS, unsafe_allow_html=True)
+    with st.container(key="mob_menu_panel"):
+        st.markdown("<div class='mob-mn-title'>CONCIERGE MASTER</div>", unsafe_allow_html=True)
+        with st.container(key="mob_close"):
+            st.button("✕  CLOSE", key="mob_menu_close", on_click=_mob_close, use_container_width=True)
+
+        st.markdown("<div class='mob-mn-sec'>MENU</div>", unsafe_allow_html=True)
+        with st.container(key="mob_nav"):
+            nav_cols = st.columns(len(GLOW_NAV_ITEMS))
+            for i, (key, _c, _i, _l) in enumerate(GLOW_NAV_ITEMS):
+                nav_cols[i].button(_MOB_NAV_LABELS.get(key, key.upper()), key="mob_nav_" + key,
+                                   on_click=_mob_nav, args=(i,), use_container_width=True)
+
+        st.markdown("<div class='mob-mn-sec'>TOOLS</div>", unsafe_allow_html=True)
+        with st.container(key="mob_icons"):
+            ico_cols = st.columns(len(_MOB_ICON_BAR))
+            for i, (ico, label, flag) in enumerate(_MOB_ICON_BAR):
+                if flag is None:
+                    ico_cols[i].link_button(ico, BOX_FOLDER_URL, help=label, use_container_width=True)
+                elif flag == "action_bonus":
+                    ico_cols[i].button(ico, help=label, key="mob_ico_" + str(i), on_click=_mob_close,
+                                       use_container_width=True)
+                else:
+                    ico_cols[i].button(ico, help=label, key="mob_ico_" + str(i), on_click=_mob_flag,
+                                       args=(flag,), use_container_width=True)
+
+        st.markdown("<div class='mob-mn-sec'>QUICK SEARCH</div>", unsafe_allow_html=True)
+        q = st.text_input("Quick search", key="mob_quick_q", placeholder="Guest name, room or email",
+                          label_visibility="collapsed")
+        for r in _mob_search_rows(q):
+            parts = [str(r.get("name", "") or "")]
+            if str(r.get("room", "") or "").strip():
+                parts.append("Room " + str(r.get("room")))
+            st.markdown("<div class='mob-mn-res'>" + _h.escape(" · ".join(p for p in parts if p)) + "</div>",
+                        unsafe_allow_html=True)
+        if q.strip() and not _mob_search_rows(q):
+            st.markdown("<div class='mob-mn-res'>No results</div>", unsafe_allow_html=True)
+
+        st.markdown("<a class='mob-logout' href='./' target='_self'>LOGOUT</a>", unsafe_allow_html=True)
+
+
 def render_menu() -> None:
     """Botón ☰ MENÚ: pill dorado ajustado al texto (mismo formato que LOGOUT). Abre el menú centrado."""
     st.markdown(
@@ -4408,6 +4538,13 @@ def render_menu() -> None:
         """,
         unsafe_allow_html=True,
     )
+
+    if _es_movil():
+        with st.container(key="menu_front"):
+            st.button("MENU »", key="main_menu_btn", on_click=_mob_toggle)
+        if st.session_state.get("mob_menu_open", False):
+            _mob_menu_panel()
+        return
 
     flipped = bool(st.session_state.get("menu_flipped", False))
     rot_front = "-180" if flipped else "0"
@@ -11918,4 +12055,6 @@ elif action == "carta":
 elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
+    st.session_state["mob_df"] = reservations
     render_dashboard(reservations)
+
