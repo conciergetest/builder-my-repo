@@ -1,9 +1,6 @@
 """Concierge Master — Streamlit + Supabase.
 
 Instalación:
- """Concierge Master — Streamlit + Supabase.
-
-Instalación:
     pip install -r requirements_streamlit.txt
 Ejecución:
     streamlit run concierge_master_app.py
@@ -12076,6 +12073,7 @@ elif action == "cancelar":
 else:
     st.session_state["mob_df"] = reservations
     render_dashboard(reservations)
+
 
 
 
