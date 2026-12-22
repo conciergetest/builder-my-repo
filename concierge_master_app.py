@@ -1,6 +1,9 @@
 """Concierge Master — Streamlit + Supabase.
 
 Instalación:
+ """Concierge Master — Streamlit + Supabase.
+
+Instalación:
     pip install -r requirements_streamlit.txt
 Ejecución:
     streamlit run concierge_master_app.py
@@ -2921,6 +2924,20 @@ html body:not(#_rb) .stApp [class*="st-key-top_ico_box"] a::before {
 html body:not(#_rb) .stApp [class*="st-key-top_ico_"] button:hover,
 html body:not(#_rb) .stApp [class*="st-key-top_ico_box"] a:hover {
     filter: drop-shadow(0 0 6px #1e9bff) brightness(1.2) !important;
+}
+/* Escritorio: UNA sola caja para las dos filas de iconos (estrellas + herramientas) */
+@media (min-width:769px){
+html body:not(#_rb) .stApp .st-key-glow_nav.st-key-glow_nav,
+html body:not(#_rb) .stApp .st-key-hdr_nav .st-key-glow_nav.st-key-glow_nav,
+html body:not(#_rb) .stApp .st-key-top_ico_bar.st-key-top_ico_bar {
+    background:none !important; background-image:none !important; border:none !important; box-shadow:none !important;
+}
+html body:not(#_rb) .stApp .st-key-hdr_nav::before {
+    content:""; position:absolute; left:0; top:3px; width:100%; height:101px; box-sizing:border-box;
+    border:1px solid #d4af3799; border-radius:12px; background:rgba(8,7,2,.92);
+    box-shadow:0 0 8px rgba(212,175,55,.25), inset 0 0 8px rgba(212,175,55,.12);
+    pointer-events:none; z-index:-1;
+}
 }
 </style>
 """
@@ -12059,5 +12076,6 @@ elif action == "cancelar":
 else:
     st.session_state["mob_df"] = reservations
     render_dashboard(reservations)
+
 
 
