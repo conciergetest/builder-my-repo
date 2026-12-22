@@ -10885,6 +10885,12 @@ def render_dashboard(df: pd.DataFrame) -> None:
         with f3:
             st.markdown(f'<a class="neon-pill" href="{url_with(fecha_date="", checkout_filtro="", skip_splash="1")}" target="_self" style="--c:#1e9bff;--ico:&quot;✖&quot;;height:40px;position:relative;top:25px;width:fit-content;margin-left:0;margin-right:0;padding:0 10px 0 54px">CLEAR FILTERS</a>', unsafe_allow_html=True)
 
+        # Toggle "Hide List" movido aqui, despues de APPLY/CLEAR (mismo key y estado).
+        # En escritorio sigue fijo por px; en movil queda en flujo debajo de la fila de fecha.
+        if st.session_state.get("show_grid_list", True):
+            st.toggle("Hide List", key="grid_hide_toggle", value=True,
+                      on_change=lambda: st.session_state.__setitem__("show_grid_list", False))
+
         # MENU movido a la linea de Guest Categories
 
         st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
@@ -11172,12 +11178,9 @@ def render_dashboard(df: pd.DataFrame) -> None:
             on_change=st.rerun,
         )
     with _c_brand:
+        st.markdown("<style>[class*=\"st-key-grid_hide_toggle\"] label:has(input:checked) > div:first-of-type { background-color:#00e5ff !important; }</style>", unsafe_allow_html=True)
         # Toggle de la cortina de la lista: apagado = la tabla no se dibuja
         # (los datos de huéspedes no llegan al navegador hasta activarlo).
-        if st.session_state.get("show_grid_list", True):
-            st.toggle("Hide List", key="grid_hide_toggle", value=True,
-                      on_change=lambda: st.session_state.__setitem__("show_grid_list", False))
-            st.markdown("<style>[class*=\"st-key-grid_hide_toggle\"] label:has(input:checked) > div:first-of-type { background-color:#00e5ff !important; }</style>", unsafe_allow_html=True)
         st.markdown(
             "<style>"
             ".fw-brand { display:none; font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:40px; letter-spacing:4px; line-height:1.1;"
@@ -11205,6 +11208,43 @@ def render_dashboard(df: pd.DataFrame) -> None:
         with st.container(key="main_filter_caption"):
             st.caption(" | ".join(captions))
 
+    # --- Version movil (solo pantallas <= 768 px): apila los controles en una columna ---
+    st.markdown(
+        """
+        <style>
+        @media (max-width:768px){
+          html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_nav,
+          html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu_row,
+          html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu_row .st-key-hdr_total,
+          html body:not(#_rb) .stApp .st-key-top_ico_bar,
+          html body:not(#_rb) .stApp .st-key-busq_toggle,
+          html body:not(#_rb) .stApp div[data-testid='stHorizontalBlock']:has(> div:nth-child(4)):not(:has(> div:nth-child(5))) { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; gap:6px !important; }
+          html body:not(#_rb) .stApp div[data-testid='stHorizontalBlock']:has(> div:nth-child(4)):not(:has(> div:nth-child(5))) > div[data-testid='stColumn'] { width:auto !important; min-width:0 !important; max-width:100% !important; }
+          html body:not(#_rb) .stApp .st-key-grid_hide_toggle,
+          html body:not(#_rb) .stApp .st-key-main_filter_caption,
+          html body:not(#_rb) .stApp .st-key-total_badge_wrap,
+          html body:not(#_rb) .stApp div[data-testid='stTextInput']:has(input[placeholder*='phone, reservation']) {
+            position:relative !important; top:auto !important; left:auto !important; right:auto !important;
+            transform:none !important; width:100% !important; max-width:100% !important; min-width:0 !important;
+            margin:8px 0 !important; z-index:auto !important; height:auto !important;
+          }
+          html body:not(#_rb) .stApp .st-key-grid_hide_toggle { margin-top:44px !important; }
+          html body:not(#_rb) .stApp .st-key-hdr_menu_row .st-key-hdr_total { margin-left:auto !important; width:auto !important; }
+          html body:not(#_rb) .stApp .st-key-glow_nav div[data-testid='stHorizontalBlock'] { flex-wrap:wrap !important; gap:6px !important; }
+          html body:not(#_rb) .stApp .st-key-cat_header_row div[data-testid='stHorizontalBlock'] { flex-direction:column !important; flex-wrap:nowrap !important; align-items:stretch !important; }
+          html body:not(#_rb) .stApp .st-key-cat_header_row div[data-testid='stColumn'] { width:100% !important; max-width:100% !important; min-width:0 !important; flex:1 1 auto !important; }
+          html body:not(#_rb) .stApp .st-key-hdr_nav, html body:not(#_rb) .stApp .st-key-hdr_nav div[data-testid='stVerticalBlock'] { width:100% !important; }
+          html body:not(#_rb) .stApp .st-key-busq_toggle * { max-width:100% !important; }
+          html body:not(#_rb) .stApp .st-key-top_ico_bar { position:relative !important; z-index:20 !important; margin-top:8px !important; transform:none !important; }
+          html body:not(#_rb) .stApp .st-key-concierge_reservations_grid_0, html body:not(#_rb) .stApp [data-testid='stElementContainer']:has(.st-key-concierge_reservations_grid_0) { position:relative !important; top:auto !important; left:auto !important; height:auto !important; min-height:0 !important; }
+          html body:not(#_rb) .stApp div[data-testid='stDateInput'], html body:not(#_rb) .stApp [data-testid='stElementContainer']:has(div[data-testid='stDateInput']) { position:relative !important; left:auto !important; top:auto !important; transform:none !important; width:100% !important; }
+          html body:not(#_rb) .stApp div[class*='st-key-concierge_reservations_grid'] { margin-top:150px !important; }
+          html body:not(#_rb) .stApp [data-testid='stLayoutWrapper']:has(.st-key-top_ico_bar), html body:not(#_rb) .stApp [data-testid='stElementContainer']:has(.st-key-top_ico_bar) { height:auto !important; min-height:0 !important; position:relative !important; top:auto !important; transform:none !important; }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     st.markdown("<div style='height:5px'></div>", unsafe_allow_html=True)
 
     # --- Seleccion masiva ---
@@ -11879,3 +11919,4 @@ elif action == "cancelar":
     _redirect_to_dialog("open_borrar")
 else:
     render_dashboard(reservations)
+
