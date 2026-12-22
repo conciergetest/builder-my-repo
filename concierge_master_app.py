@@ -11401,7 +11401,9 @@ def render_dashboard(df: pd.DataFrame) -> None:
         st.markdown(
             """
             <style>
-            .st-key-selection_actions { max-width:none; }
+            .st-key-selection_actions { max-width:none; position:relative !important; z-index:500 !important; }
+            [data-testid="stElementContainer"]:has(.st-key-selection_actions) { position:relative !important; z-index:500 !important; }
+            [data-testid="stVerticalBlock"]:has(.st-key-selection_actions) div[class*="st-key-concierge_reservations_grid"] { margin-top:4px !important; }
             div[data-testid="stHorizontalBlock"]:has(.st-key-btn_sel_editar) { justify-content:flex-start !important; gap:12px !important; }
             div[data-testid="stHorizontalBlock"]:has(.st-key-btn_sel_editar) > div[data-testid="stColumn"] { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }
             .st-key-selection_actions [data-testid="stButton"] { display:flex !important; justify-content:flex-start !important; width:100% !important; }
@@ -12057,4 +12059,5 @@ elif action == "cancelar":
 else:
     st.session_state["mob_df"] = reservations
     render_dashboard(reservations)
+
 
