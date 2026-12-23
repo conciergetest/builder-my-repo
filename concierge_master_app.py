@@ -4697,6 +4697,7 @@ def _fx_button() -> None:
         'div[class*="st-key-fx_fab"] [data-testid="stButton"] { width:auto !important; }'
         'div[class*="st-key-fx_fab"] button { width:54px !important; height:54px !important; min-height:54px !important; border-radius:50% !important; padding:0 !important; font-size:24px !important; '
         'background:radial-gradient(circle, #2a2000 0%, #0b0b0b 75%) !important; border:2px solid #ffd54a !important; box-shadow:0 0 14px rgba(255,213,74,.55) !important; }'
+        '@media (max-width:768px){ div[class*="st-key-fx_fab"] { right:8px !important; bottom:10px !important; } div[class*="st-key-fx_fab"] button { width:44px !important; height:44px !important; min-height:44px !important; font-size:18px !important; } }'
         "</style>",
         unsafe_allow_html=True,
     )
@@ -11385,8 +11386,9 @@ def render_dashboard(df: pd.DataFrame) -> None:
           html body:not(#_rb) .stApp .st-key-cat_header_row div[data-testid='stHorizontalBlock'] { flex-direction:column !important; flex-wrap:nowrap !important; align-items:stretch !important; }
           html body:not(#_rb) .stApp .st-key-cat_header_row div[data-testid='stColumn'] { width:100% !important; max-width:100% !important; min-width:0 !important; flex:1 1 auto !important; }
           html body:not(#_rb) .stApp .st-key-hdr_nav, html body:not(#_rb) .stApp .st-key-hdr_nav div[data-testid='stVerticalBlock'] { width:100% !important; }
+          html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_nav, html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu_row, html body:not(#_rb) .stApp .st-key-cat_header_row .st-key-hdr_menu_row .st-key-hdr_total { position:relative !important; left:auto !important; top:auto !important; right:auto !important; transform:none !important; margin:0 0 8px 0 !important; max-width:100% !important; }
           html body:not(#_rb) .stApp .st-key-busq_toggle * { max-width:100% !important; }
-          html body:not(#_rb) .stApp .st-key-top_ico_bar { position:relative !important; z-index:20 !important; margin-top:8px !important; transform:none !important; }
+          html body:not(#_rb) .stApp .st-key-top_ico_bar { position:relative !important; left:auto !important; top:auto !important; z-index:20 !important; margin:8px 0 0 0 !important; transform:none !important; }
           html body:not(#_rb) .stApp .st-key-concierge_reservations_grid_0, html body:not(#_rb) .stApp [data-testid='stElementContainer']:has(.st-key-concierge_reservations_grid_0) { position:relative !important; top:auto !important; left:auto !important; height:auto !important; min-height:0 !important; }
           html body:not(#_rb) .stApp div[data-testid='stDateInput'], html body:not(#_rb) .stApp [data-testid='stElementContainer']:has(div[data-testid='stDateInput']) { position:relative !important; left:auto !important; top:auto !important; transform:none !important; width:100% !important; }
           html body:not(#_rb) .stApp div[class*='st-key-concierge_reservations_grid'] { margin-top:150px !important; }
@@ -12073,6 +12075,7 @@ elif action == "cancelar":
 else:
     st.session_state["mob_df"] = reservations
     render_dashboard(reservations)
+
 
 
 
