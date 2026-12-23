@@ -12075,8 +12075,3 @@ elif action == "cancelar":
 else:
     st.session_state["mob_df"] = reservations
     render_dashboard(reservations)
-
-
-
-
-
